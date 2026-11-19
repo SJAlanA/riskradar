@@ -1,0 +1,22 @@
+# Each path's owner is auto-requested as a reviewer on any PR that touches it.
+# Replace @TBD-* with real GitHub usernames before enabling "Require review from Code Owners".
+*                                   @SJAlanA
+
+# Juee: inter-agent communication + Risk & Impact
+# /src/state.py /src/messages.py /src/llm.py /src/provenance.py   @TBD-juee
+# /src/agents/risk.py /src/tools/ /data/company/                  @TBD-juee
+
+# Parth: security + Intelligence
+# /src/security.py /src/intel/ /src/data/ /src/agents/intelligence.py /scripts/ /data/archive/  @TBD-parth
+
+# Shruti: MLOps/DevOps + Prediction
+# /src/ml/ /src/agents/prediction.py /data/synthetic/ /models/ /Dockerfile /docker-compose.yml /requirements.txt /.github/workflows/  @TBD-shruti
+
+# Alan: guardrails & ethics + Review
+# /src/agents/review.py /src/guardrails.py /src/hitl.py /data/policy.md /tests/golden/ /demo/scenarios/ /evals/run_all.py  @SJAlanA
+
+# Iris: agent memory + Briefing & Q&A
+# /src/memory.py /src/replay.py /src/brief/ /src/agents/briefing.py /src/agents/qa.py  @TBD-iris
+
+# Ishitha: task division + Orchestrator
+# /src/graph.py /src/agents/orchestrator.py /src/dashboard/ /run.py  @TBD-ishitha
