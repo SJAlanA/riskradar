@@ -1,0 +1,41 @@
+# Placeholder CI so checks run from the first PR. Shruti (MLOps/DevOps) replaces this
+# with the full pipeline; keep job names stable (branch protection requires them).
+name: ci
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install ruff && ruff check .
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No secrets, local state or team prompt files tracked
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env$|\.sqlite$|shared_contract|RUN_ORDER|riskradar-prompts' || true)
+          if [ -n "$bad" ]; then echo "Forbidden files tracked:"; echo "$bad"; exit 1; fi
+          if git grep -nE 'sk-ant-[A-Za-z0-9_-]{20,}' -- . ; then echo "API key found"; exit 1; fi
+
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RISKRADAR_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest
+      - name: pytest (exit 5 = no tests yet, allowed during setup)
+        run: pytest -m "not slow" || [ $? -eq 5 ]
