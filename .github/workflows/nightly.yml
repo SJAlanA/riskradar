@@ -1,0 +1,50 @@
+# Nightly: the full 60-day offline replay and the slow tests (early-warning eval). Owner: Shruti.
+# Also runnable by hand from the Actions tab (workflow_dispatch).
+name: nightly
+
+on:
+  schedule:
+    - cron: "0 7 * * *" # 02:00 US Eastern
+  workflow_dispatch:
+
+concurrency:
+  group: nightly
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  RISKRADAR_OFFLINE: "1"
+
+jobs:
+  replay-and-slow-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python data/generate_synthetic.py --seed 7
+      - name: Full 60-day replay (offline, HITL auto-approve test harness)
+        run: |
+          if [ -f run.py ]; then
+            python run.py --replay --hitl-mode auto-approve --run-id "nightly-${GITHUB_RUN_ID}"
+          else
+            echo "::warning::run.py is not on main yet; skipping the replay"
+          fi
+      - name: Slow tests
+        run: pytest -m slow --junitxml=reports/junit-slow.xml || [ $? -eq 5 ] # 5 = no slow tests collected yet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-${{ github.run_id }}
+          path: |
+            reports/
+            outputs/
+            evals/results/
+          if-no-files-found: ignore
