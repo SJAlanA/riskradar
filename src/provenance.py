@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from src.state import Provenance, SourceRef
-from src.tools.formulas import round_half_up
+from src.tools import formulas  # module import: formulas imports provenance too
 
 COMPANY_DIR = Path(__file__).resolve().parents[1] / "data" / "company"
 UNITS = ("usd", "days", "score", "prob", "tier", "count")
@@ -175,12 +175,12 @@ def format_value(rec: dict) -> str:
     """The ``<shown>`` text of a claim marker: ``$412,000``, ``18.8 days``, ``72``, ``0.42``, ``high``, ``3``."""
     value, unit = rec["value"], rec["unit"]
     if unit == "usd":
-        amount = int(round_half_up(value))
+        amount = int(formulas.round_half_up(value))
         return f"-${-amount:,}" if amount < 0 else f"${amount:,}"
     if unit == "days":
-        return f"{round_half_up(value, 1):,.1f} days"
+        return f"{formulas.round_half_up(value, 1):,.1f} days"
     if unit == "prob":
-        return f"{round_half_up(value, 2):.2f}"
+        return f"{formulas.round_half_up(value, 2):.2f}"
     if unit in ("score", "count"):
         return f"{int(value):,}"
     if unit == "tier":
