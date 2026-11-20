@@ -1,0 +1,21 @@
+{
+  "note": "Input to scripts/pick_disruptions.py, which picks a real archived cause for D1-D5 and writes disruptions.json (evaluation-only). Terms are matched case-insensitively against item titles and abstracts; every 'all' term group must match.",
+  "delay_days": 21,
+  "disruptions": [
+    {"disruption_id": "D1", "supplier_id": "S04", "kind": "weather", "sources": ["news"],
+     "all": [["hurricane", "tropical storm"], ["houston", "texas", "gulf coast", "gulf of mexico"]], "duration_days": 12},
+    {"disruption_id": "D2", "supplier_id": "S05", "kind": "weather", "sources": ["news"],
+     "all": [["typhoon"], ["taiwan", "kaohsiung"]], "duration_days": 10},
+    {"disruption_id": "D3", "supplier_id": "S15", "kind": "export_control", "sources": ["federal_register", "news"],
+     "all": [["export control", "export ban", "export restriction", "entity list"], ["china", "chinese"], ["rare earth", "rare-earth", "magnet"]],
+     "fallback_all": [["export control", "export ban", "export restriction", "entity list"], ["china", "chinese"]], "duration_days": 21},
+    {"disruption_id": "D4", "supplier_id": "S10", "kind": "tariff", "sources": ["federal_register", "news"],
+     "all": [["tariff", "duty", "duties", "antidumping", "section 232"], ["canada", "canadian"], ["steel"]], "duration_days": 14},
+    {"disruption_id": "D5", "supplier_id": "S08", "kind": "logistics", "sources": ["news"],
+     "all": [["flood", "flooding", "monsoon", "port strike", "cyclone"], ["chennai", "tamil nadu"]],
+     "fallback_all": [["flood", "flooding", "monsoon", "port strike", "cyclone"], ["india"]], "duration_days": 10},
+    {"disruption_id": "D6", "supplier_id": "S11", "kind": "operational", "sources": [], "all": [],
+     "hit_offset_days": 30, "duration_days": 20,
+     "note": "Gradual decline at S11 with no news signal: only the delivery-history model can see it coming."}
+  ]
+}

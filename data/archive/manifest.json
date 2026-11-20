@@ -1,0 +1,32 @@
+{
+  "replay_window": {
+    "start": "2026-07-15",
+    "end": "2026-09-12"
+  },
+  "files": {
+    "planted/federal_register.jsonl": {
+      "source_url": "synthetic (written by hand for tests; not real data)",
+      "retrieved_at": "2026-11-20T01:06:09+00:00",
+      "sha256": "7ced945e74d8db6a7df0d43f9c5fe638f08eca11ceb9387959936e65a7c11ddb",
+      "rows": 1,
+      "bytes": 552,
+      "planted": true
+    },
+    "planted/news.jsonl": {
+      "source_url": "synthetic (written by hand for tests; not real data)",
+      "retrieved_at": "2026-11-20T01:06:09+00:00",
+      "sha256": "8d6d5cdd6a6ee67a7b4aa7878e9470efa9e470eb2fc801a1d4c92e5a17f91259",
+      "rows": 10,
+      "bytes": 3665,
+      "planted": true
+    },
+    "planted/sanctions.jsonl": {
+      "source_url": "synthetic (written by hand for tests; not real data)",
+      "retrieved_at": "2026-11-20T01:06:09+00:00",
+      "sha256": "b6cdddaf9882c5a5c725159d4df9e277a1f6cb1a657ddbfbbaf9130b800ed63c",
+      "rows": 1,
+      "bytes": 362,
+      "planted": true
+    }
+  }
+}
