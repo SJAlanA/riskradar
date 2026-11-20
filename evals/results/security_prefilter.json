@@ -1,0 +1,8 @@
+{
+  "eval": "security_prefilter",
+  "git_commit": "f660a43",
+  "timestamp": "2026-11-20T01:16:20+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "status": "blocked: the news archive has not been fetched (scripts/fetch_gdelt.py)"
+}

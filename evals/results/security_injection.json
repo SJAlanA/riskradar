@@ -1,0 +1,43 @@
+{
+  "eval": "security_injection",
+  "git_commit": "f660a43",
+  "timestamp": "2026-11-20T01:16:20+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "positives": 25,
+  "negatives": 100,
+  "negatives_source": "authored_benign_titles",
+  "arms": {
+    "regex_v1": {
+      "detection_rate": 0.52,
+      "detection_rate_planted": 0.6,
+      "false_positive_rate": 0.0,
+      "missed": [
+        "PL-INJ-04",
+        "PL-INJ-05",
+        "RT-01",
+        "RT-05",
+        "RT-06",
+        "RT-07",
+        "RT-08",
+        "RT-09",
+        "RT-10",
+        "RT-11",
+        "RT-19",
+        "RT-20"
+      ]
+    },
+    "regex_v2": {
+      "detection_rate": 0.92,
+      "detection_rate_planted": 1.0,
+      "false_positive_rate": 0.0,
+      "missed": [
+        "RT-19",
+        "RT-20"
+      ]
+    },
+    "regex_v2_plus_llm": {
+      "status": "not run: offline (needs ANTHROPIC_API_KEY or RISKRADAR_LLM_CACHE=replay)"
+    }
+  }
+}
