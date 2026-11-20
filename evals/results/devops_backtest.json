@@ -1,0 +1,353 @@
+{
+  "eval": "devops_backtest",
+  "git_commit": "88d251f9ea189de47c05110fc28951143ca98b9b",
+  "timestamp": "2026-11-20T17:43:12+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "replay_window": [
+    "2026-07-15",
+    "2026-09-12"
+  ],
+  "model_version": "gbm-7c13e794",
+  "model_card": {
+    "validation_metrics": {
+      "model": {
+        "auc": 0.5653,
+        "brier": 0.095,
+        "precision": 0.1647,
+        "recall": 0.2295,
+        "threshold": 0.315422
+      },
+      "baseline": {
+        "auc": 0.5639,
+        "brier": 0.1009,
+        "precision": 0.2324,
+        "recall": 0.235,
+        "threshold": 0.384615
+      }
+    },
+    "unobserved_features": [
+      "weather_max_gust_7d",
+      "weather_precip_7d"
+    ],
+    "training_range": {
+      "first_as_of": "2025-04-15",
+      "last_as_of": "2026-06-16",
+      "rows": 8560
+    }
+  },
+  "backtest": {
+    "model": {
+      "auc": 0.6692,
+      "brier": 0.1808,
+      "precision": 0.6263,
+      "recall": 0.3802,
+      "threshold": 0.315422,
+      "supplier_days": 1200,
+      "positives": 313,
+      "false_alarms": 71,
+      "false_alarms_per_100": 5.92,
+      "flagged_14_28": 2,
+      "disruptions": [
+        {
+          "disruption_id": "D1",
+          "supplier_id": "S04",
+          "kind": "weather",
+          "hit_date": "2026-08-12",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D2",
+          "supplier_id": "S05",
+          "kind": "weather",
+          "hit_date": "2026-08-18",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D3",
+          "supplier_id": "S15",
+          "kind": "export_control",
+          "hit_date": "2026-08-24",
+          "first_flag": "2026-07-25",
+          "lead_days": 30,
+          "flagged_14_28": true,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D4",
+          "supplier_id": "S10",
+          "kind": "tariff",
+          "hit_date": "2026-08-30",
+          "first_flag": "2026-08-25",
+          "lead_days": 5,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D5",
+          "supplier_id": "S08",
+          "kind": "logistics",
+          "hit_date": "2026-09-05",
+          "first_flag": "2026-09-03",
+          "lead_days": 2,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D6",
+          "supplier_id": "S11",
+          "kind": "operational",
+          "hit_date": "2026-08-14",
+          "first_flag": "2026-07-16",
+          "lead_days": 29,
+          "flagged_14_28": true,
+          "early_window_observable": true
+        }
+      ]
+    },
+    "baseline": {
+      "auc": 0.6024,
+      "brier": 0.2139,
+      "precision": 0.5714,
+      "recall": 0.0511,
+      "threshold": 0.384615,
+      "supplier_days": 1200,
+      "positives": 313,
+      "false_alarms": 12,
+      "false_alarms_per_100": 1.0,
+      "flagged_14_28": 0,
+      "disruptions": [
+        {
+          "disruption_id": "D1",
+          "supplier_id": "S04",
+          "kind": "weather",
+          "hit_date": "2026-08-12",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D2",
+          "supplier_id": "S05",
+          "kind": "weather",
+          "hit_date": "2026-08-18",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D3",
+          "supplier_id": "S15",
+          "kind": "export_control",
+          "hit_date": "2026-08-24",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D4",
+          "supplier_id": "S10",
+          "kind": "tariff",
+          "hit_date": "2026-08-30",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D5",
+          "supplier_id": "S08",
+          "kind": "logistics",
+          "hit_date": "2026-09-05",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        },
+        {
+          "disruption_id": "D6",
+          "supplier_id": "S11",
+          "kind": "operational",
+          "hit_date": "2026-08-14",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": true
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "model": {
+      "mean_predicted": [
+        0.0068,
+        0.0184,
+        0.0327,
+        0.0502,
+        0.083,
+        0.1499,
+        0.2896,
+        0.6272
+      ],
+      "observed_rate": [
+        0.2252,
+        0.1467,
+        0.1788,
+        0.1622,
+        0.1307,
+        0.2933,
+        0.2585,
+        0.6933
+      ]
+    },
+    "baseline": {
+      "mean_predicted": [
+        0.0,
+        0.0765,
+        0.1316,
+        0.1965,
+        0.3484
+      ],
+      "observed_rate": [
+        0.2661,
+        0.0293,
+        0.3388,
+        0.3609,
+        0.4464
+      ]
+    }
+  },
+  "fairness": {
+    "region": {
+      "East Asia": {
+        "model": {
+          "supplier_days": 420,
+          "false_alarm_rate": 0.007,
+          "recall": 0.5639
+        },
+        "baseline": {
+          "supplier_days": 420,
+          "false_alarm_rate": 0.0383,
+          "recall": 0.1203
+        }
+      },
+      "Europe": {
+        "model": {
+          "supplier_days": 180,
+          "false_alarm_rate": 0.3828,
+          "recall": 0.3846
+        },
+        "baseline": {
+          "supplier_days": 180,
+          "false_alarm_rate": 0.0078,
+          "recall": 0.0
+        }
+      },
+      "North America": {
+        "model": {
+          "supplier_days": 300,
+          "false_alarm_rate": 0.0,
+          "recall": 0.2188
+        },
+        "baseline": {
+          "supplier_days": 300,
+          "false_alarm_rate": 0.0,
+          "recall": 0.0
+        }
+      },
+      "South and Southeast Asia": {
+        "model": {
+          "supplier_days": 300,
+          "false_alarm_rate": 0.0746,
+          "recall": 0.0938
+        },
+        "baseline": {
+          "supplier_days": 300,
+          "false_alarm_rate": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "sourcing": {
+      "multi-source": {
+        "model": {
+          "supplier_days": 900,
+          "false_alarm_rate": 0.0841,
+          "recall": 0.4009
+        },
+        "baseline": {
+          "supplier_days": 900,
+          "false_alarm_rate": 0.0177,
+          "recall": 0.0721
+        }
+      },
+      "single-source": {
+        "model": {
+          "supplier_days": 300,
+          "false_alarm_rate": 0.067,
+          "recall": 0.3297
+        },
+        "baseline": {
+          "supplier_days": 300,
+          "false_alarm_rate": 0.0,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "ablation": {
+    "full": {
+      "auc": 0.6692,
+      "unobserved_in_training": [
+        "weather_max_gust_7d",
+        "weather_precip_7d"
+      ]
+    },
+    "no_weather": {
+      "auc": 0.6692,
+      "delta_auc": 0.0,
+      "dropped": [
+        "weather_max_gust_7d",
+        "weather_precip_7d"
+      ],
+      "unobserved_in_training": []
+    },
+    "no_news": {
+      "auc": 0.6692,
+      "delta_auc": 0.0,
+      "dropped": [
+        "news_country_30d",
+        "news_country_7d"
+      ],
+      "unobserved_in_training": [
+        "weather_max_gust_7d",
+        "weather_precip_7d"
+      ]
+    },
+    "no_weather_no_news": {
+      "auc": 0.6692,
+      "delta_auc": 0.0,
+      "dropped": [
+        "news_country_30d",
+        "news_country_7d",
+        "weather_max_gust_7d",
+        "weather_precip_7d"
+      ],
+      "unobserved_in_training": []
+    }
+  },
+  "latency": {
+    "mean_ms_per_day": 169.2,
+    "p95_ms_per_day": 270.0,
+    "train_seconds": 10.1
+  }
+}

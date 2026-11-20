@@ -1,0 +1,274 @@
+{
+  "eval": "devops_failures",
+  "git_commit": "88d251f9ea189de47c05110fc28951143ca98b9b",
+  "timestamp": "2026-11-20T17:43:12+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "model_version": "gbm-7c13e794",
+  "missed_disruptions": [
+    {
+      "disruption_id": "D1",
+      "supplier_id": "S04",
+      "kind": "weather",
+      "hit_date": "2026-08-12",
+      "first_flag": null,
+      "lead_days": null,
+      "flagged_14_28": false,
+      "early_window_observable": true,
+      "checked_on": "2026-07-29",
+      "p_model_then": 0.0027,
+      "top_features_then": [
+        {
+          "feature": "lead_time_mean_90d",
+          "label": "average lead time over the last quarter",
+          "value": 5.230769230769231,
+          "contribution": -0.114001
+        },
+        {
+          "feature": "late_rate_90d",
+          "label": "share of deliveries late over the last quarter",
+          "value": 0.0,
+          "contribution": -0.002192
+        },
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 0.696568087549032,
+          "contribution": -0.000455
+        }
+      ],
+      "suspected_cause": "delivery precursors start at most three weeks before the hit and are only seen once deliveries arrive; this cause shows up in news/events, which this model does not score"
+    },
+    {
+      "disruption_id": "D2",
+      "supplier_id": "S05",
+      "kind": "weather",
+      "hit_date": "2026-08-18",
+      "first_flag": null,
+      "lead_days": null,
+      "flagged_14_28": false,
+      "early_window_observable": true,
+      "checked_on": "2026-08-04",
+      "p_model_then": 0.0177,
+      "top_features_then": [
+        {
+          "feature": "late_rate_90d",
+          "label": "share of deliveries late over the last quarter",
+          "value": 0.0,
+          "contribution": -0.03791
+        },
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 0.8451542547285166,
+          "contribution": -0.012082
+        },
+        {
+          "feature": "lead_time_mean_90d",
+          "label": "average lead time over the last quarter",
+          "value": 29.0,
+          "contribution": -0.010996
+        }
+      ],
+      "suspected_cause": "delivery precursors start at most three weeks before the hit and are only seen once deliveries arrive; this cause shows up in news/events, which this model does not score"
+    },
+    {
+      "disruption_id": "D4",
+      "supplier_id": "S10",
+      "kind": "tariff",
+      "hit_date": "2026-08-30",
+      "first_flag": "2026-08-25",
+      "lead_days": 5,
+      "flagged_14_28": false,
+      "early_window_observable": true,
+      "checked_on": "2026-08-16",
+      "p_model_then": 0.0337,
+      "top_features_then": [
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 2.2400338120863132,
+          "contribution": -0.126064
+        },
+        {
+          "feature": "lead_time_mean_90d",
+          "label": "average lead time over the last quarter",
+          "value": 6.461538461538462,
+          "contribution": -0.048041
+        },
+        {
+          "feature": "late_rate_90d",
+          "label": "share of deliveries late over the last quarter",
+          "value": 0.15384615384615385,
+          "contribution": -0.041007
+        }
+      ],
+      "suspected_cause": "delivery precursors start at most three weeks before the hit and are only seen once deliveries arrive; this cause shows up in news/events, which this model does not score"
+    },
+    {
+      "disruption_id": "D5",
+      "supplier_id": "S08",
+      "kind": "logistics",
+      "hit_date": "2026-09-05",
+      "first_flag": "2026-09-03",
+      "lead_days": 2,
+      "flagged_14_28": false,
+      "early_window_observable": true,
+      "checked_on": "2026-08-22",
+      "p_model_then": 0.134,
+      "top_features_then": [
+        {
+          "feature": "lead_time_mean_90d",
+          "label": "average lead time over the last quarter",
+          "value": 44.46153846153846,
+          "contribution": -0.267012
+        },
+        {
+          "feature": "late_rate_30d",
+          "label": "share of deliveries late over the last month",
+          "value": 0.25,
+          "contribution": 0.081987
+        },
+        {
+          "feature": "lead_time_trend_14d",
+          "label": "lead time change over the last two weeks",
+          "value": 1.2051282051282044,
+          "contribution": 0.062503
+        }
+      ],
+      "suspected_cause": "delivery precursors start at most three weeks before the hit and are only seen once deliveries arrive; this cause shows up in news/events, which this model does not score"
+    }
+  ],
+  "false_alarms": [
+    {
+      "supplier_id": "S17",
+      "as_of": "2026-08-21",
+      "p_model": 0.9222,
+      "top_features": [
+        {
+          "feature": "late_rate_30d",
+          "label": "share of deliveries late over the last month",
+          "value": 0.3333333333333333,
+          "contribution": 0.33293
+        },
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 2.419538523492996,
+          "contribution": 0.237517
+        },
+        {
+          "feature": "lead_time_trend_14d",
+          "label": "lead time change over the last two weeks",
+          "value": 4.75,
+          "contribution": 0.202961
+        }
+      ],
+      "suspected_cause": "recent late deliveries (background noise or a blip) that did not turn into a five-day delay in the next four weeks"
+    },
+    {
+      "supplier_id": "S17",
+      "as_of": "2026-08-22",
+      "p_model": 0.9222,
+      "top_features": [
+        {
+          "feature": "late_rate_30d",
+          "label": "share of deliveries late over the last month",
+          "value": 0.3333333333333333,
+          "contribution": 0.33293
+        },
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 2.419538523492996,
+          "contribution": 0.237517
+        },
+        {
+          "feature": "lead_time_trend_14d",
+          "label": "lead time change over the last two weeks",
+          "value": 4.75,
+          "contribution": 0.202961
+        }
+      ],
+      "suspected_cause": "recent late deliveries (background noise or a blip) that did not turn into a five-day delay in the next four weeks"
+    },
+    {
+      "supplier_id": "S17",
+      "as_of": "2026-08-23",
+      "p_model": 0.9196,
+      "top_features": [
+        {
+          "feature": "late_rate_30d",
+          "label": "share of deliveries late over the last month",
+          "value": 0.3333333333333333,
+          "contribution": 0.33899
+        },
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 2.419538523492996,
+          "contribution": 0.229747
+        },
+        {
+          "feature": "lead_time_trend_14d",
+          "label": "lead time change over the last two weeks",
+          "value": 4.75,
+          "contribution": 0.207621
+        }
+      ],
+      "suspected_cause": "recent late deliveries (background noise or a blip) that did not turn into a five-day delay in the next four weeks"
+    },
+    {
+      "supplier_id": "S17",
+      "as_of": "2026-08-24",
+      "p_model": 0.9104,
+      "top_features": [
+        {
+          "feature": "late_rate_30d",
+          "label": "share of deliveries late over the last month",
+          "value": 0.3333333333333333,
+          "contribution": 0.358848
+        },
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 2.419538523492996,
+          "contribution": 0.232674
+        },
+        {
+          "feature": "lead_time_trend_14d",
+          "label": "lead time change over the last two weeks",
+          "value": 4.75,
+          "contribution": 0.223282
+        }
+      ],
+      "suspected_cause": "recent late deliveries (background noise or a blip) that did not turn into a five-day delay in the next four weeks"
+    },
+    {
+      "supplier_id": "S17",
+      "as_of": "2026-08-20",
+      "p_model": 0.8757,
+      "top_features": [
+        {
+          "feature": "lead_time_std_90d",
+          "label": "lead time variability over the last quarter",
+          "value": 2.419538523492996,
+          "contribution": 0.296161
+        },
+        {
+          "feature": "late_rate_30d",
+          "label": "share of deliveries late over the last month",
+          "value": 0.25,
+          "contribution": 0.286431
+        },
+        {
+          "feature": "lead_time_days",
+          "label": "planned lead time",
+          "value": 28,
+          "contribution": 0.159987
+        }
+      ],
+      "suspected_cause": "recent late deliveries (background noise or a blip) that did not turn into a five-day delay in the next four weeks"
+    }
+  ]
+}
