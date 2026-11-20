@@ -19,7 +19,7 @@ pip install -r requirements.txt
 python scripts/fetch_federal_register.py   # ~1 min
 python scripts/fetch_ofac.py               # ~5 min (one page per recent action)
 python scripts/fetch_weather.py            # ~1 min (20 suppliers)
-python scripts/fetch_gdelt.py              # ~15 min (GDELT allows one request per 5 s)
+python scripts/fetch_gdelt.py              # ~30 min (150 requests, 10 s apart; GDELT throttles bursts)
 python scripts/register_planted.py
 python scripts/pick_disruptions.py         # picks real causes for D1-D5, validates, writes data/scenarios/disruptions.json
 pytest tests/test_archive.py tests/test_security.py

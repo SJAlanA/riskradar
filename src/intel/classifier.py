@@ -170,7 +170,10 @@ def _rules_fields(item: dict, suppliers: list[dict]) -> dict:
     fields["severity"] = (min(severity, 5), sev_quote)
     official = item.get("source") in ("federal_register", "sanctions") or is_official(item.get("url") or "")
     confidence = 0.8 if official else 0.6
-    fields["confidence"] = (confidence - 0.1 if fields["category"][0] in ("geopolitical", "other") else confidence, None)
+    fields["confidence"] = (
+        confidence - 0.1 if fields["category"][0] in ("geopolitical", "other") else confidence,
+        None,
+    )
     return fields
 
 

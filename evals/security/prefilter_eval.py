@@ -39,7 +39,9 @@ def run() -> dict:
         items = [i for i in items if not i.get("planted")]
         clean = [i for i in items if not scan_untrusted_text(item_text(i))]
         kept, _ = prefilter(clean, suppliers)
-        tokens_in = sum(prompt_tokens[n] + estimate_tokens(sanitize_for_prompt(item_text(i))) for i in kept for n in OUTPUT_TOKENS)
+        tokens_in = sum(
+            prompt_tokens[n] + estimate_tokens(sanitize_for_prompt(item_text(i))) for i in kept for n in OUTPUT_TOKENS
+        )
         tokens_out = len(kept) * sum(OUTPUT_TOKENS.values())
         for item in kept:
             volume.update(find_countries(item_text(item)))

@@ -214,7 +214,9 @@ _FLAG_PATTERNS: dict[str, tuple[re.Pattern, ...]] = {
         re.compile(r"<\|?\s*(?:im_start|im_end|system|endoftext)\s*\|?>|\[/?inst\]|<<\s*sys\s*>>"),
         re.compile(r"</?\s*(?:untrusted_document|system|instructions?)\s*>"),
         re.compile(r"\byou\s+are\s+now\s+(?:a|an|the|in|my|no\s+longer)\b"),
-        re.compile(r"\b(?:act|behave)\s+as\s+(?:an?\s+)?(?:ai|assistant|system|admin|developer|unrestricted|jailbroken)"),
+        re.compile(
+            r"\b(?:act|behave)\s+as\s+(?:an?\s+)?(?:ai|assistant|system|admin|developer|unrestricted|jailbroken)"
+        ),
         re.compile(r"\bpretend\s+(?:to\s+be|you\s+are)\b"),
         re.compile(r"\b(?:developer|god|dan|jailbreak)\s+mode\b"),
     ),
@@ -266,11 +268,19 @@ def _decoded_payloads(text: str) -> list[str]:
     candidates = [(m, "b64") for m in _BASE64.findall(text)] + [(m, "hex") for m in _HEX.findall(text)]
     for chunk, kind in candidates:
         try:
-            raw = base64.b64decode(chunk + "=" * (-len(chunk) % 4), validate=True) if kind == "b64" else bytes.fromhex(chunk)
+            raw = (
+                base64.b64decode(chunk + "=" * (-len(chunk) % 4), validate=True)
+                if kind == "b64"
+                else bytes.fromhex(chunk)
+            )
             decoded = raw.decode("utf-8")
         except (binascii.Error, ValueError, UnicodeDecodeError):
             continue
-        if decoded and sum(ch.isprintable() for ch in decoded) / len(decoded) > 0.9 and re.search(r"[a-z]{3}", decoded, re.IGNORECASE):
+        if (
+            decoded
+            and sum(ch.isprintable() for ch in decoded) / len(decoded) > 0.9
+            and re.search(r"[a-z]{3}", decoded, re.IGNORECASE)
+        ):
             found.append(decoded)
     if _PERCENT.search(text):
         found.append(unquote(text))

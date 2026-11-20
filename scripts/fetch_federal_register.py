@@ -21,7 +21,7 @@ def _row(doc: dict, term: str) -> dict:
     row = {
         "item_id": f"FR-{doc['document_number']}",
         "published_at": doc["publication_date"],
-        "title": (doc.get("title") or "").strip(),
+        "title": (doc.get("title") or "").strip()[:1000],  # metadata only: some notices have 1,000+ char titles
         "abstract": (doc.get("abstract") or "").strip()[:4000],
         "url": doc.get("html_url"),
         "agencies": sorted({a.get("name") or a.get("raw_name") or "" for a in doc.get("agencies") or []} - {""}),

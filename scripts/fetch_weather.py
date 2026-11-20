@@ -24,7 +24,11 @@ def _rows(data: dict) -> list[dict]:
     daily = data.get("daily") or {}
     keys = ("precipitation_sum", "wind_gusts_10m_max", "temperature_2m_max", "temperature_2m_min")
     return [
-        dict(zip(archive.WEATHER_COLUMNS, [day, *("" if daily[k][i] is None else daily[k][i] for k in keys)], strict=True))
+        dict(
+            zip(
+                archive.WEATHER_COLUMNS, [day, *("" if daily[k][i] is None else daily[k][i] for k in keys)], strict=True
+            )
+        )
         for i, day in enumerate(daily.get("time") or [])
     ]
 

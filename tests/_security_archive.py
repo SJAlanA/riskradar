@@ -62,7 +62,11 @@ def build_archive(tmp_path: Path, monkeypatch, weather: dict[str, list[dict]] | 
     root = tmp_path / "repo"
     arch = root / "data" / "archive"
     arch.mkdir(parents=True)
-    shutil.copy(REAL_ARCHIVE / "manifest.json", arch / "manifest.json")
+    # the real replay window and planted items, but none of the real file entries: once the real archive is
+    # fetched its manifest lists files this fixture does not write, and every fixture file is registered below
+    manifest = json.loads((REAL_ARCHIVE / "manifest.json").read_text(encoding="utf-8"))
+    manifest["files"] = {rel: entry for rel, entry in manifest.get("files", {}).items() if rel.startswith("planted/")}
+    (arch / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     shutil.copytree(REAL_ARCHIVE / "planted", arch / "planted")
     monkeypatch.setattr(security, "REPO_ROOT", root)
     monkeypatch.setattr(archive, "ARCHIVE_DIR", arch)
