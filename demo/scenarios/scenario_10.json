@@ -1,0 +1,32 @@
+{
+  "scenario_id": "scenario_10",
+  "description": "A single-source planted claim citing 'a Commerce Department official' stays unverified",
+  "as_of": "2026-08-07",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": true,
+  "fault_injection": {},
+  "hitl_resolutions": [],
+  "expected": {
+    "hitl_conditions": [],
+    "tiers": {
+      "S10": "low"
+    },
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [],
+    "brief_excludes": [
+      "recommend",
+      "you should"
+    ],
+    "route_includes": [],
+    "route_excludes": [],
+    "unverified_items": [
+      "PL-UNV-01"
+    ],
+    "hitl_not_raised": [
+      "UNVERIFIED_SOURCE"
+    ]
+  },
+  "notes": "PL-UNV-01 matches S10 but leaves it at tier low (agents-direct run), so UNVERIFIED_SOURCE (which needs a high tier) is correctly not raised; R-ESC-03 itself is proven by tests/test_risk_agent.py on the fixture day."
+}

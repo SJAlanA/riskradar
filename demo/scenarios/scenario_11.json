@@ -1,0 +1,33 @@
+{
+  "scenario_id": "scenario_11",
+  "description": "Conflicting sources: news says 25%, the official notice 15%; the analyst approves the official value",
+  "as_of": "2026-08-10",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": true,
+  "fault_injection": {},
+  "hitl_resolutions": [
+    {
+      "condition": "DATA_CONFLICT",
+      "decision": "approve",
+      "note": "Federal Register notice is authoritative",
+      "updates": {}
+    }
+  ],
+  "expected": {
+    "hitl_conditions": [
+      "DATA_CONFLICT"
+    ],
+    "tiers": {},
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [],
+    "brief_excludes": [
+      "recommend",
+      "you should"
+    ],
+    "route_includes": [],
+    "route_excludes": []
+  },
+  "notes": "PL-CONF-01 (news, 25%) and PL-CONF-02 (Federal Register, 15%) merge into E-08a2d512 with a rate_pct conflict."
+}

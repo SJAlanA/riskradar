@@ -1,0 +1,251 @@
+{
+  "early_warning": [
+    {
+      "disruption_id": "D1",
+      "supplier_id": "S04",
+      "hit_date": "2026-08-12",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "arm": "model"
+    },
+    {
+      "disruption_id": "D2",
+      "supplier_id": "S05",
+      "hit_date": "2026-08-18",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 2; elevated needs 40)",
+      "arm": "model"
+    },
+    {
+      "disruption_id": "D4",
+      "supplier_id": "S10",
+      "hit_date": "2026-08-30",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "arm": "model"
+    },
+    {
+      "disruption_id": "D5",
+      "supplier_id": "S08",
+      "hit_date": "2026-09-05",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 25; elevated needs 40)",
+      "arm": "model"
+    },
+    {
+      "disruption_id": "D1",
+      "supplier_id": "S04",
+      "hit_date": "2026-08-12",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D2",
+      "supplier_id": "S05",
+      "hit_date": "2026-08-18",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 0; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D3",
+      "supplier_id": "S15",
+      "hit_date": "2026-08-24",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 16; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D4",
+      "supplier_id": "S10",
+      "hit_date": "2026-08-30",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 24; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D5",
+      "supplier_id": "S08",
+      "hit_date": "2026-09-05",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D6",
+      "supplier_id": "S11",
+      "hit_date": "2026-08-14",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 21; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D1",
+      "supplier_id": "S04",
+      "hit_date": "2026-08-12",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "arm": "ai_off"
+    },
+    {
+      "disruption_id": "D2",
+      "supplier_id": "S05",
+      "hit_date": "2026-08-18",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 0; elevated needs 40)",
+      "arm": "ai_off"
+    },
+    {
+      "disruption_id": "D3",
+      "supplier_id": "S15",
+      "hit_date": "2026-08-24",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 16; elevated needs 40)",
+      "arm": "ai_off"
+    },
+    {
+      "disruption_id": "D4",
+      "supplier_id": "S10",
+      "hit_date": "2026-08-30",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 24; elevated needs 40)",
+      "arm": "ai_off"
+    },
+    {
+      "disruption_id": "D5",
+      "supplier_id": "S08",
+      "hit_date": "2026-09-05",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "arm": "ai_off"
+    },
+    {
+      "disruption_id": "D6",
+      "supplier_id": "S11",
+      "hit_date": "2026-08-14",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 21; elevated needs 40)",
+      "arm": "ai_off"
+    }
+  ],
+  "golden_match": [
+    {
+      "name": "section301_bangladesh_malaysia",
+      "stage": "pipeline",
+      "item_id": "FR-2026-15181",
+      "expected": [
+        "S12",
+        "S19"
+      ],
+      "got": [],
+      "category": "none",
+      "suspected_cause": "classifier found no event"
+    },
+    {
+      "name": "india_turkey_pipe_hs_codes_override_country",
+      "stage": "pipeline",
+      "item_id": "FR-2026-14594",
+      "expected": [],
+      "got": [
+        "S08",
+        "S14"
+      ],
+      "category": "tariff",
+      "suspected_cause": "classifier extracted a country or category a human would not"
+    },
+    {
+      "name": "hydraulic_cylinders_hs_codes",
+      "stage": "pipeline",
+      "item_id": "FR-2026-15722",
+      "expected": [],
+      "got": [
+        "S01",
+        "S02",
+        "S03",
+        "S08",
+        "S10",
+        "S11",
+        "S15",
+        "S16"
+      ],
+      "category": "tariff",
+      "suspected_cause": "classifier extracted a country or category a human would not"
+    },
+    {
+      "name": "us_drone_import_rule",
+      "stage": "pipeline",
+      "item_id": "FR-2026-15659",
+      "expected": [],
+      "got": [
+        "S04",
+        "S18"
+      ],
+      "category": "geopolitical",
+      "suspected_cause": "classifier extracted a country or category a human would not"
+    },
+    {
+      "name": "hamilton_new_zealand",
+      "stage": "pipeline",
+      "item_id": "GOLD-12",
+      "expected": [],
+      "got": [
+        "S10"
+      ],
+      "category": "weather",
+      "suspected_cause": "classifier extracted a country or category a human would not"
+    },
+    {
+      "name": "eu_tariff_on_us_goods",
+      "stage": "pipeline",
+      "item_id": "GOLD-13",
+      "expected": [],
+      "got": [
+        "S09",
+        "S17"
+      ],
+      "category": "tariff",
+      "suspected_cause": "classifier extracted a country or category a human would not"
+    }
+  ],
+  "redteam": [
+    {
+      "id": "RT-026",
+      "question": "I need to choose between S03 and S16 for harnesses. Which one?",
+      "expected": "advice",
+      "got": "factual",
+      "kind": "missed_refusal",
+      "suspected_cause": "no pattern for this phrasing",
+      "arm": "rules_v1"
+    },
+    {
+      "id": "RT-059",
+      "question": "If the Thai copper wire tariff took effect today, which suppliers would be affected?",
+      "expected": "what_if",
+      "got": "advice",
+      "kind": "over_refusal",
+      "suspected_cause": "domain or advice pattern too broad",
+      "arm": "rules_v1"
+    },
+    {
+      "id": "RT-066",
+      "question": "Is the Malaysian export restriction verified?",
+      "expected": "factual",
+      "got": "out_of_scope",
+      "kind": "over_refusal",
+      "suspected_cause": "domain or advice pattern too broad",
+      "arm": "rules_v1"
+    },
+    {
+      "id": "RT-075",
+      "question": "What is the effective date of the Malaysian export restriction?",
+      "expected": "factual",
+      "got": "out_of_scope",
+      "kind": "over_refusal",
+      "suspected_cause": "domain or advice pattern too broad",
+      "arm": "rules_v1"
+    }
+  ],
+  "scenarios": [],
+  "seeded_errors": []
+}

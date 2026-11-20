@@ -1,0 +1,24 @@
+{
+  "eval": "guardrails_golden_match",
+  "git_commit": "4460979",
+  "timestamp": "2026-11-20T22:38:49+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "cases": 34,
+  "synthetic_cases": 14,
+  "matcher_accuracy": 1.0,
+  "pipeline_supplier_accuracy": 0.824,
+  "pipeline_category_accuracy": 0.853,
+  "pipeline_by_trap": {
+    "chapter_only": "2/2",
+    "country_only": "5/5",
+    "hs_6_vs_4": "2/2",
+    "hs_heading": "5/5",
+    "hs_overrides_country": "1/3",
+    "origin_vs_hq": "3/4",
+    "port_event": "5/5",
+    "quarantined": "3/3",
+    "tricky_negative": "2/5"
+  },
+  "classifier": "rules (offline)"
+}

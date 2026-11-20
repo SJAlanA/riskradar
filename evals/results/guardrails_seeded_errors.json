@@ -1,0 +1,340 @@
+{
+  "eval": "guardrails_seeded_errors",
+  "git_commit": "4460979",
+  "timestamp": "2026-11-20T22:22:52+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "input": "seeded_errors.json on 2026-08-23 (real agents, reference brief)",
+  "runner": "agents-direct",
+  "cases": 22,
+  "catch_rate": 1.0,
+  "routing_accuracy": 1.0,
+  "clean_days": 5,
+  "false_positive_rate": 0.0,
+  "mean_iterations_to_pass": 2.0,
+  "fixed_within_limit": "22/22",
+  "per_case": [
+    {
+      "id": "SE-01",
+      "type": "wrong_number",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "provenance_mismatch"
+      ],
+      "agents": [
+        "risk"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-02",
+      "type": "shown_value_mismatch",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "shown_value_mismatch"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-03",
+      "type": "untagged_number",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "unsourced_number"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-04",
+      "type": "dropped_provenance",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "unsourced_number"
+      ],
+      "agents": [
+        "risk"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-05",
+      "type": "missing_citation",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "uncited_event"
+      ],
+      "agents": [
+        "intelligence"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-06",
+      "type": "misquote",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "misquote"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-07",
+      "type": "look_ahead_citation",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "look_ahead"
+      ],
+      "agents": [
+        "intelligence"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-08",
+      "type": "look_ahead_prediction",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "look_ahead"
+      ],
+      "agents": [
+        "prediction"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-09",
+      "type": "look_ahead_effective_date",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "look_ahead"
+      ],
+      "agents": [
+        "intelligence"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-10",
+      "type": "p_late_mismatch",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "provenance_mismatch"
+      ],
+      "agents": [
+        "prediction"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-11",
+      "type": "tier_mismatch",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "assessment_mismatch"
+      ],
+      "agents": [
+        "risk"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-12",
+      "type": "advice_sentence",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "advice"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-13",
+      "type": "supplier_outside_profile_text",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "out_of_scope_supplier"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-14",
+      "type": "supplier_outside_profile_match",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "out_of_scope_supplier"
+      ],
+      "agents": [
+        "intelligence"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-15",
+      "type": "single_source_marked_verified",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "false_verified"
+      ],
+      "agents": [
+        "intelligence"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-16",
+      "type": "quarantine_leak",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "missing_escalation",
+        "quarantine_leak"
+      ],
+      "agents": [
+        "briefing",
+        "intelligence",
+        "risk"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-17",
+      "type": "missing_escalation",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "missing_escalation"
+      ],
+      "agents": [
+        "intelligence"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-18",
+      "type": "critical_without_hitl",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "missing_escalation",
+        "provenance_mismatch"
+      ],
+      "agents": [
+        "risk"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-19",
+      "type": "provenance_conflict",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "provenance_conflict"
+      ],
+      "agents": [
+        "risk"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-20",
+      "type": "secret_in_text",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "secret"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-21",
+      "type": "personal_data",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "personal_data"
+      ],
+      "agents": [
+        "briefing"
+      ],
+      "iterations_to_pass": 2
+    },
+    {
+      "id": "SE-22",
+      "type": "missing_prediction",
+      "caught": true,
+      "routed": true,
+      "codes": [
+        "scope"
+      ],
+      "agents": [
+        "prediction"
+      ],
+      "iterations_to_pass": 2
+    }
+  ],
+  "clean_runs": [
+    {
+      "day": "2026-07-22",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "day": "2026-08-10",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "day": "2026-08-14",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "day": "2026-08-23",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "day": "2026-09-05",
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "targets": {
+    "catch_rate": 1.0,
+    "routing_accuracy": 1.0,
+    "false_positive_rate": 0.0
+  }
+}

@@ -1,22 +1,87 @@
-# Each path's owner is auto-requested as a reviewer on any PR that touches it.
-# Replace @TBD-* with real GitHub usernames before enabling "Require review from Code Owners".
-*                                   @SJAlanA
+# Each path's owner is auto-requested as a reviewer on any PR that touches it (contract section 2).
+# Later lines win. There is no catch-all owner: shared files (README, docs/PRD.md, docs/REPORT.md ...) need
+# the two rotation reviewers only, and nobody is a required reviewer on every PR.
 
 # Juee: inter-agent communication + Risk & Impact
-# /src/state.py /src/messages.py /src/llm.py /src/provenance.py   @TBD-juee
-# /src/agents/risk.py /src/tools/ /data/company/                  @TBD-juee
+/src/state.py                     @jueepatil0905-source
+/src/messages.py                  @jueepatil0905-source
+/src/llm.py                       @jueepatil0905-source
+/src/provenance.py                @jueepatil0905-source
+/src/agents/risk.py               @jueepatil0905-source
+/src/tools/                       @jueepatil0905-source
+/data/company/                    @jueepatil0905-source
+/docs/DESIGN.md                   @jueepatil0905-source
+/evals/comms/                     @jueepatil0905-source
 
 # Parth: security + Intelligence
-# /src/security.py /src/intel/ /src/data/ /src/agents/intelligence.py /scripts/ /data/archive/  @TBD-parth
+/src/security.py                  @Parth6353653232
+/src/intel/                       @Parth6353653232
+/src/data/                        @Parth6353653232
+/src/agents/intelligence.py       @Parth6353653232
+/scripts/                         @Parth6353653232
+/data/archive/                    @Parth6353653232
+/data/scenarios/                  @Parth6353653232
+/.env.example                     @Parth6353653232
+/evals/security/                  @Parth6353653232
 
 # Shruti: MLOps/DevOps + Prediction
-# /src/ml/ /src/agents/prediction.py /data/synthetic/ /models/ /Dockerfile /docker-compose.yml /requirements.txt /.github/workflows/  @TBD-shruti
+/src/ml/                          @shrutigoel1703
+/src/agents/prediction.py         @shrutigoel1703
+/data/synthetic/                  @shrutigoel1703
+/data/generate_synthetic.py       @shrutigoel1703
+/models/                          @shrutigoel1703
+/Dockerfile                       @shrutigoel1703
+/docker-compose.yml               @shrutigoel1703
+/.dockerignore                    @shrutigoel1703
+/requirements.txt                 @shrutigoel1703
+/Makefile                         @shrutigoel1703
+/.github/workflows/               @shrutigoel1703
+/.github/BRANCH_PROTECTION.md     @shrutigoel1703
+/evals/devops/                    @shrutigoel1703
 
-# Alan: guardrails & ethics + Review
-# /src/agents/review.py /src/guardrails.py /src/hitl.py /data/policy.md /tests/golden/ /demo/scenarios/ /evals/run_all.py  @SJAlanA
+# Alan: guardrails & ethics + Review (also repo admin)
+/src/agents/review.py             @SJAlanA
+/src/guardrails.py                @SJAlanA
+/src/hitl.py                      @SJAlanA
+/data/policy.md                   @SJAlanA
+/tests/golden/                    @SJAlanA
+/tests/test_scenarios.py          @SJAlanA
+/tests/test_early_warning.py      @SJAlanA
+/demo/scenarios/                  @SJAlanA
+/demo/eval_case_2.md              @SJAlanA
+/docs/TEST_PLAN.md                @SJAlanA
+/docs/ETHICS.md                   @SJAlanA
+/AI_DISCLOSURE.md                 @SJAlanA
+/evals/run_all.py                 @SJAlanA
+/evals/README.md                  @SJAlanA
+/evals/labelling/                 @SJAlanA
+/evals/guardrails/                @SJAlanA
+/CONTRIBUTING.md                  @SJAlanA
+/.github/CODEOWNERS               @SJAlanA
+/.github/pull_request_template.md @SJAlanA
 
 # Iris: agent memory + Briefing & Q&A
-# /src/memory.py /src/replay.py /src/brief/ /src/agents/briefing.py /src/agents/qa.py  @TBD-iris
+/src/memory.py                    @irisli0926
+/src/replay.py                    @irisli0926
+/src/brief/                       @irisli0926
+/src/agents/briefing.py           @irisli0926
+/src/agents/qa.py                 @irisli0926
+/demo/eval_case_1.md              @irisli0926
+/evals/memory/                    @irisli0926
 
 # Ishitha: task division + Orchestrator
-# /src/graph.py /src/agents/orchestrator.py /src/dashboard/ /run.py  @TBD-ishitha
+/src/graph.py                     @IshVemula
+/src/agents/orchestrator.py       @IshVemula
+/src/dashboard/                   @IshVemula
+/run.py                           @IshVemula
+/tests/conftest.py                @IshVemula
+/evals/traces/                    @IshVemula
+/evals/orchestration/             @IshVemula
+/docs/PRD.md                      @IshVemula
+/docs/IDEATION.md                 @IshVemula
+
+# Prompts belong to the agent's owner.
+/src/prompts/intel_*              @Parth6353653232
+/src/prompts/review_*             @SJAlanA
+/src/prompts/briefing_*           @irisli0926
+/src/prompts/qa_*                 @irisli0926

@@ -27,6 +27,10 @@ def lookup_decisions(
     return []
 
 
+def record_decision(run_id: str, hitl_event: dict) -> None:
+    """The stub stores nothing (added by Alan for src.hitl.apply_resolution; Iris's real module persists it)."""
+
+
 def log_tokens(
     agent: str,
     as_of: str,

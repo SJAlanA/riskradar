@@ -1,0 +1,32 @@
+{
+  "scenario_id": "scenario_5b",
+  "description": "Review limit: a review that always fails raises REVIEW_LIMIT on the third pass; the analyst stops the day",
+  "as_of": "2026-08-04",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": false,
+  "fault_injection": {
+    "review.always_fail": true
+  },
+  "hitl_resolutions": [
+    {
+      "condition": "REVIEW_LIMIT",
+      "decision": "stop",
+      "note": "Fault-injection test: withhold the brief",
+      "updates": {}
+    }
+  ],
+  "expected": {
+    "hitl_conditions": [
+      "REVIEW_LIMIT"
+    ],
+    "tiers": {},
+    "quiet_day": false,
+    "review_passed": false,
+    "brief_contains": [],
+    "brief_excludes": [],
+    "route_includes": [],
+    "route_excludes": [],
+    "final_status": "escalated"
+  }
+}

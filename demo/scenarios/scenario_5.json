@@ -1,0 +1,33 @@
+{
+  "scenario_id": "scenario_5",
+  "description": "Review send-back: an unsourced number and a future-dated citation are caught and fixed within two revisions",
+  "as_of": "2026-08-04",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": false,
+  "fault_injection": {
+    "briefing.unsourced_number": true,
+    "intel.future_citation": true
+  },
+  "hitl_resolutions": [],
+  "expected": {
+    "hitl_conditions": [],
+    "tiers": {
+      "S11": "elevated",
+      "S15": "elevated"
+    },
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [],
+    "brief_excludes": [
+      "recommend",
+      "you should"
+    ],
+    "route_includes": [
+      "review"
+    ],
+    "route_excludes": [],
+    "review_iterations_at_most": 3
+  },
+  "notes": "Review routes the look-ahead citation to intelligence (most upstream), which re-runs both branches; the briefing fault fires on the first pass only."
+}

@@ -1,0 +1,14 @@
+{
+  "eval": "guardrails_replay_audit",
+  "git_commit": "4460979",
+  "timestamp": "2026-11-20T22:38:49+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "status": "blocked: no saved replay in outputs/ (needs src/graph.py and the Briefing agent; then python run.py --replay)",
+  "hitl_by_condition_agents_direct_replay": {},
+  "targets": {
+    "advice": 0,
+    "untagged_numbers": 0,
+    "uncited_events": 0
+  }
+}
