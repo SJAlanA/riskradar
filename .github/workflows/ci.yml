@@ -168,7 +168,7 @@ jobs:
       STUB_CHECK_BLOCKING: "false"
     steps:
       - uses: actions/checkout@v4
-      - name: No "STUB: owned by" markers left in src/
+      - name: 'No "STUB: owned by" markers left in src/'
         run: |
           stubs=$(grep -rn "STUB: owned by" src/ || true)
           if [ -z "$stubs" ]; then echo "No stubs left."; exit 0; fi
