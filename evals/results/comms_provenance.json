@@ -1,0 +1,28 @@
+{
+  "git_commit": "a91e6d0",
+  "timestamp": "2026-11-20T00:37:48+00:00",
+  "mode": "offline",
+  "seed": null,
+  "input": "fixture day (evals/comms/fixture_day.json); full replay pending integration",
+  "metrics": {
+    "numbers_checked": 80,
+    "with_valid_provenance": 80,
+    "provenance_completeness_pct": 100.0,
+    "target_pct": 100.0,
+    "tool_parity_calls_checked": 181,
+    "tool_parity_mismatches": 0,
+    "fault_drop_provenance_detected": true
+  },
+  "by_run": {
+    "2026-08-03 (fixture)": {
+      "numbers": 80,
+      "with_valid_provenance": 80,
+      "brief_numbers": 0
+    },
+    "2026-08-03 (fixture+fault)": {
+      "numbers": 80,
+      "with_valid_provenance": 79,
+      "brief_numbers": 0
+    }
+  }
+}

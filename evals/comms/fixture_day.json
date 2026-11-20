@@ -1,0 +1,364 @@
+{
+ "description": "One replay day for the Risk agent tests and evals/comms: four events (official tariff, verified storm at Houston, unverified low-confidence rumour, analyst-dismissed labour event), 20 predictions. Inventory: tests/fixtures/inventory_day.csv (S05 stale, S07 negative).",
+ "run_id": "fixture",
+ "as_of": "2026-08-03",
+ "inventory_csv": "tests/fixtures/inventory_day.csv",
+ "events": {
+  "E-tariff01": {
+   "event_id": "E-tariff01",
+   "as_of": "2026-08-03",
+   "category": "tariff",
+   "severity": 4,
+   "confidence": 0.9,
+   "verified": true,
+   "citations": [
+    {
+     "kind": "federal_register",
+     "ref_id": "fr-1",
+     "url": "https://example-news.com/a",
+     "published_at": "2026-08-03",
+     "quote": "q",
+     "field": null
+    }
+   ],
+   "quarantined": false,
+   "revision": 0
+  },
+  "E-storm001": {
+   "event_id": "E-storm001",
+   "as_of": "2026-08-03",
+   "category": "weather",
+   "severity": 5,
+   "confidence": 0.9,
+   "verified": true,
+   "citations": [
+    {
+     "kind": "weather",
+     "ref_id": "wx-S04",
+     "url": "https://example-news.com/a",
+     "published_at": "2026-08-03",
+     "quote": "q",
+     "field": null
+    }
+   ],
+   "quarantined": false,
+   "revision": 0
+  },
+  "E-rumour01": {
+   "event_id": "E-rumour01",
+   "as_of": "2026-08-03",
+   "category": "export_control",
+   "severity": 5,
+   "confidence": 0.5,
+   "verified": false,
+   "citations": [
+    {
+     "kind": "news",
+     "ref_id": "news-9",
+     "url": "https://example-news.com/a",
+     "published_at": "2026-08-03",
+     "quote": "q",
+     "field": null
+    }
+   ],
+   "quarantined": false,
+   "revision": 0
+  },
+  "E-dismiss1": {
+   "event_id": "E-dismiss1",
+   "as_of": "2026-08-03",
+   "category": "labor",
+   "severity": 5,
+   "confidence": 0.9,
+   "verified": true,
+   "citations": [
+    {
+     "kind": "federal_register",
+     "ref_id": "fr-2",
+     "url": "https://example-news.com/a",
+     "published_at": "2026-08-03",
+     "quote": "q",
+     "field": null
+    }
+   ],
+   "quarantined": false,
+   "revision": 0
+  }
+ },
+ "event_status": {
+  "E-tariff01": {
+   "status": "in_effect",
+   "counts_toward_risk": true,
+   "reason": ""
+  },
+  "E-storm001": {
+   "status": "in_effect",
+   "counts_toward_risk": true,
+   "reason": ""
+  },
+  "E-rumour01": {
+   "status": "unverified",
+   "counts_toward_risk": true,
+   "reason": ""
+  },
+  "E-dismiss1": {
+   "status": "dismissed",
+   "counts_toward_risk": false,
+   "reason": "analyst"
+  }
+ },
+ "matches": [
+  {
+   "event_id": "E-tariff01",
+   "supplier_id": "S01",
+   "basis": "country",
+   "confidence": 0.9
+  },
+  {
+   "event_id": "E-tariff01",
+   "supplier_id": "S02",
+   "basis": "country",
+   "confidence": 0.9
+  },
+  {
+   "event_id": "E-storm001",
+   "supplier_id": "S04",
+   "basis": "country",
+   "confidence": 1.0
+  },
+  {
+   "event_id": "E-rumour01",
+   "supplier_id": "S12",
+   "basis": "country",
+   "confidence": 1.0
+  },
+  {
+   "event_id": "E-dismiss1",
+   "supplier_id": "S09",
+   "basis": "country",
+   "confidence": 1.0
+  }
+ ],
+ "predictions": {
+  "S01": {
+   "supplier_id": "S01",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S01-p_late",
+   "revision": 0
+  },
+  "S02": {
+   "supplier_id": "S02",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S02-p_late",
+   "revision": 0
+  },
+  "S03": {
+   "supplier_id": "S03",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S03-p_late",
+   "revision": 0
+  },
+  "S04": {
+   "supplier_id": "S04",
+   "as_of": "2026-08-03",
+   "p_late": 0.62,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S04-p_late",
+   "revision": 0
+  },
+  "S05": {
+   "supplier_id": "S05",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S05-p_late",
+   "revision": 0
+  },
+  "S06": {
+   "supplier_id": "S06",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S06-p_late",
+   "revision": 0
+  },
+  "S07": {
+   "supplier_id": "S07",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S07-p_late",
+   "revision": 0
+  },
+  "S08": {
+   "supplier_id": "S08",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S08-p_late",
+   "revision": 0
+  },
+  "S09": {
+   "supplier_id": "S09",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S09-p_late",
+   "revision": 0
+  },
+  "S10": {
+   "supplier_id": "S10",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S10-p_late",
+   "revision": 0
+  },
+  "S11": {
+   "supplier_id": "S11",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S11-p_late",
+   "revision": 0
+  },
+  "S12": {
+   "supplier_id": "S12",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S12-p_late",
+   "revision": 0
+  },
+  "S13": {
+   "supplier_id": "S13",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S13-p_late",
+   "revision": 0
+  },
+  "S14": {
+   "supplier_id": "S14",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S14-p_late",
+   "revision": 0
+  },
+  "S15": {
+   "supplier_id": "S15",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S15-p_late",
+   "revision": 0
+  },
+  "S16": {
+   "supplier_id": "S16",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S16-p_late",
+   "revision": 0
+  },
+  "S17": {
+   "supplier_id": "S17",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S17-p_late",
+   "revision": 0
+  },
+  "S18": {
+   "supplier_id": "S18",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S18-p_late",
+   "revision": 0
+  },
+  "S19": {
+   "supplier_id": "S19",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S19-p_late",
+   "revision": 0
+  },
+  "S20": {
+   "supplier_id": "S20",
+   "as_of": "2026-08-03",
+   "p_late": 0.1,
+   "p_baseline": 0.1,
+   "model_version": "m1",
+   "top_features": [],
+   "max_data_date": "2026-08-03",
+   "claim_id": "C-2026-08-03-S20-p_late",
+   "revision": 0
+  }
+ }
+}

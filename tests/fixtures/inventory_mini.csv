@@ -1,0 +1,4 @@
+date,supplier_id,on_hand_units,in_transit_units,daily_usage_units
+2026-08-01,S04,300,60,90
+2026-08-03,S04,300,60,90
+2026-08-04,S04,9999,0,90
