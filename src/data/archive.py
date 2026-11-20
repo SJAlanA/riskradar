@@ -186,7 +186,11 @@ def _jsonl_items(source: str, rel: str | None, as_of: str, lookback_days: int | 
     items = []
     for path in files:
         for row in _read_jsonl(path):
-            row = {**row, "source": source, "published_at": _iso(row.get("published_at"), f"{path} {row.get('item_id')}")}
+            row = {
+                **row,
+                "source": source,
+                "published_at": _iso(row.get("published_at"), f"{path} {row.get('item_id')}"),
+            }
             if (not row.get("planted") or _include_planted()) and _in_window(row["published_at"], as_of, lookback_days):
                 items.append(row)
     return sorted(items, key=lambda r: (r["published_at"], r["item_id"]))

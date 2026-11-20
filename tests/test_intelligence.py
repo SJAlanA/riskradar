@@ -96,7 +96,13 @@ def test_golden_match_cases_from_alan():
 
 def test_rules_classifier_finds_vietnamese_made_and_hs_codes():
     title = "U.S. adds 20 percent duty on Vietnamese-made plastic parts under HTS 3926.90, effective Sept. 1, 2026"
-    item = {"item_id": "i", "source": "news", "published_at": "2026-08-10", "url": "https://a.example/x", "title": title}
+    item = {
+        "item_id": "i",
+        "source": "news",
+        "published_at": "2026-08-10",
+        "url": "https://a.example/x",
+        "title": title,
+    }
     event, evidence, _ = classifier.classify_item(item, SUPPLIERS, "2026-08-10", 0)
     assert (event["category"], event["countries"], event["hs_codes"]) == ("tariff", ["VN"], ["392690"])
     assert (event["rate_pct"], event["effective_date"]) == (20.0, "2026-09-01")
@@ -353,7 +359,9 @@ def test_same_event_from_different_sources_gets_one_id():
 
 
 def test_event_key_anchors():
-    assert keys.event_key(_event(category="sanctions", entities=["Acme Trading Co., Ltd."])) == "sanctions|||acme trading"
+    assert (
+        keys.event_key(_event(category="sanctions", entities=["Acme Trading Co., Ltd."])) == "sanctions|||acme trading"
+    )
     assert keys.event_key(_event(category="weather", location="Kaohsiung")) == "weather|||kaohsiung|2026-W33"
     assert keys.event_key(_event(category="geopolitical", countries=["TW"])) == "geopolitical|TW||2026-W33"
 

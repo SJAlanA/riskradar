@@ -4,6 +4,25 @@
     "end": "2026-09-12"
   },
   "files": {
+    "federal_register/fr.jsonl": {
+      "source_url": "https://www.federalregister.gov/api/v1/documents.json",
+      "retrieved_at": "2026-11-20T18:59:26+00:00",
+      "sha256": "eeef2e8a343dd9832e99c3708c73a0c69daf4ce0b27a5596f8b8f79bdb7dcdf8",
+      "rows": 766,
+      "bytes": 638652,
+      "window": {
+        "start": "2026-06-10",
+        "end": "2026-09-12"
+      },
+      "terms": [
+        "tariff",
+        "\"section 232\"",
+        "\"section 301\"",
+        "antidumping",
+        "\"export controls\"",
+        "\"entity list\""
+      ]
+    },
     "planted/federal_register.jsonl": {
       "source_url": "synthetic (written by hand for tests; not real data)",
       "retrieved_at": "2026-11-20T01:06:09+00:00",
@@ -27,6 +46,286 @@
       "rows": 1,
       "bytes": 362,
       "planted": true
+    },
+    "sanctions/actions.jsonl": {
+      "source_url": "https://ofac.treasury.gov/recent-actions",
+      "retrieved_at": "2026-11-20T18:51:10+00:00",
+      "sha256": "7f1aed4cd653f35de552e568fa978e7af99926fffcf38347efd47c70e8945113",
+      "rows": 229,
+      "bytes": 99691,
+      "window": {
+        "start": "2025-07-15",
+        "end": "2026-09-12"
+      }
+    },
+    "sanctions/sdn.csv": {
+      "source_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "retrieved_at": "2026-11-20T18:51:10+00:00",
+      "sha256": "efef1e3748f038400bf7e72bd33733fef04d863505eb9e78503eb4518694faff",
+      "rows": 12034,
+      "bytes": 3399548,
+      "individuals_dropped": true,
+      "entries_dated_by_actions": 532
+    },
+    "weather/S01.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:11+00:00",
+      "sha256": "b3a74cf873983889a722fd934284593e29971ce20f6945872e70d6a01969803c",
+      "rows": 608,
+      "bytes": 18375,
+      "lat": 22.5431,
+      "lon": 114.0579,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S02.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:16+00:00",
+      "sha256": "343f12f8e170e91298adbb4354b80da90d7e7c09dd5de6b32b96b35aa4d347cd",
+      "rows": 608,
+      "bytes": 18165,
+      "lat": 29.8683,
+      "lon": 121.544,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S03.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:20+00:00",
+      "sha256": "a24955c09c9c633e5fca879d009506820c44d1bf6de954099adc7af527dd6faf",
+      "rows": 608,
+      "bytes": 18241,
+      "lat": 25.6866,
+      "lon": -100.3161,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S04.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:24+00:00",
+      "sha256": "9ec3d71870b7c4c83749876c0524bef9110632cd2a783041268cec55aafdaee6",
+      "rows": 608,
+      "bytes": 18293,
+      "lat": 29.7604,
+      "lon": -95.3698,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S05.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:28+00:00",
+      "sha256": "cb035e8e20c2f577b5deef3707cd022dc6cc16557c26e4b7109bffec58a45157",
+      "rows": 608,
+      "bytes": 18392,
+      "lat": 22.6273,
+      "lon": 120.3014,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S06.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:29+00:00",
+      "sha256": "6b66479e58e2fc55a30b93248594b44da07d10d4f06170cadbf0a059cdf9d473",
+      "rows": 608,
+      "bytes": 18389,
+      "lat": 24.8138,
+      "lon": 120.9675,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S07.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:31+00:00",
+      "sha256": "79efac75a44dbbda33594b47302f3969b1a041663b571d5707ee7a82cca6c611",
+      "rows": 608,
+      "bytes": 18443,
+      "lat": 10.8231,
+      "lon": 106.6297,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S08.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:35+00:00",
+      "sha256": "7f8d541ae2a04b65e1ce6ede1df01638623d99f33e3a5ef61bc569231d40b869",
+      "rows": 608,
+      "bytes": 18349,
+      "lat": 13.0827,
+      "lon": 80.2707,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S09.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:38+00:00",
+      "sha256": "ab1d5ba96ce03cfd29b0b4a26fff2786ab001369a5bc13c1f7f158e6d3398608",
+      "rows": 608,
+      "bytes": 17927,
+      "lat": 48.7758,
+      "lon": 9.1829,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S10.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:39+00:00",
+      "sha256": "6dc687a74c03b6ee1c57e2e850471e5fbc99051c6a695d93c9deb9346a85ec70",
+      "rows": 608,
+      "bytes": 18126,
+      "lat": 43.2557,
+      "lon": -79.8711,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S11.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:43+00:00",
+      "sha256": "3718fc0930a06a25e47db95b6a0388188c90cf2af903da6b406846007b84ce3f",
+      "rows": 608,
+      "bytes": 18096,
+      "lat": 35.1796,
+      "lon": 129.0756,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S12.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:45+00:00",
+      "sha256": "4cf242b0f472af4e5677f596164efaa32719d9fcfd366af12533181e12776694",
+      "rows": 608,
+      "bytes": 18414,
+      "lat": 5.4141,
+      "lon": 100.3288,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S13.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:46+00:00",
+      "sha256": "01b67487f586fa6f753d8f6a471952ad6f8a65edcdcd2041d0395bfbea31ad13",
+      "rows": 608,
+      "bytes": 18093,
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S14.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:47+00:00",
+      "sha256": "9e005487e66f67d71c51b0c66fa96e9523e6e2dee2808bebda875981c70f8341",
+      "rows": 608,
+      "bytes": 18031,
+      "lat": 40.1885,
+      "lon": 29.061,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S15.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:48+00:00",
+      "sha256": "ba069ce37980ab2e67a7a7240d1de31b3ff86767abf7917d6c1b6da01cd1cb38",
+      "rows": 608,
+      "bytes": 18378,
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S16.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:50+00:00",
+      "sha256": "57bfac9eb304605a4c4280591bf43f37423f48673e3e6168fa901f9815186951",
+      "rows": 608,
+      "bytes": 18187,
+      "lat": 20.5888,
+      "lon": -100.3899,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S17.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:51+00:00",
+      "sha256": "42d7bea8fbb06a290e4cc4398760f5166252ef497cab8db0da7d528a9782b7a2",
+      "rows": 608,
+      "bytes": 18037,
+      "lat": 45.4642,
+      "lon": 9.19,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S18.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:52+00:00",
+      "sha256": "e1d0bb693f1f15a63035cc3c7180540748c391245a4ef0572183b01b1dab649a",
+      "rows": 608,
+      "bytes": 18294,
+      "lat": 29.9511,
+      "lon": -90.0715,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S19.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:53+00:00",
+      "sha256": "b11cd76b0fd54bf37c294b825696d450f925b7724d328862495f52ae1e893b24",
+      "rows": 608,
+      "bytes": 18397,
+      "lat": 23.8103,
+      "lon": 90.4125,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
+    },
+    "weather/S20.csv": {
+      "source_url": "https://archive-api.open-meteo.com/v1/archive",
+      "retrieved_at": "2026-11-20T18:51:54+00:00",
+      "sha256": "f3df814a8ae58202267f58effd4789625bd20c5ff25b4afe1880f8ee7fd008e1",
+      "rows": 608,
+      "bytes": 18390,
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "window": {
+        "start": "2025-01-13",
+        "end": "2026-09-12"
+      }
     }
   }
 }

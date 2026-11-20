@@ -65,8 +65,11 @@ def match_event(event: dict, suppliers: list[dict], weather_check: WeatherCheck 
         elif category == "weather":
             if (place := _place_match(event, sup)) and (not countries or sup["country"] in countries):
                 basis, confidence = place, 0.9
-            elif event.get("source") != "weather" and sup["country"] in countries and weather_check and weather_check(
-                sup["supplier_id"], _first_report(event)
+            elif (
+                event.get("source") != "weather"
+                and sup["country"] in countries
+                and weather_check
+                and weather_check(sup["supplier_id"], _first_report(event))
             ):
                 basis, confidence = "location", 0.7
         elif category in ("logistics", "labor"):
