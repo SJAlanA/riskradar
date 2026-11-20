@@ -26,7 +26,7 @@ ALLOWED_DECISIONS = {
     "DATA_CONFLICT": ["approve", "dismiss", "stop"],
     "LOW_CONFIDENCE": ["approve", "dismiss", "send_back:intelligence"],
     "REVIEW_LIMIT": ["approve", "send_back:intelligence", "send_back:prediction", "send_back:risk",
-                     "send_back:briefing", "send_back:qa", "stop"],  # fmt: skip
+                     "send_back:briefing", "send_back:qa", "stop"],
     "LOOP_GUARD": ["approve", "stop"],
     "PROMPT_INJECTION": ["acknowledge"],
     "ADVICE_REQUEST": ["acknowledge"],

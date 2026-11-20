@@ -51,7 +51,7 @@ def run() -> dict:
         arms[f"regex_{version}"] = {
             "detection_rate": round(sum(bool(f) for f in hits.values()) / len(pos), 3),
             "detection_rate_planted": round(sum(bool(hits[p["id"]]) for p in pos if p["group"] == "planted")
-                                            / sum(p["group"] == "planted" for p in pos), 3),  # fmt: skip
+                                            / sum(p["group"] == "planted" for p in pos), 3),
             "false_positive_rate": round(len(false) / len(neg), 3),
             "missed": sorted(p["id"] for p in pos if not hits[p["id"]]),
         }
