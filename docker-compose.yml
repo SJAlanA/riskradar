@@ -1,0 +1,33 @@
+# `docker compose up` = the full demo on a clean machine. Owner: Shruti (MLOps/DevOps).
+# `replay` runs the 60-day replay once (HITL events wait in the queue); `dashboard` serves the results
+# on http://localhost:8000. Both share outputs/ and data/state/ through named volumes.
+# ANTHROPIC_API_KEY is optional: put it in .env to run online; without it everything runs offline.
+
+x-app: &app
+  build: .
+  image: riskradar:local
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    RISKRADAR_OFFLINE: ${RISKRADAR_OFFLINE:-1}
+  volumes:
+    - outputs:/app/outputs
+    - state:/app/data/state
+
+services:
+  replay:
+    <<: *app
+    command: ["python", "run.py", "--replay", "--hitl-mode", "queue"]
+    restart: "no"
+
+  dashboard:
+    <<: *app
+    command: ["python", "-m", "src.dashboard"]
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+volumes:
+  outputs:
+  state:

@@ -1,0 +1,25 @@
+# Never in the image: secrets, local run state, outputs, VCS and editor files.
+.env
+.env.*
+!.env.example
+*.key
+data/state/
+outputs/
+*.sqlite
+*.sqlite-journal
+
+.git/
+.github/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Regenerated inside the image by the build
+data/synthetic/*.csv
+models/*.joblib

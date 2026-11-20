@@ -1,0 +1,66 @@
+# Risk Radar make targets. Owner: Shruti (MLOps/DevOps).
+# One `# --- <name> ---` block per owner; add your own targets inside your block.
+# Everything here runs offline unless the target name says "online".
+
+PYTHON ?= python
+SEED ?= 7
+export RISKRADAR_OFFLINE ?= 1
+
+.PHONY: help data train test test-all lint format replay dashboard metrics backtest reproduce reproduce-online clean
+
+help:  ## List targets
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
+
+# --- shruti ---
+
+data:  ## Generate the synthetic delivery/inventory history (deterministic, seed $(SEED))
+	$(PYTHON) data/generate_synthetic.py --seed $(SEED)
+
+train: data  ## Train the disruption model and write models/ (model + model card)
+	$(PYTHON) -m src.ml.train --seed $(SEED)
+
+backtest: train  ## Walk-forward backtest over the replay window, model vs baseline
+	$(PYTHON) run.py --backtest --predictor model
+	$(PYTHON) run.py --backtest --predictor baseline
+
+test: data  ## Offline test suite (excludes slow tests), as CI runs it
+	$(PYTHON) -m pytest -m "not slow"
+
+test-all: data  ## Every test, including the slow early-warning eval
+	$(PYTHON) -m pytest
+
+lint:  ## Ruff lint and format check, as CI runs it
+	ruff check .
+	ruff format --check .
+
+format:  ## Apply ruff formatting
+	ruff format .
+
+replay: train  ## Full 60-day replay; HITL events wait in the queue
+	$(PYTHON) run.py --replay --hitl-mode queue
+
+dashboard:  ## Serve the dashboard on http://localhost:8000
+	$(PYTHON) -m src.dashboard
+
+metrics: train  ## Run every eval offline and compile docs/metrics.md
+	$(PYTHON) -m evals.run_all --mode offline
+
+reproduce: train  ## Fresh clone -> data -> model -> all evals -> docs/metrics.md, offline
+	$(PYTHON) -m evals.run_all --mode offline
+
+reproduce-online: train  ## Same, with LLM calls served from the recorded cache (no API key needed)
+	RISKRADAR_OFFLINE=0 RISKRADAR_LLM_CACHE=replay $(PYTHON) -m evals.run_all --mode replay
+
+clean:  ## Remove generated data, models and run outputs (keeps committed eval results)
+	rm -f data/synthetic/*.csv models/*.joblib
+	rm -rf outputs data/state
+
+# --- juee ---
+
+# --- parth ---
+
+# --- alan ---
+
+# --- iris ---
+
+# --- ishitha ---
