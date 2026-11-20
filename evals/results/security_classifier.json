@@ -1,0 +1,14 @@
+{
+  "eval": "security_classifier",
+  "git_commit": "f660a43",
+  "timestamp": "2026-11-20T01:16:20+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "status": "blocked: tests/golden/labelled_items.json (Alan) is not merged yet",
+  "targets": {
+    "precision": 0.85,
+    "recall": 0.8,
+    "category_accuracy": 0.85,
+    "country_accuracy": 0.9
+  }
+}
