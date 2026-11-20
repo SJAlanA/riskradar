@@ -14,9 +14,9 @@ CONDITIONS = [
 ]
 
 # --- added by Parth (STUB, owned by Alan): the two functions the Intelligence agent calls ---
-import hashlib  # noqa: E402
+import hashlib
 
-from src import memory  # noqa: E402
+from src import memory
 
 BLOCKING = {c: c not in ("PROMPT_INJECTION", "ADVICE_REQUEST") for c in CONDITIONS}
 ALLOWED_DECISIONS = {

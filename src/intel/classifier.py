@@ -160,7 +160,7 @@ def _rules_fields(item: dict, suppliers: list[dict]) -> dict:
             fields["effective_date"] = (parse_date(m.group(0)), text[trigger.start() : trigger.end() + m.end()])
             break
     if places := find_places(text, suppliers):
-        city = sorted(places)[0]
+        city = min(places)
         fields["location"] = (city, places[city])
     severity, sev_quote = BASE_SEVERITY[fields["category"][0]], fields["category"][1]
     if m := next((m for p in _INTENSIFIER_RES if (m := p.search(text))), None):
@@ -246,7 +246,7 @@ def _llm_fields(output: ClassifierOutput, item: dict, suppliers: list[dict]) -> 
         fields["countries"] = [(iso, q) for iso, q in fields["countries"] if iso != IMPORTER]
     if output.location:
         places = find_places(output.location.quote, suppliers)
-        fields["location"] = (sorted(places)[0] if places else output.location.value.strip(), output.location.quote)
+        fields["location"] = (min(places) if places else output.location.value.strip(), output.location.quote)
     if output.effective_date and (iso := parse_date(output.effective_date.value)):
         fields["effective_date"] = (iso, output.effective_date.quote)
     if output.rate_pct:
