@@ -215,7 +215,9 @@ def _dismissed_by_send_back(state: dict) -> set[str]:
     for msg in messages.send_backs_for(state, AGENT):
         updates = msg["payload"].get("updates") or {}
         for eid, change in updates.items():
-            if isinstance(change, dict) and (change.get("decision") == "dismiss" or change.get("status") == "dismissed"):
+            if isinstance(change, dict) and (
+                change.get("decision") == "dismiss" or change.get("status") == "dismissed"
+            ):
                 dismissed.add(eid)
     return dismissed
 
