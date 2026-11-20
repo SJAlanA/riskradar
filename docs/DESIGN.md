@@ -87,12 +87,12 @@ All rounding is round-half-up (`formulas.round_half_up`, `Decimal`), never Pytho
 
 | Tool | Value | Example |
 | --- | --- | --- |
-| `days_of_cover(on_hand_units, in_transit_units, daily_usage_units)` | float days, 1 decimal. Usage ≤ 0 → cap (999.0, note "zero usage, capped"); negative on-hand → 0.0 (note "negative inventory"; Risk raises `DATA_CONFLICT`) | `(1,200 + 300) / 80 = 18.8 days` |
-| `revenue_at_risk(revenue_dependency_usd, expected_delay_days, days_of_cover, probability)` | int usd = dep / 365 × max(0, delay − cover) × probability | `28,800,000 / 365 × max(0, 10 − 4.0) × 0.80 = $378,740` |
-| `risk_score(p_late, event_severity, match_confidence, days_of_cover, single_source)` | int 0-100 = 100 × (0.45·p_late + 0.35·(severity/5)·confidence + 0.20·max(0, 1 − cover/30)), +5 single source, cap 100 | p_late 0.62, severity 4, conf 0.90, cover 4.0, single → 70 + 5 = **75** |
-| `risk_tier(score)` | tier from `config.tiers` (40 elevated, 60 high, 80 critical) | `75 → high` |
-| `what_if_delay(supplier_id, delay_days, as_of)` | revenue at risk with probability 1.0 and the latest inventory row ≤ `as_of`; `inputs` also returns the days short | `S04 delayed 21 days` |
-| `compare(a, b)` | a − b; note "equal" or "differs" | Review re-checks |
+| `days_of_cover(on_hand_units, in_transit_units, daily_usage_units)` | float days, 1 decimal. Usage ≤ 0 → cap (999.0, note "zero usage, capped"); above the cap → 999.0 (note "above the cap, capped"); negative stock → 0.0 (note "negative inventory"; Risk raises `DATA_CONFLICT`) | `(1,200 + 300) / 80 = 18.8 days` |
+| `revenue_at_risk(revenue_dependency_usd, expected_delay_days, days_of_cover, probability)` | int usd = dep / 365 × max(0, delay − cover) × probability | `28,800,000 / 365 × max(0, 10 - 4.0) × 0.8 = $378,740` |
+| `risk_score(p_late, event_severity, match_confidence, days_of_cover, single_source)` | int 0-100 = 100 × (0.45·p_late + 0.35·(severity/5)·confidence + 0.20·max(0, 1 − cover/30)), +5 single source, cap 100 | `100 × (0.45 × 0.62 + 0.35 × 4/5 × 0.9 + 0.2 × max(0, 1 - 4.0/30)) = 70, +5 single source = 75` |
+| `risk_tier(score)` | tier from `config.tiers` (40 elevated, 60 high, 80 critical) | `75 ≥ 60 and < 80 → high` |
+| `what_if_delay(supplier_id, delay_days, as_of)` | int usd: revenue at risk with probability 1.0 and the latest inventory row ≤ `as_of`; `method_note` carries `days_short`, `days_of_cover` and `inventory_date` (for a days-short claim, call `compare(delay_days, days_of_cover)`) | `S04 delayed 21 days, cover (300 + 60) / 90 = 4.0 days (inventory 2026-08-03), 17.0 days short: … = $1,341,370` |
+| `compare(a, b)` | numbers: a − b; text (tiers): 0 if equal else 1; note "equal" or "differs" | `18.8 - 18.7 = 0.1` |
 | `count_items(label, item_ids)` | count of distinct ids | `count of suppliers at high or critical = 3 (S04, S06, S12)` |
 
 `call_tool(name, **kwargs)` (`src/tools/risk_client.py`) uses one persistent stdio MCP session per process. `RISK_TOOLS_INPROCESS=1` calls `formulas.py` directly; both paths return identical dicts. Every call goes to `risk_client.CALL_LOG`. An unknown tool or a bad argument raises `ToolError`.
@@ -105,7 +105,7 @@ All rounding is round-half-up (`formulas.round_half_up`, `Decimal`), never Pytho
 {"claim_id": "C-2026-08-03-S04-revenue_at_risk", "value": 378740, "unit": "usd",
  "tool": "revenue_at_risk",
  "inputs": {"revenue_dependency_usd": 28800000, "expected_delay_days": 10, "days_of_cover": 4.0, "probability": 0.8},
- "formula": "28,800,000 / 365 × max(0, 10 − 4.0) × 0.80 = $378,740",
+ "formula": "28,800,000 / 365 × max(0, 10 - 4.0) × 0.8 = $378,740",
  "sources": [{"kind": "company", "ref_id": "S04", "url": null, "published_at": null, "quote": null, "field": "revenue_dependency_usd"},
              {"kind": "inventory", "ref_id": "S04:2026-08-03", "url": null, "published_at": "2026-08-03", "quote": null, "field": null}],
  "computed_by": "risk", "as_of": "2026-08-03", "at": "2026-11-19T15:02:11+00:00", "revision": 0}
@@ -151,4 +151,6 @@ All rounding is round-half-up (`formulas.round_half_up`, `Decimal`), never Pytho
 | `state.SHARED_KEYS` | `src/state.py` | the keys any agent may append to (`hitl`, `handoffs`, `token_log`), kept out of the per-agent output hash |
 | `usage` also carries `agent`, `as_of`, `prompt_name` | `src/llm.py` | so callers can pass usage straight to `memory.log_tokens` |
 | `RISKRADAR_AI=off` makes `invoke` fall back with `ai_off` | `src/llm.py` | one switch for Alan's rules-only comparison system |
+| `RISKRADAR_INVENTORY_CSV` (optional; default `data/synthetic/inventory.csv`) | `src/tools/inventory.py` | lets tests and evals point the tools (and the MCP server process) at a fixture |
+| Analyst tier override in a risk send-back: `updates = {"<supplier_id>": {"tier", "event_id", "note"}}` | `src/agents/risk.py` | the shape Alan's `apply_resolution` should send; Risk writes an `analyst` provenance record |
 | `untrusted: yes` prompt header | `src/prompts/*.md` | lets `invoke` prepend `UNTRUSTED_PREAMBLE` instead of every caller remembering to |
