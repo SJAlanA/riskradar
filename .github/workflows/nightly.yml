@@ -29,7 +29,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
-      - run: python data/generate_synthetic.py --seed 7
+      - run: python data/generate_synthetic.py --seed 7 && python -m src.ml.train --seed 7
       - name: Full 60-day replay (offline, HITL auto-approve test harness)
         run: |
           if [ -f run.py ]; then
