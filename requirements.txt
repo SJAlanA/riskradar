@@ -12,3 +12,17 @@ ruff==0.17.6
 # --- parth ---
 rapidfuzz==3.13.0  # sanctions name matching (src/intel/sanctions.py)
 requests==2.32.3  # archive fetch scripts only (scripts/fetch_*.py)
+
+# --- shruti ---
+numpy==2.4.6
+scipy==1.17.1  # pinned explicitly: scikit-learn's numerics depend on it, so it is part of model reproducibility
+scikit-learn==1.9.1
+pandas==3.1.1
+joblib==1.6.0
+matplotlib==3.11.2
+
+# --- alan ---
+
+# --- iris ---
+
+# --- ishitha ---
