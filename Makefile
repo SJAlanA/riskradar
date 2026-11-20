@@ -19,14 +19,13 @@ data:  ## Generate the synthetic delivery/inventory history (deterministic, seed
 train: data  ## Train the disruption model and write models/ (model + model card)
 	$(PYTHON) -m src.ml.train --seed $(SEED)
 
-backtest: train  ## Walk-forward backtest over the replay window, model vs baseline
-	$(PYTHON) run.py --backtest --predictor model
-	$(PYTHON) run.py --backtest --predictor baseline
+backtest: train  ## Walk-forward backtest, model vs baseline -> evals/results/devops_*.json, docs/metrics/mlops_devops.md
+	$(PYTHON) -m evals.devops.backtest_eval
 
-test: data  ## Offline test suite (excludes slow tests), as CI runs it
+test: train  ## Offline test suite (excludes slow tests), as CI runs it
 	$(PYTHON) -m pytest -m "not slow"
 
-test-all: data  ## Every test, including the slow early-warning eval
+test-all: train  ## Every test, including the slow early-warning eval
 	$(PYTHON) -m pytest
 
 lint:  ## Ruff lint and format check, as CI runs it

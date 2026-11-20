@@ -1,0 +1,130 @@
+{
+  "name": "disruption_gbm",
+  "version": "gbm-58a21678",
+  "seed": 7,
+  "algorithm": "sklearn 1.9.1 HistGradientBoostingClassifier",
+  "hyperparameters": {
+    "learning_rate": 0.03,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "max_iter": 200,
+    "early_stopping": false
+  },
+  "hyperparameter_search": [
+    {
+      "params": {
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      },
+      "validation_auc": 0.5632
+    },
+    {
+      "params": {
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      },
+      "validation_auc": 0.5648
+    },
+    {
+      "params": {
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      },
+      "validation_auc": 0.5859
+    },
+    {
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      },
+      "validation_auc": 0.4788
+    },
+    {
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      },
+      "validation_auc": 0.5046
+    },
+    {
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      },
+      "validation_auc": 0.5821
+    }
+  ],
+  "target": "1 if a delivery due in (as_of, as_of + horizon_days] is >= late_days late",
+  "disruption_config": {
+    "late_days": 5,
+    "horizon_days": 28
+  },
+  "training_range": {
+    "first_as_of": "2025-04-15",
+    "last_as_of": "2026-06-16",
+    "rows": 8560
+  },
+  "validation_range": {
+    "first_as_of": "2026-03-02",
+    "last_as_of": "2026-06-16",
+    "rows": 2140
+  },
+  "positive_rate": {
+    "training": 0.1243,
+    "validation": 0.0855
+  },
+  "features": [
+    "late_rate_30d",
+    "late_rate_90d",
+    "lead_time_mean_90d",
+    "lead_time_std_90d",
+    "lead_time_trend_14d",
+    "open_po_count",
+    "max_days_overdue",
+    "days_of_cover",
+    "weather_max_gust_7d",
+    "weather_precip_7d",
+    "news_country_7d",
+    "news_country_30d",
+    "lead_time_days",
+    "single_source",
+    "safety_stock_days"
+  ],
+  "unobserved_features": [],
+  "excluded_features": [],
+  "threshold": 0.526254,
+  "threshold_rule": "best F1 on validation with at most 5 false alarms per 100 supplier-days",
+  "baseline": {
+    "version": "baseline-late-rate-90d",
+    "threshold": 0.583333
+  },
+  "validation_metrics": {
+    "model": {
+      "auc": 0.5859,
+      "brier": 0.1021,
+      "precision": 0.0233,
+      "recall": 0.0109,
+      "threshold": 0.526254
+    },
+    "baseline": {
+      "auc": 0.5639,
+      "brier": 0.1009,
+      "precision": 0.1712,
+      "recall": 0.1038,
+      "threshold": 0.583333
+    }
+  }
+}
