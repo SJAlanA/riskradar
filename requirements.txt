@@ -8,3 +8,7 @@ langgraph-checkpoint-sqlite==3.1.3
 mcp==1.30.0  # 1.x keeps FastMCP (contract section 1); 2.x renamed it to MCPServer
 pytest==9.2.0
 ruff==0.17.6
+
+# --- parth ---
+rapidfuzz==3.13.0  # sanctions name matching (src/intel/sanctions.py)
+requests==2.32.3  # archive fetch scripts only (scripts/fetch_*.py)
