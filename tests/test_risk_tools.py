@@ -38,8 +38,19 @@ def test_half_cases_differ_from_python_round():
     assert round(0.25, 1) == 0.2 and round_half_up(0.25, 1) == 0.3
 
 
-@pytest.mark.parametrize("score, tier", [(0, "low"), (39, "low"), (40, "elevated"), (59, "elevated"),
-                                         (60, "high"), (79, "high"), (80, "critical"), (100, "critical")])
+@pytest.mark.parametrize(
+    "score, tier",
+    [
+        (0, "low"),
+        (39, "low"),
+        (40, "elevated"),
+        (59, "elevated"),
+        (60, "high"),
+        (79, "high"),
+        (80, "critical"),
+        (100, "critical"),
+    ],
+)
 def test_tier_boundaries(score, tier):
     assert call_tool("risk_tier", score=score)["value"] == tier
 
@@ -47,25 +58,36 @@ def test_tier_boundaries(score, tier):
 def test_formula_text_is_readable():
     result = call_tool("days_of_cover", on_hand_units=1200, in_transit_units=300, daily_usage_units=80)
     assert result["formula"] == "(1,200 + 300) / 80 = 18.8 days"
-    assert result == {"value": 18.8, "formula": "(1,200 + 300) / 80 = 18.8 days", "tool": "days_of_cover",
-                      "inputs": {"on_hand_units": 1200, "in_transit_units": 300, "daily_usage_units": 80},
-                      "method_note": ""}
+    assert result == {
+        "value": 18.8,
+        "formula": "(1,200 + 300) / 80 = 18.8 days",
+        "tool": "days_of_cover",
+        "inputs": {"on_hand_units": 1200, "in_transit_units": 300, "daily_usage_units": 80},
+        "method_note": "",
+    }
 
 
-@pytest.mark.parametrize("name, kwargs", [
-    ("no_such_tool", {}),
-    ("days_of_cover", {"on_hand_units": 1, "in_transit_units": 1}),
-    ("days_of_cover", {"on_hand_units": 1, "in_transit_units": 1, "daily_usage_units": 1, "extra": 1}),
-    ("days_of_cover", {"on_hand_units": "12", "in_transit_units": 1, "daily_usage_units": 1}),
-    ("risk_tier", {"score": True}),
-    ("risk_score", {"p_late": 0.1, "event_severity": 1, "match_confidence": 0.5, "days_of_cover": 1.0,
-                    "single_source": 1}),
-    ("risk_score", {"p_late": 1.5, "event_severity": 1, "match_confidence": 0.5, "days_of_cover": 1.0,
-                    "single_source": False}),
-    ("risk_tier", {"score": 101}),
-    ("what_if_delay", {"supplier_id": "S99", "delay_days": 5, "as_of": "2026-08-03"}),
-    ("what_if_delay", {"supplier_id": "S04", "delay_days": 5, "as_of": "2026-07-01"}),
-])
+@pytest.mark.parametrize(
+    "name, kwargs",
+    [
+        ("no_such_tool", {}),
+        ("days_of_cover", {"on_hand_units": 1, "in_transit_units": 1}),
+        ("days_of_cover", {"on_hand_units": 1, "in_transit_units": 1, "daily_usage_units": 1, "extra": 1}),
+        ("days_of_cover", {"on_hand_units": "12", "in_transit_units": 1, "daily_usage_units": 1}),
+        ("risk_tier", {"score": True}),
+        (
+            "risk_score",
+            {"p_late": 0.1, "event_severity": 1, "match_confidence": 0.5, "days_of_cover": 1.0, "single_source": 1},
+        ),
+        (
+            "risk_score",
+            {"p_late": 1.5, "event_severity": 1, "match_confidence": 0.5, "days_of_cover": 1.0, "single_source": False},
+        ),
+        ("risk_tier", {"score": 101}),
+        ("what_if_delay", {"supplier_id": "S99", "delay_days": 5, "as_of": "2026-08-03"}),
+        ("what_if_delay", {"supplier_id": "S04", "delay_days": 5, "as_of": "2026-07-01"}),
+    ],
+)
 def test_bad_calls_raise_tool_error(name, kwargs):
     with pytest.raises(ToolError):
         call_tool(name, **kwargs)
@@ -73,8 +95,10 @@ def test_bad_calls_raise_tool_error(name, kwargs):
 
 def test_what_if_never_looks_ahead():
     # the fixture has a huge stock row on 2026-08-04; as of 08-03 it must not be used
-    assert "inventory_date=2026-08-03" in call_tool("what_if_delay", supplier_id="S04", delay_days=21,
-                                                    as_of="2026-08-03")["method_note"]
+    assert (
+        "inventory_date=2026-08-03"
+        in call_tool("what_if_delay", supplier_id="S04", delay_days=21, as_of="2026-08-03")["method_note"]
+    )
 
 
 def test_calls_are_logged():

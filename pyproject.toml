@@ -7,3 +7,8 @@ markers = ["slow: long-running evaluation tests (excluded in CI with -m 'not slo
 line-length = 120
 target-version = "py311"
 extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# PYI041 rewrites `int | float` to `float`; the MCP server's pydantic validation would then turn 1200 into
+# 1200.0 and the echoed tool inputs would differ from the in-process path (tests/test_risk_tools.py parity).
+ignore = ["PYI041"]

@@ -26,8 +26,11 @@ def _rows_by_supplier(path: Path, mtime: float) -> dict[str, list[dict]]:
     with path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             try:
-                parsed = {"date": row["date"], "supplier_id": row["supplier_id"],
-                          **{k: _number(row[k]) for k in NUMERIC}}
+                parsed = {
+                    "date": row["date"],
+                    "supplier_id": row["supplier_id"],
+                    **{k: _number(row[k]) for k in NUMERIC},
+                }
             except (KeyError, ValueError) as exc:
                 raise ValueError(f"{path}: malformed inventory row {row}: {exc}") from exc
             by_supplier.setdefault(parsed["supplier_id"], []).append(parsed)

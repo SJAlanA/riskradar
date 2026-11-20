@@ -30,7 +30,7 @@ def round_half_up(value: float, ndigits: int = 0) -> float:
 
 def _d(name: str, value: Any) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, int | float):
-        raise ValueError(f"{name} must be a number, got {value!r}")
+        raise TypeError(f"{name} must be a number, got {value!r}")
     return Decimal(str(value))
 
 
@@ -50,46 +50,71 @@ def _result(tool: str, value: Any, formula: str, inputs: dict, note: str = "") -
 
 def days_of_cover(on_hand_units: int | float, in_transit_units: int | float, daily_usage_units: int | float) -> dict:
     """(on hand + in transit) / daily usage, 1 decimal. Zero usage or above the cap -> cap; negative stock -> 0.0."""
-    inputs = {"on_hand_units": on_hand_units, "in_transit_units": in_transit_units,
-              "daily_usage_units": daily_usage_units}
+    inputs = {
+        "on_hand_units": on_hand_units,
+        "in_transit_units": in_transit_units,
+        "daily_usage_units": daily_usage_units,
+    }
     on_hand, transit, usage = (_d(k, v) for k, v in inputs.items())
     cap = provenance.load_config()["days_of_cover_cap"]
     expr = f"({_num(on_hand_units)} + {_num(in_transit_units)}) / {_num(daily_usage_units)}"
     if on_hand < 0 or transit < 0:
         return _result("days_of_cover", 0.0, f"{expr}: negative inventory, set to 0.0 days", inputs, NOTE_NEGATIVE)
     if usage <= 0:
-        return _result("days_of_cover", float(cap), f"{expr}: zero usage, capped at {_num(cap)} days", inputs,
-                       NOTE_ZERO_USAGE)
+        return _result(
+            "days_of_cover", float(cap), f"{expr}: zero usage, capped at {_num(cap)} days", inputs, NOTE_ZERO_USAGE
+        )
     days = round_half_up((on_hand + transit) / usage, 1)
     if days > cap:
-        return _result("days_of_cover", float(cap), f"{expr} = {days:,} days, capped at {_num(cap)} days", inputs,
-                       NOTE_CAPPED)
+        return _result(
+            "days_of_cover", float(cap), f"{expr} = {days:,} days, capped at {_num(cap)} days", inputs, NOTE_CAPPED
+        )
     return _result("days_of_cover", days, f"{expr} = {days:,} days", inputs)
 
 
-def revenue_at_risk(revenue_dependency_usd: int | float, expected_delay_days: int | float,
-                    days_of_cover: int | float, probability: int | float) -> dict:
+def revenue_at_risk(
+    revenue_dependency_usd: int | float,
+    expected_delay_days: int | float,
+    days_of_cover: int | float,
+    probability: int | float,
+) -> dict:
     """revenue_dependency / 365 x max(0, delay - cover) x probability, rounded half-up to whole dollars."""
-    inputs = {"revenue_dependency_usd": revenue_dependency_usd, "expected_delay_days": expected_delay_days,
-              "days_of_cover": days_of_cover, "probability": probability}
+    inputs = {
+        "revenue_dependency_usd": revenue_dependency_usd,
+        "expected_delay_days": expected_delay_days,
+        "days_of_cover": days_of_cover,
+        "probability": probability,
+    }
     dep, delay, cover, prob = (_d(k, v) for k, v in inputs.items())
     _check_range("revenue_dependency_usd", dep, 0)
     _check_range("expected_delay_days", delay, 0)
     _check_range("days_of_cover", cover, 0)
     _check_range("probability", prob, 0, 1)
     value = int(round_half_up(dep / 365 * max(Decimal(0), delay - cover) * prob))
-    formula = (f"{_num(revenue_dependency_usd)} / 365 × max(0, {_num(expected_delay_days)} - {_num(days_of_cover)})"
-               f" × {_num(probability)} = ${value:,}")
+    formula = (
+        f"{_num(revenue_dependency_usd)} / 365 × max(0, {_num(expected_delay_days)} - {_num(days_of_cover)})"
+        f" × {_num(probability)} = ${value:,}"
+    )
     return _result("revenue_at_risk", value, formula, inputs)
 
 
-def risk_score(p_late: int | float, event_severity: int | float, match_confidence: int | float,
-               days_of_cover: int | float, single_source: bool) -> dict:
+def risk_score(
+    p_late: int | float,
+    event_severity: int | float,
+    match_confidence: int | float,
+    days_of_cover: int | float,
+    single_source: bool,
+) -> dict:
     """100 x (w_p p_late + w_e severity/5 x confidence + w_c max(0, 1 - cover/horizon)), +5 single source, cap 100."""
-    inputs = {"p_late": p_late, "event_severity": event_severity, "match_confidence": match_confidence,
-              "days_of_cover": days_of_cover, "single_source": single_source}
+    inputs = {
+        "p_late": p_late,
+        "event_severity": event_severity,
+        "match_confidence": match_confidence,
+        "days_of_cover": days_of_cover,
+        "single_source": single_source,
+    }
     if not isinstance(single_source, bool):
-        raise ValueError(f"single_source must be true or false, got {single_source!r}")
+        raise TypeError(f"single_source must be true or false, got {single_source!r}")
     p, sev, conf, cover = (_d(k, inputs[k]) for k in ("p_late", "event_severity", "match_confidence", "days_of_cover"))
     _check_range("p_late", p, 0, 1)
     _check_range("event_severity", sev, 0, 5)
@@ -102,10 +127,12 @@ def risk_score(p_late: int | float, event_severity: int | float, match_confidenc
     base = int(round_half_up(raw))
     total = base + (SINGLE_SOURCE_BONUS if single_source else 0)
     value = min(total, SCORE_CAP)
-    formula = (f"100 × ({cfg['risk_weights']['p_late']} × {_num(p_late)}"
-               f" + {cfg['risk_weights']['event']} × {_num(event_severity)}/5 × {_num(match_confidence)}"
-               f" + {cfg['risk_weights']['cover']} × max(0, 1 - {_num(days_of_cover)}/{cfg['cover_horizon_days']}))"
-               f" = {base}")
+    formula = (
+        f"100 × ({cfg['risk_weights']['p_late']} × {_num(p_late)}"
+        f" + {cfg['risk_weights']['event']} × {_num(event_severity)}/5 × {_num(match_confidence)}"
+        f" + {cfg['risk_weights']['cover']} × max(0, 1 - {_num(days_of_cover)}/{cfg['cover_horizon_days']}))"
+        f" = {base}"
+    )
     if single_source:
         formula += f", +{SINGLE_SOURCE_BONUS} single source = {total}"
     if total > SCORE_CAP:
@@ -136,8 +163,10 @@ def what_if_delay(supplier_id: str, delay_days: int | float, as_of: str) -> dict
     cover = days_of_cover(row["on_hand_units"], row["in_transit_units"], row["daily_usage_units"])
     rar = revenue_at_risk(supplier["revenue_dependency_usd"], delay_days, cover["value"], 1.0)
     short = round_half_up(max(Decimal(0), _d("delay_days", delay_days) - Decimal(str(cover["value"]))), 1)
-    formula = (f"{supplier_id} delayed {_num(delay_days)} days, cover {cover['formula']} (inventory {row['date']}), "
-               f"{short:,} days short: {rar['formula']}")
+    formula = (
+        f"{supplier_id} delayed {_num(delay_days)} days, cover {cover['formula']} (inventory {row['date']}), "
+        f"{short:,} days short: {rar['formula']}"
+    )
     note = f"days_short={short}; days_of_cover={cover['value']}; inventory_date={row['date']}"
     if cover["method_note"]:
         note += f"; {cover['method_note']}"
@@ -149,8 +178,13 @@ def compare(a: int | float | str, b: int | float | str) -> dict:
     inputs = {"a": a, "b": b}
     if isinstance(a, str) or isinstance(b, str):
         equal = a == b
-        return _result("compare", 0 if equal else 1, f"{a!r} vs {b!r}: {'equal' if equal else 'differs'}", inputs,
-                       "equal" if equal else "differs")
+        return _result(
+            "compare",
+            0 if equal else 1,
+            f"{a!r} vs {b!r}: {'equal' if equal else 'differs'}",
+            inputs,
+            "equal" if equal else "differs",
+        )
     diff = float(_d("a", a) - _d("b", b))
     note = "equal" if diff == 0 else "differs"
     return _result("compare", diff, f"{_num(a)} - {_num(b)} = {diff:,}", inputs, note)
@@ -159,12 +193,15 @@ def compare(a: int | float | str, b: int | float | str) -> dict:
 def count_items(label: str, item_ids: list[str]) -> dict:
     """Number of distinct ids, e.g. "count of suppliers at high or critical = 3 (S04, S06, S12)"."""
     if not isinstance(item_ids, list) or not all(isinstance(i, str) for i in item_ids):
-        raise ValueError("item_ids must be a list of strings")
+        raise TypeError("item_ids must be a list of strings")
     ids = sorted(set(item_ids))
     listed = ", ".join(ids) if ids else "none"
-    return _result("count_items", len(ids), f"count of {label} = {len(ids)} ({listed})",
-                   {"label": label, "item_ids": item_ids})
+    return _result(
+        "count_items", len(ids), f"count of {label} = {len(ids)} ({listed})", {"label": label, "item_ids": item_ids}
+    )
 
 
-TOOLS = {fn.__name__: fn for fn in (days_of_cover, revenue_at_risk, risk_score, risk_tier, what_if_delay,
-                                     compare, count_items)}
+TOOLS = {
+    fn.__name__: fn
+    for fn in (days_of_cover, revenue_at_risk, risk_score, risk_tier, what_if_delay, compare, count_items)
+}

@@ -10,6 +10,7 @@ successful call is appended to ``CALL_LOG``. Unknown tools and bad arguments rai
 
 import asyncio
 import atexit
+import concurrent.futures
 import inspect
 import json
 import os
@@ -81,8 +82,12 @@ class _StdioSession:
 
     async def _own(self) -> None:
         """Open the session and hold it until ``close`` (anyio scopes must exit in the task that entered them)."""
-        params = StdioServerParameters(command=sys.executable, args=["-m", "src.tools.risk_server"], cwd=str(ROOT),
-                                       env={**os.environ, "PYTHONPATH": str(ROOT)})
+        params = StdioServerParameters(
+            command=sys.executable,
+            args=["-m", "src.tools.risk_server"],
+            cwd=str(ROOT),
+            env={**os.environ, "PYTHONPATH": str(ROOT)},
+        )
         self._stop = asyncio.Event()
         try:
             async with stdio_client(params) as (read, write), ClientSession(read, write) as session:
@@ -90,7 +95,7 @@ class _StdioSession:
                 self._session = session
                 self._ready.set()
                 await self._stop.wait()
-        except BaseException as exc:  # surfaced to the caller waiting in __init__
+        except Exception as exc:  # noqa: BLE001 - any start-up failure (OSError, McpError, groups) goes to __init__
             self._error = exc
             self._ready.set()
 
@@ -105,10 +110,7 @@ class _StdioSession:
     def close(self) -> None:
         if self._stop is not None:
             self._loop.call_soon_threadsafe(self._stop.set)
-            try:
-                self._owner.result(CALL_TIMEOUT_S)
-            except Exception:  # noqa: BLE001 - best effort at shutdown
-                pass
+            concurrent.futures.wait([self._owner], CALL_TIMEOUT_S)  # _own never raises; it records errors
         self._loop.call_soon_threadsafe(self._loop.stop)
         self._thread.join(CALL_TIMEOUT_S)
 
@@ -129,7 +131,7 @@ def _mcp_call(name: str, kwargs: dict) -> dict:
 def _inprocess_call(name: str, kwargs: dict) -> dict:
     try:
         return TOOLS[name](**kwargs)
-    except ValueError as exc:
+    except (TypeError, ValueError) as exc:
         raise ToolError(f"{name}: {exc}") from exc
 
 
@@ -148,6 +150,13 @@ def call_tool(name: str, **kwargs) -> dict:
     inprocess = os.environ.get("RISK_TOOLS_INPROCESS") == "1"
     started = time.perf_counter()
     result = _inprocess_call(name, kwargs) if inprocess else _mcp_call(name, kwargs)
-    CALL_LOG.append({"tool": name, "inputs": dict(kwargs), "value": result["value"],
-                     "mode": "inprocess" if inprocess else "mcp", "ms": (time.perf_counter() - started) * 1000})
+    CALL_LOG.append(
+        {
+            "tool": name,
+            "inputs": dict(kwargs),
+            "value": result["value"],
+            "mode": "inprocess" if inprocess else "mcp",
+            "ms": (time.perf_counter() - started) * 1000,
+        }
+    )
     return result
