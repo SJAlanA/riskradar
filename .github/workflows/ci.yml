@@ -1,41 +1,179 @@
-# Placeholder CI so checks run from the first PR. Shruti (MLOps/DevOps) replaces this
-# with the full pipeline; keep job names stable (branch protection requires them).
+# Risk Radar CI (contract section 18). Owner: Shruti (MLOps/DevOps).
+# Runs on every push to every branch and on every PR into main, offline, with no API key.
+# Job names are required status checks on main: rename one only together with the branch protection
+# rules (.github/BRANCH_PROTECTION.md).
 name: ci
+
 on:
   push:
     branches: ["**"]
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+  RISKRADAR_OFFLINE: "1"
+  SEED: "7"
+
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: pip install ruff && ruff check .
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install the pinned ruff
+        run: pip install "$(grep -E '^ruff==' requirements.txt)"
+      - run: ruff check .
+      - run: ruff format --check .
 
   secrets:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: No secrets, local state or team prompt files tracked
+        with:
+          fetch-depth: 0 # the attribution check reads every commit in the PR
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Secret scan (scripts/check_secrets.py, Parth)
         run: |
-          bad=$(git ls-files | grep -E '(^|/)\.env$|\.sqlite$|shared_contract|RUN_ORDER|riskradar-prompts' || true)
+          if [ -f scripts/check_secrets.py ]; then
+            python scripts/check_secrets.py
+          else
+            echo "::warning::scripts/check_secrets.py not on this branch yet; only the checks below ran"
+          fi
+      - name: No .env, local state, or team prompt/contract files tracked
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env$|\.sqlite$|shared_contract|RUN_ORDER|riskradar-prompts|(^|/)0[0-7]_[^/]*\.md$|ASSIGNMENT_BRIEF|PROJECT_CHARTER' || true)
           if [ -n "$bad" ]; then echo "Forbidden files tracked:"; echo "$bad"; exit 1; fi
           if git grep -nE 'sk-ant-[A-Za-z0-9_-]{20,}' -- . ; then echo "API key found"; exit 1; fi
+      - name: No AI co-author trailer or generated-by footer (commits in this PR)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          msgs=$(git log --format='%H%n%B' "$BASE_SHA..$HEAD_SHA")
+          if echo "$msgs" | grep -inE '^co-authored-by:.*(claude|anthropic)'; then
+            echo "::error::A commit carries an AI co-author trailer. Use only 'AI-assisted: Claude' (contract section 17)."
+            exit 1
+          fi
+          if echo "$msgs" | grep -inE 'generated (with|by) \[?claude code'; then
+            echo "::error::A commit message carries a 'Generated with Claude Code' footer."
+            exit 1
+          fi
+      - name: No generated-by footer (PR description)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$PR_BODY" | grep -iqE 'generated (with|by) \[?claude code'; then
+            echo "::error::The PR description carries a 'Generated with/by Claude Code' footer; remove it and re-run."
+            exit 1
+          fi
 
   test:
     runs-on: ubuntu-latest
-    env:
-      RISKRADAR_OFFLINE: "1"
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: |
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install pytest
-      - name: pytest (exit 5 = no tests yet, allowed during setup)
-        run: pytest -m "not slow" || [ $? -eq 5 ]
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Generate synthetic data
+        run: python data/generate_synthetic.py --seed "$SEED"
+      - name: pytest (offline, excluding slow)
+        run: pytest -m "not slow" --junitxml=reports/junit.xml
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit
+          path: reports/junit.xml
+          if-no-files-found: ignore
+
+  evals-quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python data/generate_synthetic.py --seed "$SEED"
+      - name: Quick evals (offline)
+        run: |
+          if [ -f evals/run_all.py ]; then
+            python -m evals.run_all --quick --mode offline
+          else
+            echo "::warning::evals/run_all.py (Alan) is not on this branch yet; skipping"
+          fi
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results/
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: riskradar:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Image size
+        run: docker image ls riskradar:ci --format '{{.Repository}}:{{.Tag}} {{.Size}}' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Smoke test (first replay day, offline)
+        run: |
+          if [ ! -f run.py ]; then
+            echo "::warning::run.py (Ishitha) is not on this branch yet; checking the image imports instead"
+            docker run --rm riskradar:ci python -c "import src.state, src.llm, src.provenance; print('image ok')"
+            exit 0
+          fi
+          day=$(docker run --rm riskradar:ci python -c "import json; print(json.load(open('data/archive/manifest.json'))['replay_window']['start'])")
+          docker run --rm -e RISKRADAR_OFFLINE=1 riskradar:ci python run.py --day "$day" --hitl-mode queue
+
+  stub-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      # Warning until the charter's Step 3 gate (Tue Nov 24); then set to "true" so stubs block merging.
+      STUB_CHECK_BLOCKING: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - name: No "STUB: owned by" markers left in src/
+        run: |
+          stubs=$(grep -rn "STUB: owned by" src/ || true)
+          if [ -z "$stubs" ]; then echo "No stubs left."; exit 0; fi
+          echo "$stubs"
+          if [ "$STUB_CHECK_BLOCKING" = "true" ]; then
+            echo "::error::Stubs remain in src/"; exit 1
+          fi
+          echo "::warning::$(echo "$stubs" | wc -l) stub marker(s) remain in src/ (blocking from the Step 3 gate)"
