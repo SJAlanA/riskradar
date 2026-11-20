@@ -1,0 +1,5490 @@
+{
+ "as_of": "2026-08-23",
+ "assessments": {
+  "S01": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S01-days_of_cover",
+    "C-2026-08-23-S01-revenue_at_risk",
+    "C-2026-08-23-S01-risk_score",
+    "C-2026-08-23-S01-risk_tier"
+   ],
+   "days_of_cover": 54.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 6,
+   "supplier_id": "S01",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S02": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S02-days_of_cover",
+    "C-2026-08-23-S02-revenue_at_risk",
+    "C-2026-08-23-S02-risk_score",
+    "C-2026-08-23-S02-risk_tier"
+   ],
+   "days_of_cover": 67.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 1,
+   "supplier_id": "S02",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S03": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S03-days_of_cover",
+    "C-2026-08-23-S03-revenue_at_risk",
+    "C-2026-08-23-S03-risk_score",
+    "C-2026-08-23-S03-risk_tier"
+   ],
+   "days_of_cover": 23.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 11,
+   "supplier_id": "S03",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S04": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S04-days_of_cover",
+    "C-2026-08-23-S04-revenue_at_risk",
+    "C-2026-08-23-S04-risk_score",
+    "C-2026-08-23-S04-risk_tier"
+   ],
+   "days_of_cover": 18.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 19,
+   "supplier_id": "S04",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S05": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S05-days_of_cover",
+    "C-2026-08-23-S05-revenue_at_risk",
+    "C-2026-08-23-S05-risk_score",
+    "C-2026-08-23-S05-risk_tier"
+   ],
+   "days_of_cover": 45.0,
+   "driving_events": [
+    "E-77dfa43a"
+   ],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 42,
+   "supplier_id": "S05",
+   "suppressed": false,
+   "tier": "elevated",
+   "trend": "new"
+  },
+  "S06": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S06-days_of_cover",
+    "C-2026-08-23-S06-revenue_at_risk",
+    "C-2026-08-23-S06-risk_score",
+    "C-2026-08-23-S06-risk_tier"
+   ],
+   "days_of_cover": 51.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 6,
+   "supplier_id": "S06",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S07": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S07-days_of_cover",
+    "C-2026-08-23-S07-revenue_at_risk",
+    "C-2026-08-23-S07-risk_score",
+    "C-2026-08-23-S07-risk_tier"
+   ],
+   "days_of_cover": 51.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 2,
+   "supplier_id": "S07",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S08": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S08-days_of_cover",
+    "C-2026-08-23-S08-revenue_at_risk",
+    "C-2026-08-23-S08-risk_score",
+    "C-2026-08-23-S08-risk_tier"
+   ],
+   "days_of_cover": 72.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 1,
+   "supplier_id": "S08",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S09": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S09-days_of_cover",
+    "C-2026-08-23-S09-revenue_at_risk",
+    "C-2026-08-23-S09-risk_score",
+    "C-2026-08-23-S09-risk_tier"
+   ],
+   "days_of_cover": 45.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 9,
+   "supplier_id": "S09",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S10": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S10-days_of_cover",
+    "C-2026-08-23-S10-revenue_at_risk",
+    "C-2026-08-23-S10-risk_score",
+    "C-2026-08-23-S10-risk_tier"
+   ],
+   "days_of_cover": 17.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 16,
+   "supplier_id": "S10",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S11": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S11-days_of_cover",
+    "C-2026-08-23-S11-revenue_at_risk",
+    "C-2026-08-23-S11-risk_score",
+    "C-2026-08-23-S11-risk_tier"
+   ],
+   "days_of_cover": 58.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 40,
+   "supplier_id": "S11",
+   "suppressed": false,
+   "tier": "elevated",
+   "trend": "new"
+  },
+  "S12": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S12-days_of_cover",
+    "C-2026-08-23-S12-revenue_at_risk",
+    "C-2026-08-23-S12-risk_score",
+    "C-2026-08-23-S12-risk_tier"
+   ],
+   "days_of_cover": 55.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 12,
+   "supplier_id": "S12",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S13": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S13-days_of_cover",
+    "C-2026-08-23-S13-revenue_at_risk",
+    "C-2026-08-23-S13-risk_score",
+    "C-2026-08-23-S13-risk_tier"
+   ],
+   "days_of_cover": 39.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 2,
+   "supplier_id": "S13",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S14": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S14-days_of_cover",
+    "C-2026-08-23-S14-revenue_at_risk",
+    "C-2026-08-23-S14-risk_score",
+    "C-2026-08-23-S14-risk_tier"
+   ],
+   "days_of_cover": 46.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 6,
+   "supplier_id": "S14",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S15": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S15-days_of_cover",
+    "C-2026-08-23-S15-revenue_at_risk",
+    "C-2026-08-23-S15-risk_score",
+    "C-2026-08-23-S15-risk_tier"
+   ],
+   "days_of_cover": 74.0,
+   "driving_events": [
+    "E-b3957c6c"
+   ],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 44,
+   "supplier_id": "S15",
+   "suppressed": false,
+   "tier": "elevated",
+   "trend": "new"
+  },
+  "S16": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S16-days_of_cover",
+    "C-2026-08-23-S16-revenue_at_risk",
+    "C-2026-08-23-S16-risk_score",
+    "C-2026-08-23-S16-risk_tier"
+   ],
+   "days_of_cover": 18.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 13,
+   "supplier_id": "S16",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S17": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S17-days_of_cover",
+    "C-2026-08-23-S17-revenue_at_risk",
+    "C-2026-08-23-S17-risk_score",
+    "C-2026-08-23-S17-risk_tier"
+   ],
+   "days_of_cover": 44.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 40,
+   "supplier_id": "S17",
+   "suppressed": false,
+   "tier": "elevated",
+   "trend": "new"
+  },
+  "S18": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S18-days_of_cover",
+    "C-2026-08-23-S18-revenue_at_risk",
+    "C-2026-08-23-S18-risk_score",
+    "C-2026-08-23-S18-risk_tier"
+   ],
+   "days_of_cover": 14.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 11,
+   "supplier_id": "S18",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S19": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S19-days_of_cover",
+    "C-2026-08-23-S19-revenue_at_risk",
+    "C-2026-08-23-S19-risk_score",
+    "C-2026-08-23-S19-risk_tier"
+   ],
+   "days_of_cover": 49.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 2,
+   "supplier_id": "S19",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  },
+  "S20": {
+   "as_of": "2026-08-23",
+   "carried_forward_from": null,
+   "claim_ids": [
+    "C-2026-08-23-S20-days_of_cover",
+    "C-2026-08-23-S20-revenue_at_risk",
+    "C-2026-08-23-S20-risk_score",
+    "C-2026-08-23-S20-risk_tier"
+   ],
+   "days_of_cover": 49.0,
+   "driving_events": [],
+   "previous_tier": null,
+   "revenue_at_risk_usd": 0,
+   "revision": 0,
+   "risk_score": 1,
+   "supplier_id": "S20",
+   "suppressed": false,
+   "tier": "low",
+   "trend": "new"
+  }
+ },
+ "brief": {
+  "claim_ids": [
+   "C-2026-08-23-S04-days_of_cover",
+   "C-2026-08-23-S04-revenue_at_risk",
+   "C-2026-08-23-S04-risk_score",
+   "C-2026-08-23-S04-risk_tier",
+   "C-2026-08-23-S05-days_of_cover",
+   "C-2026-08-23-S05-revenue_at_risk",
+   "C-2026-08-23-S05-risk_score",
+   "C-2026-08-23-S05-risk_tier",
+   "C-2026-08-23-S11-days_of_cover",
+   "C-2026-08-23-S11-revenue_at_risk",
+   "C-2026-08-23-S11-risk_score",
+   "C-2026-08-23-S11-risk_tier",
+   "C-2026-08-23-S15-days_of_cover",
+   "C-2026-08-23-S15-revenue_at_risk",
+   "C-2026-08-23-S15-risk_score",
+   "C-2026-08-23-S15-risk_tier",
+   "C-2026-08-23-S17-days_of_cover",
+   "C-2026-08-23-S17-revenue_at_risk",
+   "C-2026-08-23-S17-risk_score",
+   "C-2026-08-23-S17-risk_tier"
+  ],
+  "event_ids": [
+   "E-77dfa43a",
+   "E-b3957c6c"
+  ],
+  "markdown": "# Risk brief 2026-08-23\n\nDecision support only. This brief does not recommend actions.\nFictional company data; real public news, weather and sanctions archive.\n\n## Suppliers to watch\n\n- S15: tier [[elevated|C-2026-08-23-S15-risk_tier]], risk score [[44|C-2026-08-23-S15-risk_score]], revenue at risk [[$0|C-2026-08-23-S15-revenue_at_risk]], days of cover [[74.0 days|C-2026-08-23-S15-days_of_cover]]. Driving event: \"CANTONFIELD MAGNETIX LTD\" [[E-b3957c6c]].\n- S05: tier [[elevated|C-2026-08-23-S05-risk_tier]], risk score [[42|C-2026-08-23-S05-risk_score]], revenue at risk [[$0|C-2026-08-23-S05-revenue_at_risk]], days of cover [[45.0 days|C-2026-08-23-S05-days_of_cover]]. Driving event: \"Open-Meteo daily record for Kaohsiung on 2026-08-21: precipitation 80.7 mm, max wind gust 44.3 km/h\" [[E-77dfa43a]].\n- S11: tier [[elevated|C-2026-08-23-S11-risk_tier]], risk score [[40|C-2026-08-23-S11-risk_score]], revenue at risk [[$0|C-2026-08-23-S11-revenue_at_risk]], days of cover [[58.0 days|C-2026-08-23-S11-days_of_cover]].\n- S17: tier [[elevated|C-2026-08-23-S17-risk_tier]], risk score [[40|C-2026-08-23-S17-risk_score]], revenue at risk [[$0|C-2026-08-23-S17-revenue_at_risk]], days of cover [[44.0 days|C-2026-08-23-S17-days_of_cover]].\n- S04: tier [[low|C-2026-08-23-S04-risk_tier]], risk score [[19|C-2026-08-23-S04-risk_score]], revenue at risk [[$0|C-2026-08-23-S04-revenue_at_risk]], days of cover [[18.0 days|C-2026-08-23-S04-days_of_cover]].\n",
+  "quiet_day": false,
+  "withheld": false
+ },
+ "event_status": {
+  "E-77dfa43a": {
+   "counts_toward_risk": true,
+   "reason": "verified and in effect",
+   "status": "in_effect"
+  },
+  "E-b3957c6c": {
+   "counts_toward_risk": true,
+   "reason": "verified and in effect",
+   "status": "in_effect"
+  }
+ },
+ "events": {
+  "E-77dfa43a": {
+   "as_of": "2026-08-23",
+   "category": "weather",
+   "citations": [
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-21",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-21: precipitation 80.7 mm, max wind gust 44.3 km/h",
+     "ref_id": "WX-S05-2026-08-21",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-21&end_date=2026-08-21&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-22",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-22: precipitation 193.7 mm, max wind gust 52.2 km/h",
+     "ref_id": "WX-S05-2026-08-22",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-22&end_date=2026-08-22&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-23: precipitation 260.4 mm, max wind gust 59.8 km/h",
+     "ref_id": "WX-S05-2026-08-23",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-23&end_date=2026-08-23&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    }
+   ],
+   "classifier": "rules",
+   "confidence": 0.9,
+   "countries": [
+    "TW"
+   ],
+   "effective_date": null,
+   "entities": [],
+   "event_id": "E-77dfa43a",
+   "event_key": "weather|TW||kaohsiung|2026-W34",
+   "hs_codes": [],
+   "injection_flags": [],
+   "location": "Kaohsiung",
+   "quarantined": false,
+   "rate_pct": null,
+   "revision": 0,
+   "severity": 5,
+   "source": "weather",
+   "title": "Severe weather at Kaohsiung: max gust 59.8 km/h, 3-day rain 534.8 mm",
+   "verified": true
+  },
+  "E-b3957c6c": {
+   "as_of": "2026-08-23",
+   "category": "sanctions",
+   "citations": [
+    {
+     "field": "entities",
+     "kind": "sanctions",
+     "published_at": "2026-08-20",
+     "quote": "CANTONFIELD MAGNETIX LTD",
+     "ref_id": "PL-SDN-01",
+     "url": "https://planted.invalid/sanctions/PL-SDN-01"
+    }
+   ],
+   "classifier": "rules",
+   "confidence": 0.93,
+   "countries": [],
+   "effective_date": null,
+   "entities": [
+    "CANTONFIELD MAGNETIX LTD"
+   ],
+   "event_id": "E-b3957c6c",
+   "event_key": "sanctions|||cantonfield magnetix",
+   "hs_codes": [],
+   "injection_flags": [],
+   "location": null,
+   "quarantined": false,
+   "rate_pct": null,
+   "revision": 0,
+   "severity": 5,
+   "source": "sanctions",
+   "title": "OFAC SDN entry: CANTONFIELD MAGNETIX LTD",
+   "verified": true
+  }
+ },
+ "fault_injection": {},
+ "hitl": [
+  {
+   "allowed_decisions": [
+    "approve",
+    "dismiss",
+    "stop"
+   ],
+   "as_of": "2026-08-23",
+   "blocking": true,
+   "condition": "SANCTIONS_MATCH",
+   "details": {
+    "event_id": "E-b3957c6c",
+    "listed_on": "2026-08-20",
+    "probable": false,
+    "score": 93.0,
+    "sdn_name": "CANTONFIELD MAGNETIX LTD",
+    "sdn_uid": "PL-SDN-01",
+    "supplier_id": "S15",
+    "supplier_name": "Cantonfield Magnetics Co., Ltd.",
+    "url": "https://planted.invalid/sanctions/PL-SDN-01"
+   },
+   "event_id": "H-00e2a3d2",
+   "evidence_key": "sanctions:S15:PL-SDN-01",
+   "raised_by": "intelligence",
+   "reason": "Cantonfield Magnetics Co., Ltd. resembles OFAC SDN entry CANTONFIELD MAGNETIX LTD (name score 93, ambiguous). The system never declares a match; an analyst must confirm or dismiss it.",
+   "resolution": null,
+   "run_id": "eval-clean-day",
+   "status": "open",
+   "subject": "S15"
+  }
+ ],
+ "matches": [
+  {
+   "basis": "location",
+   "confidence": 0.9,
+   "event_id": "E-77dfa43a",
+   "supplier_id": "S05"
+  },
+  {
+   "basis": "sanctions_name",
+   "confidence": 0.93,
+   "event_id": "E-b3957c6c",
+   "supplier_id": "S15"
+  }
+ ],
+ "mode": "daily",
+ "new_event_ids": [
+  "E-77dfa43a",
+  "E-b3957c6c"
+ ],
+ "predictions": {
+  "S01": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S01-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0,
+   "p_late": 0.02,
+   "revision": 0,
+   "supplier_id": "S01",
+   "top_features": [
+    {
+     "contribution": -0.183228,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 0.7297563831157797
+    },
+    {
+     "contribution": -0.046008,
+     "feature": "late_rate_90d",
+     "label": "share of deliveries late over the last quarter",
+     "value": 0.0
+    },
+    {
+     "contribution": -0.031329,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 33.92307692307692
+    }
+   ]
+  },
+  "S02": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S02-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0,
+   "p_late": 0.028,
+   "revision": 0,
+   "supplier_id": "S02",
+   "top_features": [
+    {
+     "contribution": -0.053913,
+     "feature": "weather_max_gust_7d",
+     "label": "strongest wind gust at the supplier this week",
+     "value": 57.2
+    },
+    {
+     "contribution": -0.050501,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 40.84615384615385
+    },
+    {
+     "contribution": -0.035452,
+     "feature": "late_rate_90d",
+     "label": "share of deliveries late over the last quarter",
+     "value": 0.0
+    }
+   ]
+  },
+  "S03": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S03-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.2308,
+   "p_late": 0.1334,
+   "revision": 0,
+   "supplier_id": "S03",
+   "top_features": [
+    {
+     "contribution": -0.31051,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 9.76923076923077
+    },
+    {
+     "contribution": 0.077679,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.25
+    },
+    {
+     "contribution": 0.076076,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 2.117830753528647
+    }
+   ]
+  },
+  "S04": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S04-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0909,
+   "p_late": 0.14,
+   "revision": 0,
+   "supplier_id": "S04",
+   "top_features": [
+    {
+     "contribution": -0.281474,
+     "feature": "max_days_overdue",
+     "label": "days the most overdue open order is past due",
+     "value": 8
+    },
+    {
+     "contribution": -0.138501,
+     "feature": "weather_max_gust_7d",
+     "label": "strongest wind gust at the supplier this week",
+     "value": 37.8
+    },
+    {
+     "contribution": 0.088351,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.5
+    }
+   ]
+  },
+  "S05": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S05-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0833,
+   "p_late": 0.2359,
+   "revision": 0,
+   "supplier_id": "S05",
+   "top_features": [
+    {
+     "contribution": -0.346047,
+     "feature": "weather_precip_7d",
+     "label": "rainfall at the supplier this week",
+     "value": 617.9
+    },
+    {
+     "contribution": 0.198512,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": 3.0
+    },
+    {
+     "contribution": 0.169012,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.3333333333333333
+    }
+   ]
+  },
+  "S06": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S06-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0769,
+   "p_late": 0.0265,
+   "revision": 0,
+   "supplier_id": "S06",
+   "top_features": [
+    {
+     "contribution": -0.038531,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 1.0986812966989
+    },
+    {
+     "contribution": -0.019509,
+     "feature": "weather_precip_7d",
+     "label": "rainfall at the supplier this week",
+     "value": 46.6
+    },
+    {
+     "contribution": -0.018826,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 27.153846153846153
+    }
+   ]
+  },
+  "S07": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S07-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.1538,
+   "p_late": 0.0398,
+   "revision": 0,
+   "supplier_id": "S07",
+   "top_features": [
+    {
+     "contribution": -0.085675,
+     "feature": "late_rate_90d",
+     "label": "share of deliveries late over the last quarter",
+     "value": 0.15384615384615385
+    },
+    {
+     "contribution": -0.031528,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 34.76923076923077
+    },
+    {
+     "contribution": 0.021763,
+     "feature": "weather_max_gust_7d",
+     "label": "strongest wind gust at the supplier this week",
+     "value": 55.8
+    }
+   ]
+  },
+  "S08": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S08-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.1538,
+   "p_late": 0.0278,
+   "revision": 0,
+   "supplier_id": "S08",
+   "top_features": [
+    {
+     "contribution": -0.47417,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 44.46153846153846
+    },
+    {
+     "contribution": 0.018436,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.25
+    },
+    {
+     "contribution": -0.014782,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 2.0611940010729635
+    }
+   ]
+  },
+  "S09": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S09-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.1538,
+   "p_late": 0.2,
+   "revision": 0,
+   "supplier_id": "S09",
+   "top_features": [
+    {
+     "contribution": 0.112575,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.4
+    },
+    {
+     "contribution": 0.084174,
+     "feature": "weather_max_gust_7d",
+     "label": "strongest wind gust at the supplier this week",
+     "value": 54.4
+    },
+    {
+     "contribution": -0.062787,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": -0.5384615384615401
+    }
+   ]
+  },
+  "S10": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S10-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.2308,
+   "p_late": 0.1731,
+   "revision": 0,
+   "supplier_id": "S10",
+   "top_features": [
+    {
+     "contribution": -0.163595,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 6.615384615384615
+    },
+    {
+     "contribution": 0.123345,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.25
+    },
+    {
+     "contribution": 0.070259,
+     "feature": "lead_time_days",
+     "label": "planned lead time",
+     "value": 7
+    }
+   ]
+  },
+  "S11": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S11-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.4167,
+   "p_late": 0.8824,
+   "revision": 0,
+   "supplier_id": "S11",
+   "top_features": [
+    {
+     "contribution": 0.793889,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 1.0
+    },
+    {
+     "contribution": 0.359288,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": 3.75
+    },
+    {
+     "contribution": -0.062961,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 36.25
+    }
+   ]
+  },
+  "S12": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S12-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.1538,
+   "p_late": 0.1488,
+   "revision": 0,
+   "supplier_id": "S12",
+   "top_features": [
+    {
+     "contribution": -0.191482,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 2.005908432370046
+    },
+    {
+     "contribution": -0.151456,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": 1.73076923076923
+    },
+    {
+     "contribution": 0.078676,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.25
+    }
+   ]
+  },
+  "S13": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S13-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0,
+   "p_late": 0.044,
+   "revision": 0,
+   "supplier_id": "S13",
+   "top_features": [
+    {
+     "contribution": -0.038039,
+     "feature": "late_rate_90d",
+     "label": "share of deliveries late over the last quarter",
+     "value": 0.0
+    },
+    {
+     "contribution": -0.028461,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 24.076923076923077
+    },
+    {
+     "contribution": 0.021243,
+     "feature": "lead_time_days",
+     "label": "planned lead time",
+     "value": 25
+    }
+   ]
+  },
+  "S14": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S14-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0769,
+   "p_late": 0.139,
+   "revision": 0,
+   "supplier_id": "S14",
+   "top_features": [
+    {
+     "contribution": -0.118885,
+     "feature": "weather_precip_7d",
+     "label": "rainfall at the supplier this week",
+     "value": 0.1
+    },
+    {
+     "contribution": 0.113087,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 31.23076923076923
+    },
+    {
+     "contribution": -0.04434,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 1.1200169060431566
+    }
+   ]
+  },
+  "S15": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S15-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0833,
+   "p_late": 0.154,
+   "revision": 0,
+   "supplier_id": "S15",
+   "top_features": [
+    {
+     "contribution": -0.406113,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 39.25
+    },
+    {
+     "contribution": 0.122593,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": 4.75
+    },
+    {
+     "contribution": -0.039582,
+     "feature": "weather_precip_7d",
+     "label": "rainfall at the supplier this week",
+     "value": 50.9
+    }
+   ]
+  },
+  "S16": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S16-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0,
+   "p_late": 0.1162,
+   "revision": 0,
+   "supplier_id": "S16",
+   "top_features": [
+    {
+     "contribution": -0.149038,
+     "feature": "late_rate_90d",
+     "label": "share of deliveries late over the last quarter",
+     "value": 0.0
+    },
+    {
+     "contribution": 0.070818,
+     "feature": "lead_time_days",
+     "label": "planned lead time",
+     "value": 9
+    },
+    {
+     "contribution": 0.057179,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 7.6923076923076925
+    }
+   ]
+  },
+  "S17": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S17-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.25,
+   "p_late": 0.8921,
+   "revision": 0,
+   "supplier_id": "S17",
+   "top_features": [
+    {
+     "contribution": 0.552103,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 2.419538523492996
+    },
+    {
+     "contribution": 0.522618,
+     "feature": "late_rate_30d",
+     "label": "share of deliveries late over the last month",
+     "value": 0.3333333333333333
+    },
+    {
+     "contribution": 0.226069,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": 4.75
+    }
+   ]
+  },
+  "S18": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S18-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0769,
+   "p_late": 0.0022,
+   "revision": 0,
+   "supplier_id": "S18",
+   "top_features": [
+    {
+     "contribution": -0.095654,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 4.384615384615385
+    },
+    {
+     "contribution": -0.000712,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 1.076923076923077
+    },
+    {
+     "contribution": -0.000144,
+     "feature": "lead_time_days",
+     "label": "planned lead time",
+     "value": 5
+    }
+   ]
+  },
+  "S19": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S19-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0,
+   "p_late": 0.0409,
+   "revision": 0,
+   "supplier_id": "S19",
+   "top_features": [
+    {
+     "contribution": 0.030981,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 0.4985185152621431
+    },
+    {
+     "contribution": -0.024065,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 28.53846153846154
+    },
+    {
+     "contribution": -0.014954,
+     "feature": "lead_time_trend_14d",
+     "label": "lead time change over the last two weeks",
+     "value": -0.0384615384615401
+    }
+   ]
+  },
+  "S20": {
+   "as_of": "2026-08-23",
+   "claim_id": "C-2026-08-23-S20-p_late",
+   "max_data_date": "2026-08-23",
+   "model_version": "gbm-58a21678",
+   "p_baseline": 0.0,
+   "p_late": 0.0142,
+   "revision": 0,
+   "supplier_id": "S20",
+   "top_features": [
+    {
+     "contribution": -0.019146,
+     "feature": "late_rate_90d",
+     "label": "share of deliveries late over the last quarter",
+     "value": 0.0
+    },
+    {
+     "contribution": -0.014702,
+     "feature": "lead_time_mean_90d",
+     "label": "average lead time over the last quarter",
+     "value": 28.583333333333332
+    },
+    {
+     "contribution": -0.005029,
+     "feature": "lead_time_std_90d",
+     "label": "lead time variability over the last quarter",
+     "value": 0.6400954789890507
+    }
+   ]
+  }
+ },
+ "previous": {},
+ "provenance": {
+  "C-2026-08-23-S01-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S01-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(2,280 + 4,200) / 120 = 54.0 days",
+   "inputs": {
+    "daily_usage_units": 120,
+    "in_transit_units": 4200,
+    "on_hand_units": 2280
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S01:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 54.0
+  },
+  "C-2026-08-23-S01-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S01-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.02; drivers: lead time variability over the last quarter, share of deliveries late over the last quarter, average lead time over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S01"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-22",
+     "quote": null,
+     "ref_id": "PO-S01-0079",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-25",
+     "quote": null,
+     "ref_id": "PO-S01-0080",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S01:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S01-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.02
+  },
+  "C-2026-08-23-S01-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S01-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "31,200,000 / 365 \u00d7 max(0, 7 - 54.0) \u00d7 0.02 = $0",
+   "inputs": {
+    "days_of_cover": 54.0,
+    "expected_delay_days": 7,
+    "probability": 0.02,
+    "revenue_dependency_usd": 31200000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S01",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S01:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S01-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S01-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S01-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.02 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 54.0/30)) = 1, +5 single source = 6",
+   "inputs": {
+    "days_of_cover": 54.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.02,
+    "single_source": true
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S01-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S01:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S01",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 6
+  },
+  "C-2026-08-23-S01-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S01-risk_tier",
+   "computed_by": "risk",
+   "formula": "6 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 6
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S01-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S01:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S01",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S02-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S02-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(1,500 + 2,520) / 60 = 67.0 days",
+   "inputs": {
+    "daily_usage_units": 60,
+    "in_transit_units": 2520,
+    "on_hand_units": 1500
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S02:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 67.0
+  },
+  "C-2026-08-23-S02-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S02-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.03; drivers: strongest wind gust at the supplier this week, average lead time over the last quarter, share of deliveries late over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S02"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-19",
+     "quote": null,
+     "ref_id": "PO-S02-0078",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-17",
+     "quote": null,
+     "ref_id": "PO-S02-0079",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S02:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S02-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.028
+  },
+  "C-2026-08-23-S02-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S02-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "26,400,000 / 365 \u00d7 max(0, 7 - 67.0) \u00d7 0.028 = $0",
+   "inputs": {
+    "days_of_cover": 67.0,
+    "expected_delay_days": 7,
+    "probability": 0.028,
+    "revenue_dependency_usd": 26400000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S02",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S02:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S02-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S02-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S02-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.028 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 67.0/30)) = 1",
+   "inputs": {
+    "days_of_cover": 67.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.028,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S02-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S02:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S02",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 1
+  },
+  "C-2026-08-23-S02-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S02-risk_tier",
+   "computed_by": "risk",
+   "formula": "1 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 1
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S02-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S02:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S02",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S03-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S03-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(1,260 + 1,960) / 140 = 23.0 days",
+   "inputs": {
+    "daily_usage_units": 140,
+    "in_transit_units": 1960,
+    "on_hand_units": 1260
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S03:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 23.0
+  },
+  "C-2026-08-23-S03-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S03-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.13; drivers: average lead time over the last quarter, share of deliveries late over the last month, lead time variability over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S03"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-17",
+     "quote": null,
+     "ref_id": "PO-S03-0082",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-08-16",
+     "quote": null,
+     "ref_id": "PO-S03-0083",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S03:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S03-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.1334
+  },
+  "C-2026-08-23-S03-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S03-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "18,000,000 / 365 \u00d7 max(0, 7 - 23.0) \u00d7 0.1334 = $0",
+   "inputs": {
+    "days_of_cover": 23.0,
+    "expected_delay_days": 7,
+    "probability": 0.1334,
+    "revenue_dependency_usd": 18000000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S03",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S03:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S03-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S03-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S03-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.1334 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 23.0/30)) = 11",
+   "inputs": {
+    "days_of_cover": 23.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.1334,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S03-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S03:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S03",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 11
+  },
+  "C-2026-08-23-S03-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S03-risk_tier",
+   "computed_by": "risk",
+   "formula": "11 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 11
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S03-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S03:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S03",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S04-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S04-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(0 + 1,620) / 90 = 18.0 days",
+   "inputs": {
+    "daily_usage_units": 90,
+    "in_transit_units": 1620,
+    "on_hand_units": 0
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S04:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 18.0
+  },
+  "C-2026-08-23-S04-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S04-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.14; drivers: days the most overdue open order is past due, strongest wind gust at the supplier this week, share of deliveries late over the last month",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S04"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-13",
+     "quote": null,
+     "ref_id": "PO-S04-0080",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-08-09",
+     "quote": null,
+     "ref_id": "PO-S04-0081",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S04:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S04-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.14
+  },
+  "C-2026-08-23-S04-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S04-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "28,800,000 / 365 \u00d7 max(0, 7 - 18.0) \u00d7 0.14 = $0",
+   "inputs": {
+    "days_of_cover": 18.0,
+    "expected_delay_days": 7,
+    "probability": 0.14,
+    "revenue_dependency_usd": 28800000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S04",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S04:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S04-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S04-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S04-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.14 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 18.0/30)) = 14, +5 single source = 19",
+   "inputs": {
+    "days_of_cover": 18.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.14,
+    "single_source": true
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S04-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S04:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S04",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 19
+  },
+  "C-2026-08-23-S04-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S04-risk_tier",
+   "computed_by": "risk",
+   "formula": "19 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 19
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S04-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S04:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S04",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S05-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S05-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(24,000 + 84,000) / 2,400 = 45.0 days",
+   "inputs": {
+    "daily_usage_units": 2400,
+    "in_transit_units": 84000,
+    "on_hand_units": 24000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S05:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 45.0
+  },
+  "C-2026-08-23-S05-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S05-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.24; drivers: rainfall at the supplier this week, lead time change over the last two weeks, share of deliveries late over the last month",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S05"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-15",
+     "quote": null,
+     "ref_id": "PO-S05-0078",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-21",
+     "quote": null,
+     "ref_id": "PO-S05-0079",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S05:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S05-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.2359
+  },
+  "C-2026-08-23-S05-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S05-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "6,500,000 / 365 \u00d7 max(0, 10 - 45.0) \u00d7 0.9 = $0",
+   "inputs": {
+    "days_of_cover": 45.0,
+    "expected_delay_days": 10,
+    "probability": 0.9,
+    "revenue_dependency_usd": 6500000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S05",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S05:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-21",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-21: precipitation 80.7 mm, max wind gust 44.3 km/h",
+     "ref_id": "WX-S05-2026-08-21",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-21&end_date=2026-08-21&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-22",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-22: precipitation 193.7 mm, max wind gust 52.2 km/h",
+     "ref_id": "WX-S05-2026-08-22",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-22&end_date=2026-08-22&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-23: precipitation 260.4 mm, max wind gust 59.8 km/h",
+     "ref_id": "WX-S05-2026-08-23",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-23&end_date=2026-08-23&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": "weather",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S05-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S05-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.2359 + 0.35 \u00d7 5/5 \u00d7 0.9 + 0.2 \u00d7 max(0, 1 - 45.0/30)) = 42",
+   "inputs": {
+    "days_of_cover": 45.0,
+    "event_severity": 5,
+    "match_confidence": 0.9,
+    "p_late": 0.2359,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S05-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-21",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-21: precipitation 80.7 mm, max wind gust 44.3 km/h",
+     "ref_id": "WX-S05-2026-08-21",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-21&end_date=2026-08-21&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-22",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-22: precipitation 193.7 mm, max wind gust 52.2 km/h",
+     "ref_id": "WX-S05-2026-08-22",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-22&end_date=2026-08-22&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-23: precipitation 260.4 mm, max wind gust 59.8 km/h",
+     "ref_id": "WX-S05-2026-08-23",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-23&end_date=2026-08-23&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S05:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S05",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 42
+  },
+  "C-2026-08-23-S05-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S05-risk_tier",
+   "computed_by": "risk",
+   "formula": "42 \u2265 40 and < 60 \u2192 elevated",
+   "inputs": {
+    "score": 42
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S05-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-21",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-21: precipitation 80.7 mm, max wind gust 44.3 km/h",
+     "ref_id": "WX-S05-2026-08-21",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-21&end_date=2026-08-21&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-22",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-22: precipitation 193.7 mm, max wind gust 52.2 km/h",
+     "ref_id": "WX-S05-2026-08-22",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-22&end_date=2026-08-22&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": "Open-Meteo daily record for Kaohsiung on 2026-08-23: precipitation 260.4 mm, max wind gust 59.8 km/h",
+     "ref_id": "WX-S05-2026-08-23",
+     "url": "https://archive-api.open-meteo.com/v1/archive?latitude=22.6273&longitude=120.3014&start_date=2026-08-23&end_date=2026-08-23&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min"
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S05:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S05",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "elevated"
+  },
+  "C-2026-08-23-S06-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S06-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(2,530 + 3,080) / 110 = 51.0 days",
+   "inputs": {
+    "daily_usage_units": 110,
+    "in_transit_units": 3080,
+    "on_hand_units": 2530
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S06:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 51.0
+  },
+  "C-2026-08-23-S06-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S06-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.03; drivers: lead time variability over the last quarter, rainfall at the supplier this week, average lead time over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S06"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-18",
+     "quote": null,
+     "ref_id": "PO-S06-0080",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-29",
+     "quote": null,
+     "ref_id": "PO-S06-0081",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S06:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S06-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.0265
+  },
+  "C-2026-08-23-S06-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S06-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "33,600,000 / 365 \u00d7 max(0, 7 - 51.0) \u00d7 0.0265 = $0",
+   "inputs": {
+    "days_of_cover": 51.0,
+    "expected_delay_days": 7,
+    "probability": 0.0265,
+    "revenue_dependency_usd": 33600000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S06",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S06:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S06-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S06-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S06-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.0265 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 51.0/30)) = 1, +5 single source = 6",
+   "inputs": {
+    "days_of_cover": 51.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.0265,
+    "single_source": true
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S06-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S06:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S06",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 6
+  },
+  "C-2026-08-23-S06-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S06-risk_tier",
+   "computed_by": "risk",
+   "formula": "6 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 6
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S06-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S06:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S06",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S07-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S07-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(4,800 + 10,500) / 300 = 51.0 days",
+   "inputs": {
+    "daily_usage_units": 300,
+    "in_transit_units": 10500,
+    "on_hand_units": 4800
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S07:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 51.0
+  },
+  "C-2026-08-23-S07-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S07-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.04; drivers: share of deliveries late over the last quarter, average lead time over the last quarter, strongest wind gust at the supplier this week",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S07"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-19",
+     "quote": null,
+     "ref_id": "PO-S07-0079",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-22",
+     "quote": null,
+     "ref_id": "PO-S07-0080",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S07:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S07-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.0398
+  },
+  "C-2026-08-23-S07-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S07-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "9,800,000 / 365 \u00d7 max(0, 7 - 51.0) \u00d7 0.0398 = $0",
+   "inputs": {
+    "days_of_cover": 51.0,
+    "expected_delay_days": 7,
+    "probability": 0.0398,
+    "revenue_dependency_usd": 9800000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S07",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S07:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S07-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S07-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S07-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.0398 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 51.0/30)) = 2",
+   "inputs": {
+    "days_of_cover": 51.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.0398,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S07-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S07:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S07",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 2
+  },
+  "C-2026-08-23-S07-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S07-risk_tier",
+   "computed_by": "risk",
+   "formula": "2 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 2
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S07-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S07:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S07",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S08-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S08-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(1,610 + 3,430) / 70 = 72.0 days",
+   "inputs": {
+    "daily_usage_units": 70,
+    "in_transit_units": 3430,
+    "on_hand_units": 1610
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S08:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 72.0
+  },
+  "C-2026-08-23-S08-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S08-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.03; drivers: average lead time over the last quarter, share of deliveries late over the last month, lead time variability over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S08"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-17",
+     "quote": null,
+     "ref_id": "PO-S08-0077",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-12",
+     "quote": null,
+     "ref_id": "PO-S08-0078",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S08:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S08-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.0278
+  },
+  "C-2026-08-23-S08-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S08-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "17,500,000 / 365 \u00d7 max(0, 7 - 72.0) \u00d7 0.0278 = $0",
+   "inputs": {
+    "days_of_cover": 72.0,
+    "expected_delay_days": 7,
+    "probability": 0.0278,
+    "revenue_dependency_usd": 17500000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S08",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S08:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S08-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S08-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S08-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.0278 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 72.0/30)) = 1",
+   "inputs": {
+    "days_of_cover": 72.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.0278,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S08-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S08:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S08",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 1
+  },
+  "C-2026-08-23-S08-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S08-risk_tier",
+   "computed_by": "risk",
+   "formula": "1 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 1
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S08-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S08:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S08",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S09-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S09-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(2,720 + 4,480) / 160 = 45.0 days",
+   "inputs": {
+    "daily_usage_units": 160,
+    "in_transit_units": 4480,
+    "on_hand_units": 2720
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S09:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 45.0
+  },
+  "C-2026-08-23-S09-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S09-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.20; drivers: share of deliveries late over the last month, strongest wind gust at the supplier this week, lead time change over the last two weeks",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S09"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-19",
+     "quote": null,
+     "ref_id": "PO-S09-0079",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-28",
+     "quote": null,
+     "ref_id": "PO-S09-0080",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S09:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S09-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.2
+  },
+  "C-2026-08-23-S09-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S09-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "22,000,000 / 365 \u00d7 max(0, 7 - 45.0) \u00d7 0.2 = $0",
+   "inputs": {
+    "days_of_cover": 45.0,
+    "expected_delay_days": 7,
+    "probability": 0.2,
+    "revenue_dependency_usd": 22000000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S09",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S09:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S09-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S09-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S09-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.2 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 45.0/30)) = 9",
+   "inputs": {
+    "days_of_cover": 45.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.2,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S09-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S09:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S09",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 9
+  },
+  "C-2026-08-23-S09-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S09-risk_tier",
+   "computed_by": "risk",
+   "formula": "9 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 9
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S09-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S09:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S09",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S10-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S10-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(250 + 175) / 25 = 17.0 days",
+   "inputs": {
+    "daily_usage_units": 25,
+    "in_transit_units": 175,
+    "on_hand_units": 250
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S10:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 17.0
+  },
+  "C-2026-08-23-S10-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S10-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.17; drivers: average lead time over the last quarter, share of deliveries late over the last month, planned lead time",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S10"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-21",
+     "quote": null,
+     "ref_id": "PO-S10-0082",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-08-20",
+     "quote": null,
+     "ref_id": "PO-S10-0083",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S10:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S10-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.1731
+  },
+  "C-2026-08-23-S10-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S10-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "15,600,000 / 365 \u00d7 max(0, 7 - 17.0) \u00d7 0.1731 = $0",
+   "inputs": {
+    "days_of_cover": 17.0,
+    "expected_delay_days": 7,
+    "probability": 0.1731,
+    "revenue_dependency_usd": 15600000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S10",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S10:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S10-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S10-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S10-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.1731 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 17.0/30)) = 16",
+   "inputs": {
+    "days_of_cover": 17.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.1731,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S10-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S10:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S10",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 16
+  },
+  "C-2026-08-23-S10-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S10-risk_tier",
+   "computed_by": "risk",
+   "formula": "16 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 16
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S10-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S10:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S10",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S11-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S11-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(1,360 + 3,570) / 85 = 58.0 days",
+   "inputs": {
+    "daily_usage_units": 85,
+    "in_transit_units": 3570,
+    "on_hand_units": 1360
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S11:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 58.0
+  },
+  "C-2026-08-23-S11-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S11-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.88; drivers: share of deliveries late over the last month, lead time change over the last two weeks, average lead time over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S11"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-17",
+     "quote": null,
+     "ref_id": "PO-S11-0078",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-15",
+     "quote": null,
+     "ref_id": "PO-S11-0079",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S11:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S11-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.8824
+  },
+  "C-2026-08-23-S11-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S11-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "30,000,000 / 365 \u00d7 max(0, 7 - 58.0) \u00d7 0.8824 = $0",
+   "inputs": {
+    "days_of_cover": 58.0,
+    "expected_delay_days": 7,
+    "probability": 0.8824,
+    "revenue_dependency_usd": 30000000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S11",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S11:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S11-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S11-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S11-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.8824 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 58.0/30)) = 40",
+   "inputs": {
+    "days_of_cover": 58.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.8824,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S11-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S11:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S11",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 40
+  },
+  "C-2026-08-23-S11-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S11-risk_tier",
+   "computed_by": "risk",
+   "formula": "40 \u2265 40 and < 60 \u2192 elevated",
+   "inputs": {
+    "score": 40
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S11-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S11:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S11",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "elevated"
+  },
+  "C-2026-08-23-S12-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S12-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(2,565 + 2,660) / 95 = 55.0 days",
+   "inputs": {
+    "daily_usage_units": 95,
+    "in_transit_units": 2660,
+    "on_hand_units": 2565
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S12:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 55.0
+  },
+  "C-2026-08-23-S12-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S12-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.15; drivers: lead time variability over the last quarter, lead time change over the last two weeks, share of deliveries late over the last month",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S12"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "PO-S12-0080",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-31",
+     "quote": null,
+     "ref_id": "PO-S12-0081",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S12:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S12-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.1488
+  },
+  "C-2026-08-23-S12-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S12-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "24,000,000 / 365 \u00d7 max(0, 7 - 55.0) \u00d7 0.1488 = $0",
+   "inputs": {
+    "days_of_cover": 55.0,
+    "expected_delay_days": 7,
+    "probability": 0.1488,
+    "revenue_dependency_usd": 24000000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S12",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S12:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S12-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S12-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S12-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.1488 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 55.0/30)) = 7, +5 single source = 12",
+   "inputs": {
+    "days_of_cover": 55.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.1488,
+    "single_source": true
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S12-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S12:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S12",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 12
+  },
+  "C-2026-08-23-S12-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S12-risk_tier",
+   "computed_by": "risk",
+   "formula": "12 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 12
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S12-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S12:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S12",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S13-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S13-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(28,800 + 33,600) / 1,600 = 39.0 days",
+   "inputs": {
+    "daily_usage_units": 1600,
+    "in_transit_units": 33600,
+    "on_hand_units": 28800
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S13:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 39.0
+  },
+  "C-2026-08-23-S13-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S13-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.04; drivers: share of deliveries late over the last quarter, average lead time over the last quarter, planned lead time",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S13"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-20",
+     "quote": null,
+     "ref_id": "PO-S13-0080",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-08-03",
+     "quote": null,
+     "ref_id": "PO-S13-0081",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S13:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S13-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.044
+  },
+  "C-2026-08-23-S13-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S13-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "8,400,000 / 365 \u00d7 max(0, 7 - 39.0) \u00d7 0.044 = $0",
+   "inputs": {
+    "days_of_cover": 39.0,
+    "expected_delay_days": 7,
+    "probability": 0.044,
+    "revenue_dependency_usd": 8400000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S13",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S13:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S13-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S13-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S13-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.044 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 39.0/30)) = 2",
+   "inputs": {
+    "days_of_cover": 39.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.044,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S13-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S13:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S13",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 2
+  },
+  "C-2026-08-23-S13-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S13-risk_tier",
+   "computed_by": "risk",
+   "formula": "2 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 2
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S13-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S13:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S13",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S14-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S14-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(990 + 1,540) / 55 = 46.0 days",
+   "inputs": {
+    "daily_usage_units": 55,
+    "in_transit_units": 1540,
+    "on_hand_units": 990
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S14:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 46.0
+  },
+  "C-2026-08-23-S14-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S14-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.14; drivers: rainfall at the supplier this week, average lead time over the last quarter, lead time variability over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S14"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-21",
+     "quote": null,
+     "ref_id": "PO-S14-0079",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-27",
+     "quote": null,
+     "ref_id": "PO-S14-0080",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S14:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S14-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.139
+  },
+  "C-2026-08-23-S14-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S14-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "14,400,000 / 365 \u00d7 max(0, 7 - 46.0) \u00d7 0.139 = $0",
+   "inputs": {
+    "days_of_cover": 46.0,
+    "expected_delay_days": 7,
+    "probability": 0.139,
+    "revenue_dependency_usd": 14400000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S14",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S14:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S14-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S14-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S14-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.139 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 46.0/30)) = 6",
+   "inputs": {
+    "days_of_cover": 46.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.139,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S14-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S14:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S14",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 6
+  },
+  "C-2026-08-23-S14-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S14-risk_tier",
+   "computed_by": "risk",
+   "formula": "6 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 6
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S14-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S14:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S14",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S15-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S15-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(4,500 + 8,820) / 180 = 74.0 days",
+   "inputs": {
+    "daily_usage_units": 180,
+    "in_transit_units": 8820,
+    "on_hand_units": 4500
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S15:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 74.0
+  },
+  "C-2026-08-23-S15-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S15-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.15; drivers: average lead time over the last quarter, lead time change over the last two weeks, rainfall at the supplier this week",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S15"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-18",
+     "quote": null,
+     "ref_id": "PO-S15-0077",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-12",
+     "quote": null,
+     "ref_id": "PO-S15-0078",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S15:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S15-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.154
+  },
+  "C-2026-08-23-S15-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S15-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "21,600,000 / 365 \u00d7 max(0, 30 - 74.0) \u00d7 0.93 = $0",
+   "inputs": {
+    "days_of_cover": 74.0,
+    "expected_delay_days": 30,
+    "probability": 0.93,
+    "revenue_dependency_usd": 21600000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S15",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S15:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "entities",
+     "kind": "sanctions",
+     "published_at": "2026-08-20",
+     "quote": "CANTONFIELD MAGNETIX LTD",
+     "ref_id": "PL-SDN-01",
+     "url": "https://planted.invalid/sanctions/PL-SDN-01"
+    },
+    {
+     "field": "sanctions",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S15-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S15-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.154 + 0.35 \u00d7 5/5 \u00d7 0.93 + 0.2 \u00d7 max(0, 1 - 74.0/30)) = 39, +5 single source = 44",
+   "inputs": {
+    "days_of_cover": 74.0,
+    "event_severity": 5,
+    "match_confidence": 0.93,
+    "p_late": 0.154,
+    "single_source": true
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S15-p_late",
+     "url": null
+    },
+    {
+     "field": "entities",
+     "kind": "sanctions",
+     "published_at": "2026-08-20",
+     "quote": "CANTONFIELD MAGNETIX LTD",
+     "ref_id": "PL-SDN-01",
+     "url": "https://planted.invalid/sanctions/PL-SDN-01"
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S15:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S15",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 44
+  },
+  "C-2026-08-23-S15-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S15-risk_tier",
+   "computed_by": "risk",
+   "formula": "44 \u2265 40 and < 60 \u2192 elevated",
+   "inputs": {
+    "score": 44
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S15-p_late",
+     "url": null
+    },
+    {
+     "field": "entities",
+     "kind": "sanctions",
+     "published_at": "2026-08-20",
+     "quote": "CANTONFIELD MAGNETIX LTD",
+     "ref_id": "PL-SDN-01",
+     "url": "https://planted.invalid/sanctions/PL-SDN-01"
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S15:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S15",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "elevated"
+  },
+  "C-2026-08-23-S16-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S16-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(825 + 525) / 75 = 18.0 days",
+   "inputs": {
+    "daily_usage_units": 75,
+    "in_transit_units": 525,
+    "on_hand_units": 825
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S16:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 18.0
+  },
+  "C-2026-08-23-S16-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S16-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.12; drivers: share of deliveries late over the last quarter, planned lead time, average lead time over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S16"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-20",
+     "quote": null,
+     "ref_id": "PO-S16-0083",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-08-19",
+     "quote": null,
+     "ref_id": "PO-S16-0084",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S16:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S16-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.1162
+  },
+  "C-2026-08-23-S16-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S16-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "16,800,000 / 365 \u00d7 max(0, 7 - 18.0) \u00d7 0.1162 = $0",
+   "inputs": {
+    "days_of_cover": 18.0,
+    "expected_delay_days": 7,
+    "probability": 0.1162,
+    "revenue_dependency_usd": 16800000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S16",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S16:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S16-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S16-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S16-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.1162 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 18.0/30)) = 13",
+   "inputs": {
+    "days_of_cover": 18.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.1162,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S16-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S16:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S16",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 13
+  },
+  "C-2026-08-23-S16-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S16-risk_tier",
+   "computed_by": "risk",
+   "formula": "13 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 13
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S16-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S16:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S16",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S17-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S17-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(360 + 1,400) / 40 = 44.0 days",
+   "inputs": {
+    "daily_usage_units": 40,
+    "in_transit_units": 1400,
+    "on_hand_units": 360
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S17:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 44.0
+  },
+  "C-2026-08-23-S17-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S17-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.89; drivers: lead time variability over the last quarter, share of deliveries late over the last month, lead time change over the last two weeks",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S17"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-17",
+     "quote": null,
+     "ref_id": "PO-S17-0079",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-22",
+     "quote": null,
+     "ref_id": "PO-S17-0080",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S17:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S17-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.8921
+  },
+  "C-2026-08-23-S17-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S17-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "12,000,000 / 365 \u00d7 max(0, 7 - 44.0) \u00d7 0.8921 = $0",
+   "inputs": {
+    "days_of_cover": 44.0,
+    "expected_delay_days": 7,
+    "probability": 0.8921,
+    "revenue_dependency_usd": 12000000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S17",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S17:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S17-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S17-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S17-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.8921 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 44.0/30)) = 40",
+   "inputs": {
+    "days_of_cover": 44.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.8921,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S17-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S17:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S17",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 40
+  },
+  "C-2026-08-23-S17-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S17-risk_tier",
+   "computed_by": "risk",
+   "formula": "40 \u2265 40 and < 60 \u2192 elevated",
+   "inputs": {
+    "score": 40
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S17-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S17:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S17",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "elevated"
+  },
+  "C-2026-08-23-S18-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S18-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(420 + 0) / 30 = 14.0 days",
+   "inputs": {
+    "daily_usage_units": 30,
+    "in_transit_units": 0,
+    "on_hand_units": 420
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S18:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 14.0
+  },
+  "C-2026-08-23-S18-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S18-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.00; drivers: average lead time over the last quarter, lead time variability over the last quarter, planned lead time",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S18"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-22",
+     "quote": null,
+     "ref_id": "PO-S18-0084",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S18:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S18-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.0022
+  },
+  "C-2026-08-23-S18-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S18-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "4,800,000 / 365 \u00d7 max(0, 7 - 14.0) \u00d7 0.0022 = $0",
+   "inputs": {
+    "days_of_cover": 14.0,
+    "expected_delay_days": 7,
+    "probability": 0.0022,
+    "revenue_dependency_usd": 4800000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S18",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S18:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S18-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S18-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S18-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.0022 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 14.0/30)) = 11",
+   "inputs": {
+    "days_of_cover": 14.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.0022,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S18-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S18:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S18",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 11
+  },
+  "C-2026-08-23-S18-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S18-risk_tier",
+   "computed_by": "risk",
+   "formula": "11 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 11
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S18-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S18:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S18",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S19-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S19-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(4,200 + 5,600) / 200 = 49.0 days",
+   "inputs": {
+    "daily_usage_units": 200,
+    "in_transit_units": 5600,
+    "on_hand_units": 4200
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S19:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 49.0
+  },
+  "C-2026-08-23-S19-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S19-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.04; drivers: lead time variability over the last quarter, average lead time over the last quarter, lead time change over the last two weeks",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S19"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "PO-S19-0080",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-08-01",
+     "quote": null,
+     "ref_id": "PO-S19-0081",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S19:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S19-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.0409
+  },
+  "C-2026-08-23-S19-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S19-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "2,400,000 / 365 \u00d7 max(0, 7 - 49.0) \u00d7 0.0409 = $0",
+   "inputs": {
+    "days_of_cover": 49.0,
+    "expected_delay_days": 7,
+    "probability": 0.0409,
+    "revenue_dependency_usd": 2400000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S19",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S19:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S19-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S19-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S19-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.0409 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 49.0/30)) = 2",
+   "inputs": {
+    "days_of_cover": 49.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.0409,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S19-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S19:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S19",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 2
+  },
+  "C-2026-08-23-S19-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S19-risk_tier",
+   "computed_by": "risk",
+   "formula": "2 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 2
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S19-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S19:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S19",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  },
+  "C-2026-08-23-S20-days_of_cover": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S20-days_of_cover",
+   "computed_by": "risk",
+   "formula": "(5,600 + 14,000) / 400 = 49.0 days",
+   "inputs": {
+    "daily_usage_units": 400,
+    "in_transit_units": 14000,
+    "on_hand_units": 5600
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S20:2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "days_of_cover",
+   "unit": "days",
+   "value": 49.0
+  },
+  "C-2026-08-23-S20-p_late": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S20-p_late",
+   "computed_by": "prediction",
+   "formula": "model gbm-58a21678, data up to 2026-08-23: P(a delivery due in the next 28 days is 5+ days late) = 0.01; drivers: share of deliveries late over the last quarter, average lead time over the last quarter, lead time variability over the last quarter",
+   "inputs": {
+    "as_of": "2026-08-23",
+    "predictor": "model",
+    "supplier_id": "S20"
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "late_days",
+     "kind": "delivery",
+     "published_at": "2026-08-16",
+     "quote": null,
+     "ref_id": "PO-S20-0079",
+     "url": null
+    },
+    {
+     "field": "promised_date",
+     "kind": "delivery",
+     "published_at": "2026-07-25",
+     "quote": null,
+     "ref_id": "PO-S20-0080",
+     "url": null
+    },
+    {
+     "field": "on_hand_units",
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S20:2026-08-23",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "weather",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "WX-S20-2026-08-23",
+     "url": null
+    }
+   ],
+   "tool": "model:gbm-58a21678",
+   "unit": "prob",
+   "value": 0.0142
+  },
+  "C-2026-08-23-S20-revenue_at_risk": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S20-revenue_at_risk",
+   "computed_by": "risk",
+   "formula": "13,200,000 / 365 \u00d7 max(0, 7 - 49.0) \u00d7 0.0142 = $0",
+   "inputs": {
+    "days_of_cover": 49.0,
+    "expected_delay_days": 7,
+    "probability": 0.0142,
+    "revenue_dependency_usd": 13200000
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "revenue_dependency_usd",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S20",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S20:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S20-p_late",
+     "url": null
+    },
+    {
+     "field": "other",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "config.expected_delay_days",
+     "url": null
+    }
+   ],
+   "tool": "revenue_at_risk",
+   "unit": "usd",
+   "value": 0
+  },
+  "C-2026-08-23-S20-risk_score": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S20-risk_score",
+   "computed_by": "risk",
+   "formula": "100 \u00d7 (0.45 \u00d7 0.0142 + 0.35 \u00d7 0/5 \u00d7 0.0 + 0.2 \u00d7 max(0, 1 - 49.0/30)) = 1",
+   "inputs": {
+    "days_of_cover": 49.0,
+    "event_severity": 0,
+    "match_confidence": 0.0,
+    "p_late": 0.0142,
+    "single_source": false
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S20-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S20:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S20",
+     "url": null
+    }
+   ],
+   "tool": "risk_score",
+   "unit": "score",
+   "value": 1
+  },
+  "C-2026-08-23-S20-risk_tier": {
+   "as_of": "2026-08-23",
+   "at": "2026-11-20T00:00:00+00:00",
+   "claim_id": "C-2026-08-23-S20-risk_tier",
+   "computed_by": "risk",
+   "formula": "1 \u2265 0 and < 40 \u2192 low",
+   "inputs": {
+    "score": 1
+   },
+   "revision": 0,
+   "sources": [
+    {
+     "field": "p_late",
+     "kind": "model",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "C-2026-08-23-S20-p_late",
+     "url": null
+    },
+    {
+     "field": null,
+     "kind": "inventory",
+     "published_at": "2026-08-23",
+     "quote": null,
+     "ref_id": "S20:2026-08-23",
+     "url": null
+    },
+    {
+     "field": "single_source",
+     "kind": "company",
+     "published_at": null,
+     "quote": null,
+     "ref_id": "S20",
+     "url": null
+    }
+   ],
+   "tool": "risk_tier",
+   "unit": "tier",
+   "value": "low"
+  }
+ },
+ "qa": {},
+ "quiet_day": false,
+ "review_iterations": 0,
+ "revision": 0,
+ "run_id": "eval-clean-day",
+ "status": "review"
+}
