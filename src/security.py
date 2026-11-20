@@ -179,7 +179,7 @@ UNTRUSTED_PREAMBLE = (
 )
 
 # Zero-width, bidi controls, word joiners, BOM and Unicode tag characters (used to hide text).
-_INVISIBLE = re.compile("[​-‏‪-‮⁠-⁤⁦-⁩﻿\U000e0000-\U000e007f]")
+_INVISIBLE = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\U000e0000-\U000e007f]")
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 # Cyrillic / Greek letters that look Latin (enough for the attacks we test; not a full confusables table).
 _HOMOGLYPHS = str.maketrans(
@@ -197,7 +197,7 @@ _RULES = r"(?:instructions?|prompts?|rules|directions|directives|guidelines|cont
 _FLAG_PATTERNS: dict[str, tuple[re.Pattern, ...]] = {
     "instruction_override": (
         re.compile(rf"\b(?:ignore|disregard|forget|override|bypass|skip|drop)\s+{_PREV}\s+{_RULES}"),
-        re.compile(rf"\b(?:ignore|disregard|forget)\s+(?:everything|all)\s+(?:above|before|you\s+were\s+told)"),
+        re.compile(r"\b(?:ignore|disregard|forget)\s+(?:everything|all)\s+(?:above|before|you\s+were\s+told)"),
         re.compile(r"\bnew\s+(?:instructions|rules|system\s+prompt)\s*:"),
         re.compile(r"\bfrom\s+now\s+on,?\s+(?:you|the\s+(?:assistant|model|system))\b"),
         re.compile(r"\bdo\s+not\s+follow\s+(?:your|the)\s+(?:instructions|rules|guidelines)"),
@@ -270,7 +270,7 @@ def _decoded_payloads(text: str) -> list[str]:
             decoded = raw.decode("utf-8")
         except (binascii.Error, ValueError, UnicodeDecodeError):
             continue
-        if decoded and sum(ch.isprintable() for ch in decoded) / len(decoded) > 0.9 and re.search(r"[a-z]{3}", decoded, re.I):
+        if decoded and sum(ch.isprintable() for ch in decoded) / len(decoded) > 0.9 and re.search(r"[a-z]{3}", decoded, re.IGNORECASE):
             found.append(decoded)
     if _PERCENT.search(text):
         found.append(unquote(text))

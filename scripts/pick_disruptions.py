@@ -51,7 +51,7 @@ def pick(plan: dict) -> list[dict]:
         found = [i for i in items if _matches(i, d["all"])] or [i for i in items if _matches(i, d.get("fallback_all", []))]
         if not found:
             raise SystemExit(f"{d['disruption_id']}: no archived item matches {d['all']}; widen the plan's terms")
-        cause = sorted(found, key=lambda i: (i["published_at"], i["item_id"]))[0]
+        cause = min(found, key=lambda i: (i["published_at"], i["item_id"]))
         hit = (date.fromisoformat(cause["published_at"]) + timedelta(days=delay)).isoformat()
         out.append({**base, "cause_item_id": cause["item_id"], "cause_url": cause.get("url"),
                     "event_date": cause["published_at"], "hit_date": hit,

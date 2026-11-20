@@ -22,6 +22,7 @@ import re
 import time
 from datetime import date
 
+import requests
 from _fetch_common import check_size, get, merge_jsonl, session, window_args, write_jsonl
 
 from src.data import archive
@@ -32,7 +33,7 @@ SDN_URLS = (
     "https://www.treasury.gov/ofac/downloads/sdn.csv",
 )
 ACTIONS_INDEX = "https://ofac.treasury.gov/recent-actions"
-ACTION_LINK = re.compile(r'href="(/recent-actions/(\d{8})(?:[-_]?\d*)?)"[^>]*>(.*?)</a>', re.S)
+ACTION_LINK = re.compile(r'href="(/recent-actions/(\d{8})(?:[-_]?\d*)?)"[^>]*>(.*?)</a>', re.DOTALL)
 # An SDN entry in an action notice: "NAME (a.k.a. ...), address...; ... [PROGRAM]."
 ENTRY = re.compile(r"(?:^|\n|<p>|<br\s*/?>)\s*([A-Z0-9][A-Z0-9 .,&'\-/]{3,120}?)\s*(?:\(a\.k\.a\.|,|;)[^\n<]*?\[[A-Z0-9\-]+\]")
 REL_SDN, REL_ACTIONS = "sanctions/sdn.csv", "sanctions/actions.jsonl"
@@ -42,7 +43,7 @@ def fetch_sdn(s) -> tuple[list[list[str]], str]:
     for url in SDN_URLS:
         try:
             text = get(s, url, expect_json=False)
-        except Exception as exc:  # noqa: BLE001 - try the mirror
+        except (requests.RequestException, RuntimeError) as exc:  # try the next mirror
             print(f"{url}: {exc}")
             continue
         rows = [r for r in csv.reader(io.StringIO(text)) if len(r) >= 4]

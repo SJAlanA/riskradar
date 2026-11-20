@@ -21,9 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import requests  # noqa: E402
+import requests
 
-from src.data import archive  # noqa: E402
+from src.data import archive
 
 MAX_ARCHIVE_BYTES = 25 * 1024 * 1024
 
@@ -81,8 +81,7 @@ def write_jsonl(rel: str, rows: list[dict], source_url: str, **extra) -> None:
     path = archive.ARCHIVE_DIR / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        for row in rows:
-            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        handle.writelines(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
     archive.update_manifest(rel, source_url, len(rows), **extra)
     check_size()
 
