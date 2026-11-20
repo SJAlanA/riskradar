@@ -69,7 +69,9 @@ def main() -> None:
     rows = merge_jsonl(REL, found)
     print(f"{len(found)} fetched, {len(rows)} unique items")
     if not args.dry_run:
-        write_jsonl(REL, rows, API, window={"start": args.start, "end": args.end}, queries=len(COUNTRIES) * len(KEYWORDS))
+        write_jsonl(
+            REL, rows, API, window={"start": args.start, "end": args.end}, queries=len(COUNTRIES) * len(KEYWORDS)
+        )
 
 
 if __name__ == "__main__":

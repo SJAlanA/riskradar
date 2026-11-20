@@ -17,7 +17,7 @@ def main() -> None:
         path = archive.ARCHIVE_DIR / rel
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         if not all(row.get("planted") is True for row in rows):
-            raise SystemExit(f"{rel}: every planted item must carry \"planted\": true")
+            raise SystemExit(f'{rel}: every planted item must carry "planted": true')
         archive.update_manifest(rel, "synthetic (written by hand for tests; not real data)", len(rows), planted=True)
         print(f"{rel}: {len(rows)} planted items")
 

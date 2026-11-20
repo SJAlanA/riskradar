@@ -35,7 +35,9 @@ SDN_URLS = (
 ACTIONS_INDEX = "https://ofac.treasury.gov/recent-actions"
 ACTION_LINK = re.compile(r'href="(/recent-actions/(\d{8})(?:[-_]?\d*)?)"[^>]*>(.*?)</a>', re.DOTALL)
 # An SDN entry in an action notice: "NAME (a.k.a. ...), address...; ... [PROGRAM]."
-ENTRY = re.compile(r"(?:^|\n|<p>|<br\s*/?>)\s*([A-Z0-9][A-Z0-9 .,&'\-/]{3,120}?)\s*(?:\(a\.k\.a\.|,|;)[^\n<]*?\[[A-Z0-9\-]+\]")
+ENTRY = re.compile(
+    r"(?:^|\n|<p>|<br\s*/?>)\s*([A-Z0-9][A-Z0-9 .,&'\-/]{3,120}?)\s*(?:\(a\.k\.a\.|,|;)[^\n<]*?\[[A-Z0-9\-]+\]"
+)
 REL_SDN, REL_ACTIONS = "sanctions/sdn.csv", "sanctions/actions.jsonl"
 
 
@@ -97,7 +99,9 @@ def main() -> None:
     path = archive.ARCHIVE_DIR / REL_SDN
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as handle:
-        csv.writer(handle, lineterminator="\n").writerows(sorted(rows, key=lambda r: int(r[0]) if r[0].isdigit() else 0))
+        csv.writer(handle, lineterminator="\n").writerows(
+            sorted(rows, key=lambda r: int(r[0]) if r[0].isdigit() else 0)
+        )
     dated = len({u for a in actions for u in a["sdn_uids"]})
     archive.update_manifest(REL_SDN, url, len(rows), individuals_dropped=True, entries_dated_by_actions=dated)
     write_jsonl(REL_ACTIONS, actions, ACTIONS_INDEX, window={"start": args.start, "end": args.end})

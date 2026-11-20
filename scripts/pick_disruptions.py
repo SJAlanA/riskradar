@@ -48,7 +48,9 @@ def pick(plan: dict) -> list[dict]:
                         "hit_date": hit, "note": d["note"]})  # fmt: skip
             continue
         items = [i for i in _candidates(d["sources"], first, last) if i["published_at"] >= first]
-        found = [i for i in items if _matches(i, d["all"])] or [i for i in items if _matches(i, d.get("fallback_all", []))]
+        found = [i for i in items if _matches(i, d["all"])] or [
+            i for i in items if _matches(i, d.get("fallback_all", []))
+        ]
         if not found:
             raise SystemExit(f"{d['disruption_id']}: no archived item matches {d['all']}; widen the plan's terms")
         cause = min(found, key=lambda i: (i["published_at"], i["item_id"]))

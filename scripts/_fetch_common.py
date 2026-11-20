@@ -31,7 +31,9 @@ MAX_ARCHIVE_BYTES = 25 * 1024 * 1024
 def session() -> requests.Session:
     s = requests.Session()
     contact = os.environ.get("RISKRADAR_FETCH_CONTACT", "").strip()
-    s.headers["User-Agent"] = "RiskRadar-coursework/1.0 (frozen research archive" + (f"; {contact})" if contact else ")")
+    s.headers["User-Agent"] = "RiskRadar-coursework/1.0 (frozen research archive" + (
+        f"; {contact})" if contact else ")"
+    )
     return s
 
 
