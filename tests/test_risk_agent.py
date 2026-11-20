@@ -1,6 +1,8 @@
 """Risk & Impact agent: 20 assessments, provenance on every number, HITL triggers, send-backs, no arithmetic."""
 
+import copy
 import json
+from pathlib import Path
 
 import pytest
 
@@ -10,79 +12,23 @@ from src.messages import send_back
 from src.state import initial_state, merge_assessments, merge_provenance
 from src.tools import risk_client
 
-DAY = "2026-08-03"
+FIXTURE = json.loads((Path(__file__).resolve().parents[1] / "evals/comms/fixture_day.json").read_text())
+DAY = FIXTURE["as_of"]
 SUPPLIERS = [f"S{i:02d}" for i in range(1, 21)]
-
-
-def cite(ref, kind="news", url="https://example-news.com/a"):
-    return {"kind": kind, "ref_id": ref, "url": url, "published_at": DAY, "quote": "q", "field": None}
-
-
-def event(eid, category, severity, confidence, verified, citations):
-    return {
-        "event_id": eid,
-        "as_of": DAY,
-        "category": category,
-        "severity": severity,
-        "confidence": confidence,
-        "verified": verified,
-        "citations": citations,
-        "quarantined": False,
-        "revision": 0,
-    }
-
-
-def match(eid, sid, conf):
-    return {"event_id": eid, "supplier_id": sid, "basis": "country", "confidence": conf}
 
 
 @pytest.fixture(autouse=True)
 def tools(monkeypatch):
     monkeypatch.setenv("RISK_TOOLS_INPROCESS", "1")
-    monkeypatch.setenv("RISKRADAR_INVENTORY_CSV", "tests/fixtures/inventory_day.csv")
+    monkeypatch.setenv("RISKRADAR_INVENTORY_CSV", FIXTURE["inventory_csv"])
 
 
 @pytest.fixture
 def state():
-    p_late = {sid: 0.1 for sid in SUPPLIERS} | {"S04": 0.62}
-    events = {
-        "E-tariff01": event("E-tariff01", "tariff", 4, 0.9, True, [cite("fr-1", "federal_register")]),
-        "E-storm001": event("E-storm001", "weather", 5, 0.9, True, [cite("wx-S04", "weather")]),
-        "E-rumour01": event("E-rumour01", "export_control", 5, 0.5, False, [cite("news-9")]),
-        "E-dismiss1": event("E-dismiss1", "labor", 5, 0.9, True, [cite("fr-2", "federal_register")]),
-    }
-    return initial_state(
-        "run-test",
-        DAY,
-        events=events,
-        event_status={
-            "E-tariff01": {"status": "in_effect", "counts_toward_risk": True, "reason": ""},
-            "E-storm001": {"status": "in_effect", "counts_toward_risk": True, "reason": ""},
-            "E-rumour01": {"status": "unverified", "counts_toward_risk": True, "reason": ""},
-            "E-dismiss1": {"status": "dismissed", "counts_toward_risk": False, "reason": "analyst"},
-        },
-        matches=[
-            match("E-tariff01", "S01", 0.9),
-            match("E-tariff01", "S02", 0.9),
-            match("E-storm001", "S04", 1.0),
-            match("E-rumour01", "S12", 1.0),
-            match("E-dismiss1", "S09", 1.0),
-        ],
-        predictions={
-            sid: {
-                "supplier_id": sid,
-                "as_of": DAY,
-                "p_late": p,
-                "p_baseline": 0.1,
-                "model_version": "m1",
-                "top_features": [],
-                "max_data_date": DAY,
-                "claim_id": f"C-{DAY}-{sid}-p_late",
-                "revision": 0,
-            }
-            for sid, p in p_late.items()
-        },
-    )
+    """evals/comms/fixture_day.json: tariff (S01, S02), storm at Houston (S04), unverified rumour (S12),
+    dismissed labour event (S09); S04 p_late 0.62, everyone else 0.1."""
+    day = {k: copy.deepcopy(FIXTURE[k]) for k in ("events", "event_status", "matches", "predictions")}
+    return initial_state("run-test", DAY, **day)
 
 
 def conditions(out):
