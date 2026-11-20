@@ -128,7 +128,9 @@ def test_archive_stores_metadata_only():
         for line in path.read_text(encoding="utf-8").splitlines():
             for key, value in json.loads(line).items():
                 if key != "abstract":
-                    assert len(str(value)) <= 1000, (path.name, key)
+                    # a list (agencies, sanctioned names) is structured data: each entry is checked on its own
+                    for text in value if isinstance(value, list) else [value]:
+                        assert len(str(text)) <= 1000, (path.name, key)
 
 
 def test_archive_is_under_25_mb():
