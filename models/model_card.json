@@ -1,11 +1,11 @@
 {
   "name": "disruption_gbm",
-  "version": "gbm-7c13e794",
+  "version": "gbm-58a21678",
   "seed": 7,
   "algorithm": "sklearn 1.9.1 HistGradientBoostingClassifier",
   "hyperparameters": {
     "learning_rate": 0.03,
-    "max_leaf_nodes": 15,
+    "max_leaf_nodes": 31,
     "min_samples_leaf": 40,
     "l2_regularization": 1.0,
     "max_iter": 200,
@@ -19,7 +19,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5225
+      "validation_auc": 0.5632
     },
     {
       "params": {
@@ -28,7 +28,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5653
+      "validation_auc": 0.5648
     },
     {
       "params": {
@@ -37,7 +37,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5161
+      "validation_auc": 0.5859
     },
     {
       "params": {
@@ -46,7 +46,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.4604
+      "validation_auc": 0.4788
     },
     {
       "params": {
@@ -55,7 +55,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.4501
+      "validation_auc": 0.5046
     },
     {
       "params": {
@@ -64,7 +64,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.451
+      "validation_auc": 0.5821
     }
   ],
   "target": "1 if a delivery due in (as_of, as_of + horizon_days] is >= late_days late",
@@ -95,36 +95,36 @@
     "open_po_count",
     "max_days_overdue",
     "days_of_cover",
+    "weather_max_gust_7d",
+    "weather_precip_7d",
     "news_country_7d",
     "news_country_30d",
     "lead_time_days",
     "single_source",
     "safety_stock_days"
   ],
-  "unobserved_features": [
-    "weather_max_gust_7d",
-    "weather_precip_7d"
-  ],
+  "unobserved_features": [],
   "excluded_features": [],
-  "threshold": 0.315422,
+  "threshold": 0.526254,
+  "threshold_rule": "best F1 on validation with at most 5 false alarms per 100 supplier-days",
   "baseline": {
     "version": "baseline-late-rate-90d",
-    "threshold": 0.384615
+    "threshold": 0.583333
   },
   "validation_metrics": {
     "model": {
-      "auc": 0.5653,
-      "brier": 0.095,
-      "precision": 0.1647,
-      "recall": 0.2295,
-      "threshold": 0.315422
+      "auc": 0.5859,
+      "brier": 0.1021,
+      "precision": 0.0233,
+      "recall": 0.0109,
+      "threshold": 0.526254
     },
     "baseline": {
       "auc": 0.5639,
       "brier": 0.1009,
-      "precision": 0.2324,
-      "recall": 0.235,
-      "threshold": 0.384615
+      "precision": 0.1712,
+      "recall": 0.1038,
+      "threshold": 0.583333
     }
   }
 }

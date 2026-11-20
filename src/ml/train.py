@@ -9,7 +9,8 @@ training and evaluation call ``label``; the agent never does.
 **Rows** are supplier-days from ``WARMUP_DAYS`` after the history starts until ``horizon_days`` before the
 replay window, so no training label looks at a delivery due inside the window. The last
 ``VALIDATION_FRACTION`` of those days (after a ``horizon_days`` gap, so train and validation labels do not
-overlap) picks the hyperparameters and both alert thresholds; the final model is refit on all rows.
+overlap) picks the hyperparameters and both alert thresholds (best F1 within ``FA_BUDGET_PER_100`` false alarms
+per 100 supplier-days); the final model is refit on all rows.
 
 Writes ``models/disruption_gbm.joblib`` and ``models/model_card.json``.
 """
@@ -47,6 +48,7 @@ PARAM_GRID = tuple(
     for leaves in (7, 15, 31)
 )
 MAX_ITER = 200
+FA_BUDGET_PER_100 = 5.0  # alert thresholds: at most 5 false alarms per 100 supplier-days on validation
 
 
 def label(supplier_id: str, as_of: str) -> int:
@@ -107,11 +109,21 @@ def fit(X: np.ndarray, y: np.ndarray, params: dict, seed: int) -> HistGradientBo
     return model.fit(X, y)
 
 
-def choose_threshold(y: np.ndarray, p: np.ndarray) -> float:
-    """The alert threshold with the best F1 on validation (ties: the higher, i.e. fewer alerts)."""
+def choose_threshold(y: np.ndarray, p: np.ndarray, fa_budget_per_100: float | None = None) -> float:
+    """The alert threshold with the best F1 on validation among those within the false-alarm budget.
+
+    False alarms per 100 supplier-days = 100 x (flagged and y == 0) / all rows, as in ``src.ml.backtest``.
+    Plain best-F1 is not enough: when the model is weak on validation, F1 peaks at "flag everything"
+    (iteration log, docs/iterations/mlops_devops.md). Ties go to the higher threshold (fewer alerts). If no
+    threshold that flags anything fits the budget, the highest threshold is returned.
+    """
+    budget = FA_BUDGET_PER_100 if fa_budget_per_100 is None else fa_budget_per_100  # read at call time
     best, best_f1 = 1.0, -1.0
+    n = len(y)
     for t in sorted({round(float(v), 6) for v in p}, reverse=True):
         flagged = p >= t
+        if 100 * int((flagged & (y == 0)).sum()) / n > budget:
+            break  # thresholds are descending, so every lower one flags at least as many negatives
         tp = int((flagged & (y == 1)).sum())
         f1 = 2 * tp / (int(flagged.sum()) + int(y.sum())) if tp else 0.0
         if f1 > best_f1:
@@ -187,6 +199,7 @@ def train(seed: int = 7, exclude: frozenset[str] = frozenset(), save: bool = Tru
         "unobserved_features": unobserved,
         "excluded_features": sorted(exclude),
         "threshold": round(float(threshold), 6),
+        "threshold_rule": f"best F1 on validation with at most {FA_BUDGET_PER_100:g} false alarms per 100 supplier-days",
         "baseline": {"version": BASELINE_VERSION, "threshold": round(float(baseline_threshold), 6)},
         "validation_metrics": {
             "model": scores(va["y"], val_p, threshold),
