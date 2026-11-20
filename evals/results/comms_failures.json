@@ -1,0 +1,17 @@
+{
+  "git_commit": "a91e6d0",
+  "timestamp": "2026-11-20T00:37:48+00:00",
+  "mode": "offline",
+  "seed": null,
+  "failures": [],
+  "expected_failures_from_fault_injection": [
+    {
+      "type": "provenance",
+      "day": "2026-08-03 (fixture+fault)",
+      "where": "assessment:S01",
+      "claim_id": "C-2026-08-03-S01-revenue_at_risk",
+      "reason": "no provenance record",
+      "suspected_cause": "a number was written without provenance.record (or the fault hook dropped it)"
+    }
+  ]
+}
