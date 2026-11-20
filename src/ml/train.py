@@ -142,7 +142,6 @@ def train(seed: int = 7, exclude: frozenset[str] = frozenset(), save: bool = Tru
 
     ``exclude`` drops feature names (ablation). Returns the bundle the agent loads.
     """
-    started = time.perf_counter()
     horizon = int(load_config()["disruption"]["horizon_days"])
     first, last = history_bounds()
     days = days_between(first, last)
@@ -193,7 +192,6 @@ def train(seed: int = 7, exclude: frozenset[str] = frozenset(), save: bool = Tru
             "model": scores(va["y"], val_p, threshold),
             "baseline": scores(va["y"], va["baseline"], baseline_threshold),
         },
-        "train_seconds": round(time.perf_counter() - started, 1),
     }
     if save:
         joblib.dump(bundle, safe_path(MODEL_PATH))
@@ -215,9 +213,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
+    started = time.perf_counter()
     card = train(args.seed)["card"]
     print(json.dumps({k: card[k] for k in ("version", "training_range", "threshold", "validation_metrics")}, indent=2))
-    print(f"trained in {card['train_seconds']} s -> {MODEL_PATH}, {CARD_PATH}")
+    print(f"trained in {time.perf_counter() - started:.1f} s -> {MODEL_PATH}, {CARD_PATH}")
 
 
 if __name__ == "__main__":
