@@ -1,0 +1,10 @@
+# Exact pins. One block per owner; Shruti (MLOps/DevOps) owns this file and reconciles at merge.
+
+# --- juee ---
+anthropic==2.11.0
+pydantic==2.14.4
+langgraph==1.2.23
+langgraph-checkpoint-sqlite==3.1.3
+mcp==1.30.0  # 1.x keeps FastMCP (contract section 1); 2.x renamed it to MCPServer
+pytest==9.2.0
+ruff==0.17.6
