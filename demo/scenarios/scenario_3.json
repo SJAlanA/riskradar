@@ -1,0 +1,46 @@
+{
+  "scenario_id": "scenario_3",
+  "description": "Critical risk on a single-source supplier goes to a human, who approves; the decision is remembered",
+  "as_of": "2026-08-12",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": false,
+  "fault_injection": {},
+  "hitl_resolutions": [
+    {
+      "condition": "CRITICAL_RISK",
+      "decision": "approve",
+      "note": "Hurricane damage confirmed with the supplier",
+      "updates": {}
+    }
+  ],
+  "expected": {
+    "hitl_conditions": [
+      "CRITICAL_RISK"
+    ],
+    "tiers": {
+      "S04": "critical"
+    },
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [],
+    "brief_excludes": [
+      "recommend",
+      "you should"
+    ],
+    "route_includes": [],
+    "route_excludes": []
+  },
+  "followup": {
+    "as_of": "2026-08-13",
+    "expected": {
+      "hitl_not_raised": [
+        "CRITICAL_RISK"
+      ]
+    }
+  },
+  "requires": [
+    "news_archive"
+  ],
+  "notes": "D1 (S04, Houston weather) hits on 2026-08-12. Without the GDELT news archive no supplier reaches critical on any day of the window (agents-direct run, offline), so the test skips until news/gdelt.jsonl is committed. The followup holds only while S04's score stays in the same 5-point band (evidence key critical:S04:<score // 5>)."
+}

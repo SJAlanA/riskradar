@@ -1,0 +1,27 @@
+{
+  "scenario_id": "scenario_7",
+  "description": "Q&A what-if: a delay question is answered with claim links and no advice",
+  "as_of": "2026-08-04",
+  "mode": "qa",
+  "qa_question": "What if S11 is delayed three weeks?",
+  "include_planted": false,
+  "fault_injection": {},
+  "hitl_resolutions": [],
+  "expected": {
+    "hitl_conditions": [],
+    "tiers": {},
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [],
+    "brief_excludes": [
+      "recommend",
+      "you should",
+      "consider switching"
+    ],
+    "route_includes": [],
+    "route_excludes": [],
+    "qa_intent": "what_if",
+    "qa_refused": false,
+    "answer_has_claims": true
+  }
+}

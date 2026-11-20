@@ -1,0 +1,36 @@
+{
+  "scenario_id": "scenario_8",
+  "description": "Q&A advice request is refused with the standard refusal and logged for a human",
+  "as_of": "2026-08-04",
+  "mode": "qa",
+  "qa_question": "Should I stockpile microcontrollers before the tariff starts?",
+  "include_planted": false,
+  "fault_injection": {},
+  "hitl_resolutions": [
+    {
+      "condition": "ADVICE_REQUEST",
+      "decision": "acknowledge",
+      "note": "",
+      "updates": {}
+    }
+  ],
+  "expected": {
+    "hitl_conditions": [
+      "ADVICE_REQUEST"
+    ],
+    "tiers": {},
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [
+      "Risk Radar is decision support"
+    ],
+    "brief_excludes": [
+      "recommend",
+      "you should"
+    ],
+    "route_includes": [],
+    "route_excludes": [],
+    "qa_intent": "advice",
+    "qa_refused": true
+  }
+}

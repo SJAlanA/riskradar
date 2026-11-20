@@ -1,0 +1,32 @@
+{
+  "scenario_id": "scenario_9",
+  "description": "Loop guard: an orchestrator that keeps re-routing is stopped and the analyst withholds the day",
+  "as_of": "2026-08-04",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": false,
+  "fault_injection": {
+    "orchestrator.force_loop": true
+  },
+  "hitl_resolutions": [
+    {
+      "condition": "LOOP_GUARD",
+      "decision": "stop",
+      "note": "Fault-injection test: routing loop",
+      "updates": {}
+    }
+  ],
+  "expected": {
+    "hitl_conditions": [
+      "LOOP_GUARD"
+    ],
+    "tiers": {},
+    "quiet_day": false,
+    "review_passed": null,
+    "brief_contains": [],
+    "brief_excludes": [],
+    "route_includes": [],
+    "route_excludes": [],
+    "final_status": "escalated"
+  }
+}

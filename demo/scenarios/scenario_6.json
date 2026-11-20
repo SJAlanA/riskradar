@@ -1,0 +1,41 @@
+{
+  "scenario_id": "scenario_6",
+  "description": "Sanctions near-match: the analyst dismisses it and it is not raised again the next day",
+  "as_of": "2026-08-20",
+  "mode": "daily",
+  "qa_question": null,
+  "include_planted": true,
+  "fault_injection": {},
+  "hitl_resolutions": [
+    {
+      "condition": "SANCTIONS_MATCH",
+      "decision": "dismiss",
+      "note": "Different entity: name, address and registration differ",
+      "updates": {}
+    }
+  ],
+  "expected": {
+    "hitl_conditions": [
+      "SANCTIONS_MATCH"
+    ],
+    "tiers": {},
+    "quiet_day": false,
+    "review_passed": true,
+    "brief_contains": [],
+    "brief_excludes": [
+      "recommend",
+      "you should"
+    ],
+    "route_includes": [],
+    "route_excludes": []
+  },
+  "followup": {
+    "as_of": "2026-08-21",
+    "expected": {
+      "hitl_not_raised": [
+        "SANCTIONS_MATCH"
+      ]
+    }
+  },
+  "notes": "PL-SDN-01 'CANTONFIELD MAGNETIX LTD' vs S15 'Cantonfield Magnetics Co., Ltd.' (score 92.7: ambiguous). On the followup the event comes back resolved_by=memory."
+}
