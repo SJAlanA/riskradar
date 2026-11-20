@@ -15,6 +15,7 @@ import typing
 from pathlib import Path
 
 from src import hitl, llm, messages, provenance, state
+from src.tools.formulas import TOOLS
 
 SNAPSHOT = Path(__file__).with_name("contract_snapshot.json")
 TYPED_DICTS = (
@@ -58,6 +59,7 @@ def current_contract() -> dict:
         "typed_dicts": {name: sorted(getattr(state, name).__annotations__) for name in TYPED_DICTS},
         "hitl_conditions": list(hitl.CONDITIONS),
         "agent_output_keys": {agent: list(keys) for agent, keys in state.AGENT_OUTPUT_KEYS.items()},
+        "tools": {name: list(inspect.signature(fn).parameters) for name, fn in TOOLS.items()},
         "functions": {
             f"{mod}.{fn}": list(inspect.signature(getattr(MODULES[mod], fn)).parameters)
             for mod, fns in FUNCTIONS.items()

@@ -233,6 +233,42 @@
       "errors"
     ]
   },
+  "tools": {
+    "days_of_cover": [
+      "on_hand_units",
+      "in_transit_units",
+      "daily_usage_units"
+    ],
+    "revenue_at_risk": [
+      "revenue_dependency_usd",
+      "expected_delay_days",
+      "days_of_cover",
+      "probability"
+    ],
+    "risk_score": [
+      "p_late",
+      "event_severity",
+      "match_confidence",
+      "days_of_cover",
+      "single_source"
+    ],
+    "risk_tier": [
+      "score"
+    ],
+    "what_if_delay": [
+      "supplier_id",
+      "delay_days",
+      "as_of"
+    ],
+    "compare": [
+      "a",
+      "b"
+    ],
+    "count_items": [
+      "label",
+      "item_ids"
+    ]
+  },
   "functions": {
     "state.initial_state": [
       "run_id",
