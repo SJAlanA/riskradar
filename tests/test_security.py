@@ -1,6 +1,7 @@
 """Security helpers: injection detection, safe paths, official sources, secrets, prompt wrapping."""
 
 import json
+import logging
 import random
 from pathlib import Path
 
@@ -200,6 +201,21 @@ def test_get_secret_reads_env_then_dotenv(tmp_path, monkeypatch):
     assert get_secret("EMPTY") is None
     monkeypatch.setenv("RISKRADAR_TEST_SECRET", "from-env")
     assert get_secret("RISKRADAR_TEST_SECRET") == "from-env"
+
+
+def test_secrets_never_reach_outputs_or_logs(tmp_path, monkeypatch, caplog):
+    """A key in the environment never appears in intelligence output, token logs or log records."""
+    from src.agents import intelligence
+
+    build_archive(tmp_path, monkeypatch)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", FAKE_KEY)
+    monkeypatch.setenv("RISKRADAR_INCLUDE_PLANTED", "1")
+    caplog.set_level(logging.DEBUG)
+    outputs = []
+    for send in intelligence.dispatch({"run_id": "t", "as_of": "2026-08-05", "revision": 0}):
+        outputs.append(intelligence.run_one(send.arg))
+    assert FAKE_KEY not in json.dumps(outputs) and FAKE_KEY not in caplog.text
+    assert FAKE_KEY not in redact_secrets(json.dumps({"api_key": FAKE_KEY}))
 
 
 def test_env_example_lists_every_contract_variable_with_placeholders():
