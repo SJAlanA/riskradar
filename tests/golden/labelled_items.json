@@ -1,0 +1,5 @@
+{
+ "description": "Hand labels for the classifier eval (evals/security/classifier_eval.py, Parth) and the bias audit. One entry per labelled archive item: item_id, relevant (bool), category (contract categories, or null when not relevant), countries (ISO-2 origin countries the item applies to), suppliers (the supplier ids it really affects), labeller, labelled_at, note. Written only by evals/labelling/label_items.py; queue in evals/labelling/queue.json.",
+ "version": "v1",
+ "items": []
+}

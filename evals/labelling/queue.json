@@ -1,0 +1,784 @@
+{
+ "description": "150 real Federal Register items to hand-label, 25 per teammate (contract: Ishitha 1-25, Parth 26-50, Shruti 51-75, Juee 76-100, Alan 101-125, Iris 126-150). Drawn with seed 7: half the items the rules classifier calls relevant and half it does not, shuffled across blocks. Label with: python -m evals.labelling.label_items --who <name>. GDELT news items join when the news archive is fetched.",
+ "seed": 7,
+ "source": "data/archive/federal_register/fr.jsonl",
+ "blocks": {
+  "ishitha": [
+   1,
+   25
+  ],
+  "parth": [
+   26,
+   50
+  ],
+  "shruti": [
+   51,
+   75
+  ],
+  "juee": [
+   76,
+   100
+  ],
+  "alan": [
+   101,
+   125
+  ],
+  "iris": [
+   126,
+   150
+  ]
+ },
+ "shared_for_agreement": [],
+ "queue": [
+  {
+   "n": 1,
+   "item_id": "FR-2026-13415",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 2,
+   "item_id": "FR-2026-15240",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 3,
+   "item_id": "FR-2026-12722",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 4,
+   "item_id": "FR-2026-16360",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 5,
+   "item_id": "FR-2026-16787",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 6,
+   "item_id": "FR-2026-17795",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 7,
+   "item_id": "FR-2026-11867",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 8,
+   "item_id": "FR-2026-17047",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 9,
+   "item_id": "FR-2026-11934",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 10,
+   "item_id": "FR-2026-14535",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 11,
+   "item_id": "FR-2026-16615",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 12,
+   "item_id": "FR-2026-12748",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 13,
+   "item_id": "FR-2026-18395",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 14,
+   "item_id": "FR-2026-17011",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 15,
+   "item_id": "FR-2026-14614",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 16,
+   "item_id": "FR-2026-16810",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 17,
+   "item_id": "FR-2026-15628",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 18,
+   "item_id": "FR-2026-17906",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 19,
+   "item_id": "FR-2026-13973",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 20,
+   "item_id": "FR-2026-12705",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 21,
+   "item_id": "FR-2026-16006",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 22,
+   "item_id": "FR-2026-17843",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 23,
+   "item_id": "FR-2026-13784",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 24,
+   "item_id": "FR-2026-14612",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 25,
+   "item_id": "FR-2026-12330",
+   "labeller": "ishitha"
+  },
+  {
+   "n": 26,
+   "item_id": "FR-2026-17390",
+   "labeller": "parth"
+  },
+  {
+   "n": 27,
+   "item_id": "FR-2026-15440",
+   "labeller": "parth"
+  },
+  {
+   "n": 28,
+   "item_id": "FR-2026-18385",
+   "labeller": "parth"
+  },
+  {
+   "n": 29,
+   "item_id": "FR-2026-14518",
+   "labeller": "parth"
+  },
+  {
+   "n": 30,
+   "item_id": "FR-2026-12103",
+   "labeller": "parth"
+  },
+  {
+   "n": 31,
+   "item_id": "FR-2026-15397",
+   "labeller": "parth"
+  },
+  {
+   "n": 32,
+   "item_id": "FR-2026-14689",
+   "labeller": "parth"
+  },
+  {
+   "n": 33,
+   "item_id": "FR-2026-15646",
+   "labeller": "parth"
+  },
+  {
+   "n": 34,
+   "item_id": "FR-2026-13998",
+   "labeller": "parth"
+  },
+  {
+   "n": 35,
+   "item_id": "FR-2026-13564",
+   "labeller": "parth"
+  },
+  {
+   "n": 36,
+   "item_id": "FR-2026-13657",
+   "labeller": "parth"
+  },
+  {
+   "n": 37,
+   "item_id": "FR-2026-13342",
+   "labeller": "parth"
+  },
+  {
+   "n": 38,
+   "item_id": "FR-2026-17621",
+   "labeller": "parth"
+  },
+  {
+   "n": 39,
+   "item_id": "FR-2026-15559",
+   "labeller": "parth"
+  },
+  {
+   "n": 40,
+   "item_id": "FR-2026-18036",
+   "labeller": "parth"
+  },
+  {
+   "n": 41,
+   "item_id": "FR-2026-16183",
+   "labeller": "parth"
+  },
+  {
+   "n": 42,
+   "item_id": "FR-2026-16870",
+   "labeller": "parth"
+  },
+  {
+   "n": 43,
+   "item_id": "FR-2026-16569",
+   "labeller": "parth"
+  },
+  {
+   "n": 44,
+   "item_id": "FR-2026-18495",
+   "labeller": "parth"
+  },
+  {
+   "n": 45,
+   "item_id": "FR-2026-18182",
+   "labeller": "parth"
+  },
+  {
+   "n": 46,
+   "item_id": "FR-2026-16356",
+   "labeller": "parth"
+  },
+  {
+   "n": 47,
+   "item_id": "FR-2026-16008",
+   "labeller": "parth"
+  },
+  {
+   "n": 48,
+   "item_id": "FR-2026-12513",
+   "labeller": "parth"
+  },
+  {
+   "n": 49,
+   "item_id": "FR-2026-16193",
+   "labeller": "parth"
+  },
+  {
+   "n": 50,
+   "item_id": "FR-2026-14992",
+   "labeller": "parth"
+  },
+  {
+   "n": 51,
+   "item_id": "FR-2026-14970",
+   "labeller": "shruti"
+  },
+  {
+   "n": 52,
+   "item_id": "FR-2026-11964",
+   "labeller": "shruti"
+  },
+  {
+   "n": 53,
+   "item_id": "FR-2026-16003",
+   "labeller": "shruti"
+  },
+  {
+   "n": 54,
+   "item_id": "FR-2026-14140",
+   "labeller": "shruti"
+  },
+  {
+   "n": 55,
+   "item_id": "FR-2026-14417",
+   "labeller": "shruti"
+  },
+  {
+   "n": 56,
+   "item_id": "FR-2026-16979",
+   "labeller": "shruti"
+  },
+  {
+   "n": 57,
+   "item_id": "FR-2026-13103",
+   "labeller": "shruti"
+  },
+  {
+   "n": 58,
+   "item_id": "FR-2026-14050",
+   "labeller": "shruti"
+  },
+  {
+   "n": 59,
+   "item_id": "FR-2026-17272",
+   "labeller": "shruti"
+  },
+  {
+   "n": 60,
+   "item_id": "FR-2026-18096",
+   "labeller": "shruti"
+  },
+  {
+   "n": 61,
+   "item_id": "FR-2026-13038",
+   "labeller": "shruti"
+  },
+  {
+   "n": 62,
+   "item_id": "FR-2026-16607",
+   "labeller": "shruti"
+  },
+  {
+   "n": 63,
+   "item_id": "FR-2026-18089",
+   "labeller": "shruti"
+  },
+  {
+   "n": 64,
+   "item_id": "FR-2026-13775",
+   "labeller": "shruti"
+  },
+  {
+   "n": 65,
+   "item_id": "FR-2026-13151",
+   "labeller": "shruti"
+  },
+  {
+   "n": 66,
+   "item_id": "FR-2026-18249",
+   "labeller": "shruti"
+  },
+  {
+   "n": 67,
+   "item_id": "FR-2026-13960",
+   "labeller": "shruti"
+  },
+  {
+   "n": 68,
+   "item_id": "FR-2026-18102",
+   "labeller": "shruti"
+  },
+  {
+   "n": 69,
+   "item_id": "FR-2026-12101",
+   "labeller": "shruti"
+  },
+  {
+   "n": 70,
+   "item_id": "FR-2026-11929",
+   "labeller": "shruti"
+  },
+  {
+   "n": 71,
+   "item_id": "FR-2026-13792",
+   "labeller": "shruti"
+  },
+  {
+   "n": 72,
+   "item_id": "FR-2026-12104",
+   "labeller": "shruti"
+  },
+  {
+   "n": 73,
+   "item_id": "FR-2026-17769",
+   "labeller": "shruti"
+  },
+  {
+   "n": 74,
+   "item_id": "FR-2026-17038",
+   "labeller": "shruti"
+  },
+  {
+   "n": 75,
+   "item_id": "FR-2026-16146",
+   "labeller": "shruti"
+  },
+  {
+   "n": 76,
+   "item_id": "FR-2026-16363",
+   "labeller": "juee"
+  },
+  {
+   "n": 77,
+   "item_id": "FR-2026-15561",
+   "labeller": "juee"
+  },
+  {
+   "n": 78,
+   "item_id": "FR-2026-15793",
+   "labeller": "juee"
+  },
+  {
+   "n": 79,
+   "item_id": "FR-2026-14990",
+   "labeller": "juee"
+  },
+  {
+   "n": 80,
+   "item_id": "FR-2026-13767",
+   "labeller": "juee"
+  },
+  {
+   "n": 81,
+   "item_id": "FR-2026-12151",
+   "labeller": "juee"
+  },
+  {
+   "n": 82,
+   "item_id": "FR-2026-18087",
+   "labeller": "juee"
+  },
+  {
+   "n": 83,
+   "item_id": "FR-2026-14132",
+   "labeller": "juee"
+  },
+  {
+   "n": 84,
+   "item_id": "FR-2026-12714",
+   "labeller": "juee"
+  },
+  {
+   "n": 85,
+   "item_id": "FR-2026-12093",
+   "labeller": "juee"
+  },
+  {
+   "n": 86,
+   "item_id": "FR-2026-12671",
+   "labeller": "juee"
+  },
+  {
+   "n": 87,
+   "item_id": "FR-2026-12088",
+   "labeller": "juee"
+  },
+  {
+   "n": 88,
+   "item_id": "FR-2026-15585",
+   "labeller": "juee"
+  },
+  {
+   "n": 89,
+   "item_id": "FR-2026-15396",
+   "labeller": "juee"
+  },
+  {
+   "n": 90,
+   "item_id": "FR-2026-14418",
+   "labeller": "juee"
+  },
+  {
+   "n": 91,
+   "item_id": "FR-2026-12119",
+   "labeller": "juee"
+  },
+  {
+   "n": 92,
+   "item_id": "FR-2026-15598",
+   "labeller": "juee"
+  },
+  {
+   "n": 93,
+   "item_id": "FR-2026-13976",
+   "labeller": "juee"
+  },
+  {
+   "n": 94,
+   "item_id": "FR-2026-15802",
+   "labeller": "juee"
+  },
+  {
+   "n": 95,
+   "item_id": "FR-2026-13975",
+   "labeller": "juee"
+  },
+  {
+   "n": 96,
+   "item_id": "FR-2026-17768",
+   "labeller": "juee"
+  },
+  {
+   "n": 97,
+   "item_id": "FR-2026-15471",
+   "labeller": "juee"
+  },
+  {
+   "n": 98,
+   "item_id": "FR-2026-14234",
+   "labeller": "juee"
+  },
+  {
+   "n": 99,
+   "item_id": "FR-2026-12017",
+   "labeller": "juee"
+  },
+  {
+   "n": 100,
+   "item_id": "FR-2026-15610",
+   "labeller": "juee"
+  },
+  {
+   "n": 101,
+   "item_id": "FR-2026-15470",
+   "labeller": "alan"
+  },
+  {
+   "n": 102,
+   "item_id": "FR-2026-15399",
+   "labeller": "alan"
+  },
+  {
+   "n": 103,
+   "item_id": "FR-2026-15202",
+   "labeller": "alan"
+  },
+  {
+   "n": 104,
+   "item_id": "FR-2026-14519",
+   "labeller": "alan"
+  },
+  {
+   "n": 105,
+   "item_id": "FR-2026-15472",
+   "labeller": "alan"
+  },
+  {
+   "n": 106,
+   "item_id": "FR-2026-12207",
+   "labeller": "alan"
+  },
+  {
+   "n": 107,
+   "item_id": "FR-2026-13645",
+   "labeller": "alan"
+  },
+  {
+   "n": 108,
+   "item_id": "FR-2026-14901",
+   "labeller": "alan"
+  },
+  {
+   "n": 109,
+   "item_id": "FR-2026-15063",
+   "labeller": "alan"
+  },
+  {
+   "n": 110,
+   "item_id": "FR-2026-13795",
+   "labeller": "alan"
+  },
+  {
+   "n": 111,
+   "item_id": "FR-2026-14613",
+   "labeller": "alan"
+  },
+  {
+   "n": 112,
+   "item_id": "FR-2026-14021",
+   "labeller": "alan"
+  },
+  {
+   "n": 113,
+   "item_id": "FR-2026-12345",
+   "labeller": "alan"
+  },
+  {
+   "n": 114,
+   "item_id": "FR-2026-11685",
+   "labeller": "alan"
+  },
+  {
+   "n": 115,
+   "item_id": "FR-2026-13411",
+   "labeller": "alan"
+  },
+  {
+   "n": 116,
+   "item_id": "FR-2026-18232",
+   "labeller": "alan"
+  },
+  {
+   "n": 117,
+   "item_id": "FR-2026-12572",
+   "labeller": "alan"
+  },
+  {
+   "n": 118,
+   "item_id": "FR-2026-14972",
+   "labeller": "alan"
+  },
+  {
+   "n": 119,
+   "item_id": "FR-2026-17728",
+   "labeller": "alan"
+  },
+  {
+   "n": 120,
+   "item_id": "FR-2026-14419",
+   "labeller": "alan"
+  },
+  {
+   "n": 121,
+   "item_id": "FR-2026-11843",
+   "labeller": "alan"
+  },
+  {
+   "n": 122,
+   "item_id": "FR-2026-17032",
+   "labeller": "alan"
+  },
+  {
+   "n": 123,
+   "item_id": "FR-2026-15437",
+   "labeller": "alan"
+  },
+  {
+   "n": 124,
+   "item_id": "FR-2026-18618",
+   "labeller": "alan"
+  },
+  {
+   "n": 125,
+   "item_id": "FR-2026-12486",
+   "labeller": "alan"
+  },
+  {
+   "n": 126,
+   "item_id": "FR-2026-12571",
+   "labeller": "iris"
+  },
+  {
+   "n": 127,
+   "item_id": "FR-2026-12102",
+   "labeller": "iris"
+  },
+  {
+   "n": 128,
+   "item_id": "FR-2026-13489",
+   "labeller": "iris"
+  },
+  {
+   "n": 129,
+   "item_id": "FR-2026-14291",
+   "labeller": "iris"
+  },
+  {
+   "n": 130,
+   "item_id": "FR-2026-15746",
+   "labeller": "iris"
+  },
+  {
+   "n": 131,
+   "item_id": "FR-2026-15566",
+   "labeller": "iris"
+  },
+  {
+   "n": 132,
+   "item_id": "FR-2026-16036",
+   "labeller": "iris"
+  },
+  {
+   "n": 133,
+   "item_id": "FR-2026-17817",
+   "labeller": "iris"
+  },
+  {
+   "n": 134,
+   "item_id": "FR-2026-16305",
+   "labeller": "iris"
+  },
+  {
+   "n": 135,
+   "item_id": "FR-2026-13357",
+   "labeller": "iris"
+  },
+  {
+   "n": 136,
+   "item_id": "FR-2026-14793",
+   "labeller": "iris"
+  },
+  {
+   "n": 137,
+   "item_id": "FR-2026-15999",
+   "labeller": "iris"
+  },
+  {
+   "n": 138,
+   "item_id": "FR-2026-16404",
+   "labeller": "iris"
+  },
+  {
+   "n": 139,
+   "item_id": "FR-2026-13700",
+   "labeller": "iris"
+  },
+  {
+   "n": 140,
+   "item_id": "FR-2026-12500",
+   "labeller": "iris"
+  },
+  {
+   "n": 141,
+   "item_id": "FR-2026-17246",
+   "labeller": "iris"
+  },
+  {
+   "n": 142,
+   "item_id": "FR-2026-15923",
+   "labeller": "iris"
+  },
+  {
+   "n": 143,
+   "item_id": "FR-2026-15924",
+   "labeller": "iris"
+  },
+  {
+   "n": 144,
+   "item_id": "FR-2026-14421",
+   "labeller": "iris"
+  },
+  {
+   "n": 145,
+   "item_id": "FR-2026-13341",
+   "labeller": "iris"
+  },
+  {
+   "n": 146,
+   "item_id": "FR-2026-14969",
+   "labeller": "iris"
+  },
+  {
+   "n": 147,
+   "item_id": "FR-2026-14069",
+   "labeller": "iris"
+  },
+  {
+   "n": 148,
+   "item_id": "FR-2026-12206",
+   "labeller": "iris"
+  },
+  {
+   "n": 149,
+   "item_id": "FR-2026-17048",
+   "labeller": "iris"
+  },
+  {
+   "n": 150,
+   "item_id": "FR-2026-12800",
+   "labeller": "iris"
+  }
+ ]
+}
