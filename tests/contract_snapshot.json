@@ -1,0 +1,333 @@
+{
+  "state_keys": {
+    "run_id": null,
+    "as_of": null,
+    "mode": null,
+    "status": null,
+    "previous": null,
+    "quiet_day": null,
+    "events": "merge_events",
+    "event_status": null,
+    "matches": null,
+    "new_event_ids": null,
+    "predictions": "merge_predictions",
+    "assessments": "merge_assessments",
+    "provenance": "merge_provenance",
+    "brief": null,
+    "qa": null,
+    "review": null,
+    "review_iterations": null,
+    "hitl": "merge_hitl",
+    "handoffs": "add",
+    "route_history": "add",
+    "next_agent": null,
+    "rerun": null,
+    "revision": null,
+    "context_strategy": null,
+    "token_log": "add",
+    "node_log": "add",
+    "errors": "add",
+    "fault_injection": null,
+    "outputs": null
+  },
+  "typed_dicts": {
+    "SourceRef": [
+      "field",
+      "kind",
+      "published_at",
+      "quote",
+      "ref_id",
+      "url"
+    ],
+    "Provenance": [
+      "as_of",
+      "at",
+      "claim_id",
+      "computed_by",
+      "conflicts",
+      "formula",
+      "inputs",
+      "revision",
+      "sources",
+      "tool",
+      "unit",
+      "value"
+    ],
+    "Event": [
+      "as_of",
+      "category",
+      "citations",
+      "classifier",
+      "confidence",
+      "conflicts",
+      "countries",
+      "effective_date",
+      "entities",
+      "event_id",
+      "event_key",
+      "field_sources",
+      "hs_codes",
+      "injection_flags",
+      "location",
+      "quarantined",
+      "rate_pct",
+      "revision",
+      "severity",
+      "source",
+      "title",
+      "verified"
+    ],
+    "SupplierMatch": [
+      "basis",
+      "confidence",
+      "event_id",
+      "supplier_id"
+    ],
+    "Prediction": [
+      "as_of",
+      "claim_id",
+      "max_data_date",
+      "model_version",
+      "p_baseline",
+      "p_late",
+      "revision",
+      "supplier_id",
+      "top_features"
+    ],
+    "RiskAssessment": [
+      "as_of",
+      "carried_forward_from",
+      "claim_ids",
+      "days_of_cover",
+      "driving_events",
+      "previous_tier",
+      "revenue_at_risk_usd",
+      "revision",
+      "risk_score",
+      "supplier_id",
+      "suppressed",
+      "tier",
+      "trend"
+    ],
+    "HITLEvent": [
+      "allowed_decisions",
+      "as_of",
+      "blocking",
+      "condition",
+      "details",
+      "event_id",
+      "evidence_key",
+      "raised_by",
+      "reason",
+      "resolution",
+      "run_id",
+      "status",
+      "subject"
+    ],
+    "AgentMessage": [
+      "from_agent",
+      "kind",
+      "payload",
+      "reason",
+      "to_agent"
+    ],
+    "RiskRadarState": [
+      "as_of",
+      "assessments",
+      "brief",
+      "context_strategy",
+      "errors",
+      "event_status",
+      "events",
+      "fault_injection",
+      "handoffs",
+      "hitl",
+      "matches",
+      "mode",
+      "new_event_ids",
+      "next_agent",
+      "node_log",
+      "outputs",
+      "predictions",
+      "previous",
+      "provenance",
+      "qa",
+      "quiet_day",
+      "rerun",
+      "review",
+      "review_iterations",
+      "revision",
+      "route_history",
+      "run_id",
+      "status",
+      "token_log"
+    ]
+  },
+  "hitl_conditions": [
+    "CRITICAL_RISK",
+    "SANCTIONS_MATCH",
+    "UNVERIFIED_SOURCE",
+    "DATA_CONFLICT",
+    "LOW_CONFIDENCE",
+    "REVIEW_LIMIT",
+    "LOOP_GUARD",
+    "PROMPT_INJECTION",
+    "ADVICE_REQUEST"
+  ],
+  "agent_output_keys": {
+    "input": [
+      "run_id",
+      "as_of",
+      "mode",
+      "context_strategy",
+      "fault_injection",
+      "qa"
+    ],
+    "orchestrator": [
+      "status",
+      "next_agent",
+      "rerun",
+      "revision",
+      "previous",
+      "quiet_day",
+      "route_history"
+    ],
+    "human_review": [
+      "hitl",
+      "handoffs",
+      "provenance"
+    ],
+    "finalize": [
+      "status",
+      "outputs",
+      "assessments"
+    ],
+    "intelligence": [
+      "events",
+      "event_status",
+      "matches",
+      "new_event_ids"
+    ],
+    "prediction": [
+      "predictions",
+      "provenance"
+    ],
+    "risk": [
+      "assessments",
+      "provenance"
+    ],
+    "briefing": [
+      "brief",
+      "provenance"
+    ],
+    "qa": [
+      "qa",
+      "provenance"
+    ],
+    "review": [
+      "review",
+      "review_iterations"
+    ],
+    "graph": [
+      "node_log",
+      "errors"
+    ]
+  },
+  "functions": {
+    "state.initial_state": [
+      "run_id",
+      "as_of",
+      "mode",
+      "extra"
+    ],
+    "messages.handoff": [
+      "from_agent",
+      "to_agent",
+      "reason",
+      "payload"
+    ],
+    "messages.send_back": [
+      "from_agent",
+      "to_agent",
+      "reason",
+      "issue_codes",
+      "targets",
+      "updates"
+    ],
+    "messages.escalate": [
+      "from_agent",
+      "to_agent",
+      "reason",
+      "payload"
+    ],
+    "messages.info": [
+      "from_agent",
+      "to_agent",
+      "reason",
+      "payload"
+    ],
+    "messages.latest_for": [
+      "state",
+      "agent"
+    ],
+    "messages.send_backs_for": [
+      "state",
+      "agent"
+    ],
+    "llm.is_offline": [],
+    "llm.load_prompt": [
+      "name"
+    ],
+    "llm.invoke": [
+      "prompt_name",
+      "variables",
+      "agent",
+      "as_of",
+      "schema",
+      "fast",
+      "effort",
+      "max_tokens"
+    ],
+    "llm.estimate_tokens": [
+      "text"
+    ],
+    "provenance.load_config": [],
+    "provenance.load_suppliers": [],
+    "provenance.make_claim_id": [
+      "as_of",
+      "subject",
+      "metric"
+    ],
+    "provenance.source_ref": [
+      "kind",
+      "ref_id",
+      "url",
+      "published_at",
+      "quote",
+      "field"
+    ],
+    "provenance.record": [
+      "value",
+      "unit",
+      "tool_result",
+      "sources",
+      "computed_by",
+      "as_of",
+      "revision",
+      "claim_id"
+    ],
+    "provenance.direct_input_record": [
+      "value",
+      "unit",
+      "label",
+      "as_of"
+    ],
+    "provenance.format_value": [
+      "rec"
+    ],
+    "provenance.lookup_claim": [
+      "state",
+      "claim_id"
+    ]
+  }
+}
