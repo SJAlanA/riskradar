@@ -79,6 +79,12 @@ OPERATIONAL_LATE_RATE = 0.5
 DISRUPTION_LATE_RATE = 0.85
 DISRUPTION_SPREAD = (0.7, 1.3)  # late days = expected delay for the kind x uniform(spread)
 PROVISIONAL_HIT_OFFSETS = (28, 34, 40, 46, 52)  # days after window start, D1-D5, only without disruptions.json
+# Earlier disruptions in the training history (not in disruption_truth.csv): without them the history holds only
+# noise and blips, and the model has no precursor-then-disruption pattern to learn (docs/iterations).
+N_PAST_DISRUPTIONS = 20
+PAST_KINDS = ("tariff", "weather", "export_control", "logistics", "labor", "operational")
+PAST_DURATION_DAYS = (7, 21)
+PAST_SPACING_DAYS = 90  # minimum gap between two past disruptions at the same supplier
 
 DELIVERY_COLUMNS = ("po_id", "supplier_id", "order_date", "promised_date", "delivered_date", "qty", "late_days")
 INVENTORY_COLUMNS = ("date", "supplier_id", "on_hand_units", "in_transit_units", "daily_usage_units")
@@ -100,10 +106,15 @@ class Episode:
 @dataclass
 class World:
     history_start: date
+    window_start: date
     window_end: date
     order_end: date  # last promised date that is still generated
-    disruptions: list[dict]
+    disruptions: list[dict]  # the six planted ones (disruption_truth.csv)
+    past: list[dict]  # earlier ones in the training history
     blips: dict[str, list[Episode]]
+
+    def all_disruptions(self) -> list[dict]:
+        return self.disruptions + self.past
 
 
 def months_before(day: date, months: int) -> date:
@@ -150,7 +161,7 @@ def supplier_episodes(supplier_id: str, world: World, rng: np.random.Generator, 
     """Disruption, precursor/ramp and blip episodes for one supplier."""
     episodes = list(world.blips.get(supplier_id, []))
     threshold = int(config["disruption"]["late_days"])
-    for d in world.disruptions:
+    for d in world.all_disruptions():
         if d["supplier_id"] != supplier_id:
             continue
         hit, end = date.fromisoformat(d["hit_date"]), disruption_end(d)
@@ -178,6 +189,39 @@ def supplier_episodes(supplier_id: str, world: World, rng: np.random.Generator, 
     return episodes
 
 
+def plan_past_disruptions(
+    suppliers: list[dict], world: World, rng: np.random.Generator, horizon_days: int
+) -> list[dict]:
+    """``N_PAST_DISRUPTIONS`` earlier disruptions, all over before any training label reaches the window.
+
+    One per equal time slot, so every stretch of the history (the validation split included) has some.
+    """
+    first = world.history_start + timedelta(days=120)
+    last = world.window_start - timedelta(days=horizon_days + PAST_DURATION_DAYS[1] + 1)
+    slot = (last - first).days // N_PAST_DISRUPTIONS
+    past: list[dict] = []
+    while len(past) < N_PAST_DISRUPTIONS:
+        supplier_id = suppliers[int(rng.integers(len(suppliers)))]["supplier_id"]
+        hit = first + timedelta(days=len(past) * slot + int(rng.integers(slot)))
+        kind = PAST_KINDS[int(rng.integers(len(PAST_KINDS)))]
+        duration = int(rng.integers(PAST_DURATION_DAYS[0], PAST_DURATION_DAYS[1] + 1))
+        if any(
+            p["supplier_id"] == supplier_id and abs((date.fromisoformat(p["hit_date"]) - hit).days) < PAST_SPACING_DAYS
+            for p in past
+        ):
+            continue
+        past.append(
+            {
+                "disruption_id": f"P{len(past) + 1:02d}",
+                "supplier_id": supplier_id,
+                "kind": kind,
+                "hit_date": hit.isoformat(),
+                "duration_days": duration,
+            }
+        )
+    return past
+
+
 def plan_blips(suppliers: list[dict], world: World, rng: np.random.Generator) -> dict[str, list[Episode]]:
     """``N_BLIPS`` short false-alarm episodes, never close to a planted disruption at the same supplier."""
     blips: dict[str, list[Episode]] = {}
@@ -192,7 +236,7 @@ def plan_blips(suppliers: list[dict], world: World, rng: np.random.Generator) ->
             d["supplier_id"] == supplier_id
             and start <= disruption_end(d) + clear
             and end >= date.fromisoformat(d["hit_date"]) - clear
-            for d in world.disruptions
+            for d in world.all_disruptions()
         ):
             continue
         blips.setdefault(supplier_id, []).append(Episode("blip", start, end, BLIP_LATE_RATE, BLIP_LATE_DAYS))
@@ -293,15 +337,19 @@ def generate(seed: int, out_dir: Path) -> dict[str, int]:
     suppliers = sorted(load_suppliers(), key=lambda s: s["supplier_id"])
     start, end = (date.fromisoformat(d) for d in replay_window())
     disruptions = sorted(load_disruptions(), key=lambda d: d["disruption_id"])
+    horizon = int(config["disruption"]["horizon_days"])
     world = World(
         history_start=months_before(start, HISTORY_MONTHS),
+        window_start=start,
         window_end=end,
-        order_end=end + timedelta(days=int(config["disruption"]["horizon_days"])),
+        order_end=end + timedelta(days=horizon),
         disruptions=disruptions,
+        past=[],
         blips={},
     )
     root_seq = np.random.SeedSequence(seed)
-    blip_seq, *supplier_seqs = root_seq.spawn(1 + len(suppliers))
+    blip_seq, past_seq, *supplier_seqs = root_seq.spawn(2 + len(suppliers))
+    world.past = plan_past_disruptions(suppliers, world, np.random.default_rng(past_seq), horizon)
     world.blips = plan_blips(suppliers, world, np.random.default_rng(blip_seq))
     deliveries: list[dict] = []
     inventory: list[dict] = []
