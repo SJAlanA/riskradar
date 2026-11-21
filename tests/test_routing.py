@@ -4,11 +4,12 @@ import pytest
 
 from src import hitl
 from src.agents import orchestrator
-from src.provenance import load_suppliers
+from src.provenance import load_config, load_suppliers
 from src.state import initial_state
 
 DAY = "2026-07-20"
 IDS = [s["supplier_id"] for s in load_suppliers()]
+LIMIT = load_config()["quiet_day"]["max_p_late_change"]
 
 
 def note(seen: int, **extra) -> dict:
@@ -72,8 +73,8 @@ ROWS = [
     ("(b) an uncounted new event stays quiet",
      quiet_state(matches=[{"event_id": "E-1", "supplier_id": "S01"}], new_event_ids=["E-1"],
                  event_status={"E-1": {"counts_toward_risk": False}}), "briefing", {"quiet_day": True}),
-    ("(c) p_late moved by the limit", quiet_state(predictions=predictions(S04=0.25)), "risk", {}),
-    ("(c) p_late moved under the limit", quiet_state(predictions=predictions(S04=0.24)), "briefing", {}),
+    ("(c) p_late moved by the limit", quiet_state(predictions=predictions(S04=0.2 + LIMIT)), "risk", {}),
+    ("(c) p_late moved under the limit", quiet_state(predictions=predictions(S04=0.2 + LIMIT - 0.01)), "briefing", {}),
     ("(d) pending re-run", quiet_state(revision=1), "risk", {}),
     ("(d) fault injection", quiet_state(fault_injection={"x": True}), "risk", {}),
     ("after risk", after("risk"), "briefing", {}),

@@ -8,7 +8,7 @@
   "disruption": {"late_days": 5, "horizon_days": 28},
   "early_warning_days": {"min": 14, "max": 28},
   "event_active_days": 45,
-  "quiet_day": {"max_p_late_change": 0.05},
+  "quiet_day": {"max_p_late_change": 0.15},
   "weather_thresholds": {"wind_gust_kmh": 90, "precip_3day_mm": 150},
   "low_confidence": 0.6,
   "alert_suppression_days": 7,
