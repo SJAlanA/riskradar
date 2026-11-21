@@ -1,7 +1,8 @@
 # STUB: owned by Iris
 """Minimal stand-in for Iris's memory module (contract section 11); the real module replaces this file.
 
-Events keep no state here: every event is new and nothing is active from earlier days. Analyst decisions
+Events: the registry remembers the first day each event was seen (so ``new_event_ids`` lists only today's
+new events), but nothing is carried forward as active from earlier days. Analyst decisions
 and finished days are kept in ``MEMORY_DB`` (one JSON row per record, keyed by ``run_id``) so the graph,
 the CLI and the dashboard work end to end: a decision is remembered the next day, ``previous_results``
 feeds the quiet-day rule, and ``list_runs`` feeds the run history. Added by Ishitha for the walking
@@ -27,6 +28,10 @@ def _db() -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.execute("CREATE TABLE IF NOT EXISTS analyst_decisions (run_id TEXT, evidence_key TEXT, row TEXT)")
     conn.execute(
+        "CREATE TABLE IF NOT EXISTS event_registry (run_id TEXT, event_id TEXT, first_seen TEXT, "
+        "PRIMARY KEY (run_id, event_id))"
+    )
+    conn.execute(
         "CREATE TABLE IF NOT EXISTS day_results (run_id TEXT, as_of TEXT, status TEXT, open_hitl INTEGER, "
         "results TEXT, updated_at TEXT, PRIMARY KEY (run_id, as_of))"
     )
@@ -43,7 +48,19 @@ def should_alert(run_id: str, supplier_id: str, tier: str, as_of: str) -> bool:
 
 
 def register_events(run_id: str, events: list[dict], as_of: str) -> dict[str, str]:
-    return {e["event_id"]: "new" for e in events}
+    """``"new"`` on the first day an event is seen in this run (and on re-runs of that day), else ``"seen"``."""
+    out = {}
+    with closing(_db()) as conn, conn:
+        for event in events:
+            eid = event["event_id"]
+            row = conn.execute("SELECT first_seen FROM event_registry WHERE run_id = ? AND event_id = ?",
+                               (run_id, eid)).fetchone()  # fmt: skip
+            if row is None or row[0] > as_of:
+                conn.execute("INSERT OR REPLACE INTO event_registry VALUES (?, ?, ?)", (run_id, eid, as_of))
+                out[eid] = "new"
+            else:
+                out[eid] = "new" if row[0] == as_of else "seen"
+    return out
 
 
 def active_events(run_id: str, as_of: str) -> list[dict]:
