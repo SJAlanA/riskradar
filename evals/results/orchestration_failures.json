@@ -1,0 +1,21 @@
+{
+  "eval": "orchestration_failures",
+  "git_commit": "13ac310",
+  "timestamp": "2026-11-21T16:43:26+00:00",
+  "mode": "offline",
+  "seed": 7,
+  "failures": [
+    {
+      "kind": "scenario",
+      "scenario": "scenario_1",
+      "detail": "followup: quiet_day False, expected True",
+      "suspected_cause": "quiet-day rule (c): some supplier's p_late moves by 0.05 or more almost every day"
+    },
+    {
+      "kind": "scenario",
+      "scenario": "scenario_1",
+      "detail": "followup: route has 'risk'",
+      "suspected_cause": "quiet-day rule (c): some supplier's p_late moves by 0.05 or more almost every day"
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+{
+ "scenario_id": "scenario_1",
+ "description": "Quiet day: a normal day, then a next day with nothing new, which skips risk and writes the short brief",
+ "runner": "graph",
+ "failures": [
+  "followup: quiet_day False, expected True",
+  "followup: route has 'risk'"
+ ],
+ "days": [
+  {
+   "as_of": "2026-07-18",
+   "status": "complete",
+   "quiet_day": false,
+   "route_history": [
+    "fork",
+    "risk",
+    "briefing",
+    "review",
+    "finalize"
+   ],
+   "handoffs": [
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "day start; previous results from none; fork intelligence and prediction",
+     "payload": {
+      "step": "fork",
+      "next": [
+       "intel_dispatch",
+       "prediction"
+      ],
+      "seen": 1
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "news: field evidence and counts",
+     "payload": {
+      "source": "news",
+      "as_of": "2026-07-18",
+      "stats": {
+       "items": 0,
+       "quarantined": 0,
+       "in": 0,
+       "out": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "federal_register: field evidence and counts",
+     "payload": {
+      "source": "federal_register",
+      "as_of": "2026-07-18",
+      "stats": {
+       "items": 0,
+       "quarantined": 0,
+       "in": 0,
+       "out": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "sanctions: field evidence and counts",
+     "payload": {
+      "source": "sanctions",
+      "as_of": "2026-07-18",
+      "stats": {
+       "entries": 11997,
+       "possible_matches": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "weather: field evidence and counts",
+     "payload": {
+      "source": "weather",
+      "as_of": "2026-07-18",
+      "stats": {
+       "rows": 60
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "0 events (0 count toward risk), 0 supplier matches",
+     "payload": {
+      "events": 0,
+      "counting": 0,
+      "matches": 0,
+      "new": 0,
+      "hitl": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "not quiet (no previous assessments for all suppliers); score suppliers",
+     "payload": {
+      "step": "risk",
+      "next": "risk",
+      "seen": 7
+     }
+    },
+    {
+     "from_agent": "risk",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "suppliers scored",
+     "payload": {
+      "scored": [
+       "S01",
+       "S02",
+       "S03",
+       "S04",
+       "S05",
+       "S06",
+       "S07",
+       "S08",
+       "S09",
+       "S10",
+       "S11",
+       "S12",
+       "S13",
+       "S14",
+       "S15",
+       "S16",
+       "S17",
+       "S18",
+       "S19",
+       "S20"
+      ],
+      "critical": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "suppliers scored; write the brief",
+     "payload": {
+      "step": "briefing",
+      "next": "briefing",
+      "seen": 9
+     }
+    },
+    {
+     "from_agent": "briefing",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "brief written",
+     "payload": {}
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "briefing done; review it",
+     "payload": {
+      "step": "review",
+      "next": "review",
+      "seen": 11
+     }
+    },
+    {
+     "from_agent": "review",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "review passed",
+     "payload": {
+      "iteration": 1
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "review passed on pass 1",
+     "payload": {
+      "step": "finalize",
+      "next": "finalize",
+      "seen": 13
+     }
+    },
+    {
+     "from_agent": "finalize",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "day ended complete",
+     "payload": {}
+    }
+   ],
+   "hitl": [],
+   "node_log": [
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-18",
+     "ms": 1,
+     "ok": true
+    },
+    {
+     "node": "intel_dispatch",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "prediction",
+     "as_of": "2026-07-18",
+     "ms": 435,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-18",
+     "ms": 3,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-18",
+     "ms": 9,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-18",
+     "ms": 2414,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-18",
+     "ms": 2450,
+     "ok": true
+    },
+    {
+     "node": "intel_aggregate",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "branch_join",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "risk",
+     "as_of": "2026-07-18",
+     "ms": 27,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "briefing",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "review",
+     "as_of": "2026-07-18",
+     "ms": 1306,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-18",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "finalize",
+     "as_of": "2026-07-18",
+     "ms": 5,
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "review_iterations": 1,
+   "revision": 0
+  },
+  {
+   "as_of": "2026-07-19",
+   "status": "complete",
+   "quiet_day": false,
+   "route_history": [
+    "fork",
+    "risk",
+    "briefing",
+    "review",
+    "finalize"
+   ],
+   "handoffs": [
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "day start; previous results from 2026-07-18; fork intelligence and prediction",
+     "payload": {
+      "step": "fork",
+      "next": [
+       "intel_dispatch",
+       "prediction"
+      ],
+      "seen": 1
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "news: field evidence and counts",
+     "payload": {
+      "source": "news",
+      "as_of": "2026-07-19",
+      "stats": {
+       "items": 0,
+       "quarantined": 0,
+       "in": 0,
+       "out": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "federal_register: field evidence and counts",
+     "payload": {
+      "source": "federal_register",
+      "as_of": "2026-07-19",
+      "stats": {
+       "items": 0,
+       "quarantined": 0,
+       "in": 0,
+       "out": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "sanctions: field evidence and counts",
+     "payload": {
+      "source": "sanctions",
+      "as_of": "2026-07-19",
+      "stats": {
+       "entries": 11997,
+       "possible_matches": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "weather: field evidence and counts",
+     "payload": {
+      "source": "weather",
+      "as_of": "2026-07-19",
+      "stats": {
+       "rows": 60
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "0 events (0 count toward risk), 0 supplier matches",
+     "payload": {
+      "events": 0,
+      "counting": 0,
+      "matches": 0,
+      "new": 0,
+      "hitl": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "not quiet (S06 p_late moved by 0.05 or more); score suppliers",
+     "payload": {
+      "step": "risk",
+      "next": "risk",
+      "seen": 7
+     }
+    },
+    {
+     "from_agent": "risk",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "suppliers scored",
+     "payload": {
+      "scored": [
+       "S01",
+       "S02",
+       "S03",
+       "S04",
+       "S05",
+       "S06",
+       "S07",
+       "S08",
+       "S09",
+       "S10",
+       "S11",
+       "S12",
+       "S13",
+       "S14",
+       "S15",
+       "S16",
+       "S17",
+       "S18",
+       "S19",
+       "S20"
+      ],
+      "critical": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "suppliers scored; write the brief",
+     "payload": {
+      "step": "briefing",
+      "next": "briefing",
+      "seen": 9
+     }
+    },
+    {
+     "from_agent": "briefing",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "brief written",
+     "payload": {}
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "briefing done; review it",
+     "payload": {
+      "step": "review",
+      "next": "review",
+      "seen": 11
+     }
+    },
+    {
+     "from_agent": "review",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "review passed",
+     "payload": {
+      "iteration": 1
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "review passed on pass 1",
+     "payload": {
+      "step": "finalize",
+      "next": "finalize",
+      "seen": 13
+     }
+    },
+    {
+     "from_agent": "finalize",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "day ended complete",
+     "payload": {}
+    }
+   ],
+   "hitl": [],
+   "node_log": [
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "intel_dispatch",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "prediction",
+     "as_of": "2026-07-19",
+     "ms": 378,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-19",
+     "ms": 3,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-19",
+     "ms": 8,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-19",
+     "ms": 2419,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-07-19",
+     "ms": 2453,
+     "ok": true
+    },
+    {
+     "node": "intel_aggregate",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "branch_join",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "risk",
+     "as_of": "2026-07-19",
+     "ms": 8,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "briefing",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "review",
+     "as_of": "2026-07-19",
+     "ms": 10,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-07-19",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "finalize",
+     "as_of": "2026-07-19",
+     "ms": 5,
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "review_iterations": 1,
+   "revision": 0
+  }
+ ]
+}

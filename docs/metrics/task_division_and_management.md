@@ -14,7 +14,7 @@ Owner: Ishitha. Regenerate with `python -m evals.orchestration.orchestration_eva
 | Days paused for a human | 0 |
 | Loop guard fired | 0 days |
 | Escalated days | 0 |
-| End-to-end latency per day | median 2.9 s, max 3.4 s |
+| End-to-end latency per day | median 2.8 s, max 3.4 s |
 | LLM cost per day | $0 (offline) |
 
 Planted archive items are off in the replay, and offline no supplier reaches high or critical, which is why no day pauses. The scenarios below exercise every HITL path instead.
