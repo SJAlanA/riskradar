@@ -208,29 +208,56 @@ def _interrupt_of(result) -> dict | None:
     return interrupts[0].value if interrupts else None
 
 
+def threads(graph, prefix: str = "") -> list[str]:
+    """Every thread id in the checkpointer that starts with ``prefix``."""
+    # Materialise first: SqliteSaver holds its lock while list() is iterated, so calling get_state
+    # inside that loop would deadlock.
+    found = {c.config["configurable"]["thread_id"] for c in list(graph.checkpointer.list(None))}
+    return sorted(t for t in found if t.startswith(prefix))
+
+
+def reset_run(graph, run_id: str) -> None:
+    """Delete every checkpoint thread of ``run_id`` (the demo starts from a clean slate)."""
+    for thread in threads(graph, f"{run_id}:"):
+        graph.checkpointer.delete_thread(thread)
+
+
+def next_qa_number(graph, run_id: str) -> int:
+    """The ``n`` for the next ``f"{run_id}:qa:{n}"`` thread."""
+    used = [int(t.rsplit(":", 1)[1]) for t in threads(graph, f"{run_id}:qa:") if t.rsplit(":", 1)[1].isdigit()]
+    return max(used, default=0) + 1
+
+
 def run_day(graph, state: dict, resolver: Callable[[dict], dict | None] | None = None, n: int = 1) -> dict:
     """Run one day (or question) until it finishes or waits on a human.
 
-    ``resolver(event)`` returns a resume payload, or ``None`` to leave the event in the queue (the day then
-    stays ``awaiting_human`` in the checkpoint and the caller moves on).
+    ``resolver(request)`` gets the interrupt request (``{"type", "event", "error"?}``) and returns a resume
+    payload, or ``None`` to leave the event in the queue (the day stays ``awaiting_human`` in the checkpoint
+    and the caller moves on). An existing thread is handled first: a day waiting on a human is returned as
+    it is, a day stopped mid-run (a crash) resumes from its checkpoint, and a finished day is run again
+    from scratch.
     """
     config = day_config(thread_id(state["run_id"], state["as_of"], state.get("mode") or "daily", n))
-    result = graph.invoke(state, config)
+    snapshot = graph.get_state(config)
+    if snapshot.values and snapshot.next:
+        waiting = [i.value for t in snapshot.tasks for i in t.interrupts]
+        result = {"__interrupt__": snapshot.interrupts} if waiting else graph.invoke(None, config)
+    else:
+        if snapshot.values:
+            graph.checkpointer.delete_thread(config["configurable"]["thread_id"])
+        result = graph.invoke(state, config)
     while (request := _interrupt_of(result)) and resolver:
-        payload = resolver(request["event"])
+        payload = resolver(request)
         if payload is None:
             break
         result = graph.invoke(Command(resume=payload), config)
     return dict(graph.get_state(config).values)
 
 
-def pending(graph) -> list[dict]:
+def pending(graph, run_id: str | None = None) -> list[dict]:
     """Every paused thread: ``[{"thread_id", "event", "error"?}]`` for the event it waits on."""
-    # Collect thread ids first: SqliteSaver holds its lock while list() is iterated, so calling get_state
-    # inside the loop would deadlock.
-    threads = sorted({c.config["configurable"]["thread_id"] for c in list(graph.checkpointer.list(None))})
     found = []
-    for thread in threads:
+    for thread in threads(graph, f"{run_id}:" if run_id else ""):
         snapshot = graph.get_state({"configurable": {"thread_id": thread}})
         for task in snapshot.tasks:
             for request in task.interrupts:
@@ -238,10 +265,32 @@ def pending(graph) -> list[dict]:
     return sorted(found, key=lambda p: (p["event"]["as_of"], p["event"]["event_id"]))
 
 
+def find_open(graph, event_id: str) -> tuple[str, dict] | None:
+    """``(thread_id, event)`` for an open HITL event anywhere in the checkpointer, or ``None``."""
+    for thread in threads(graph):
+        values = graph.get_state({"configurable": {"thread_id": thread}}).values or {}
+        for event in values.get("hitl") or []:
+            if event["event_id"] == event_id and event["status"] == "open":
+                return thread, event
+    return None
+
+
 def resolve(graph, thread: str, payload: dict) -> dict:
-    """Resume ``thread`` with ``payload``. ``{"ok", "error", "state", "waiting"}``; a rejected payload leaves
-    the day paused and returns the reason in ``error``."""
+    """Resolve one open event on ``thread``: ``{"ok", "error", "state", "waiting"}``.
+
+    A paused day resumes with ``Command(resume=payload)``; a rejected payload leaves it paused and returns
+    the reason in ``error``. A non-blocking event on a finished day (an injection to acknowledge) is
+    resolved in place without re-running the day.
+    """
     config = day_config(thread)
+    snapshot = graph.get_state(config)
+    if not snapshot.next:
+        try:
+            out = hitl.apply_resolution(dict(snapshot.values), payload)
+        except hitl.HITLError as exc:
+            return {"ok": False, "error": str(exc), "state": dict(snapshot.values), "waiting": None}
+        graph.update_state(config, {"hitl": out["hitl"]}, as_node="finalize")
+        return {"ok": True, "error": None, "state": dict(graph.get_state(config).values), "waiting": None}
     result = graph.invoke(Command(resume=payload), config)
     request = _interrupt_of(result)
     error = request.get("error") if request and request["event"]["event_id"] == payload.get("event_id") else None
