@@ -2,11 +2,12 @@
 
 Owner: Ishitha. One entry per test-driven change (contract section 19.8). Keep the old behaviour runnable (a `v1` prompt file, a version argument or a config flag) so the eval can show both versions side by side.
 
-## 1. The quiet-day rule almost never fires (open: team decision)
+## 1. The quiet-day rule almost never fired
 
 - **What failed.** `tests/test_scenarios.py::test_scenario_through_the_graph[scenario_1]` as soon as the graph ran it: `followup: quiet_day False, expected True`, `followup: route has 'risk'`. On 2026-07-19 S06's `p_late` moved +0.071 and S12's −0.074 against `quiet_day.max_p_late_change` = 0.05 (rule (c)).
-- **Measured.** Over the 59 day-to-day transitions of the replay, the share in which every supplier's `p_late` moved less than the threshold: 0.05 → 1 of 59, 0.10 → 7, 0.15 → 15, 0.20 → 23; a 3-day trailing mean at 0.05 → 3 of 57. The median move is 0.003, but the 90th percentile is 0.084 and the largest 0.618, so with 20 suppliers some supplier almost always crosses 0.05. `evals/results/orchestration_replay.json` reports `quiet_day_rate` on the full replay.
-- **What changes.** Not decided yet, and the test is not weakened. The options for Shruti and the team: a higher threshold, a smoothed `p_late`, or a rule that requires a change to cross a tier. The choice goes in the PRD decision log, the threshold stays in `config.json` so both versions stay runnable, and this entry gets the before → after rate.
+- **Measured.** Over the 59 day-to-day transitions of the replay, the share in which every supplier's `p_late` moved less than the threshold: 0.05 → 1 of 59, 0.10 → 7, 0.15 → 15, 0.20 → 23; a 3-day trailing mean at 0.05 → 3 of 57. The median move is 0.003, but the 90th percentile is 0.084 and the largest 0.618, so with 20 suppliers some supplier almost always crosses 0.05. A second cause: the memory stub called every event "new" every day, which on its own failed rule (b).
+- **What changed.** `max_p_late_change` 0.05 → 0.15 in `data/company/config.json` (chosen by Ishitha, sent to Shruti and Juee for approval), and the memory stub records the first day each event is seen. Commit `5beec20`. The test was not changed. The old behaviour stays runnable by setting the config value back to 0.05.
+- **Effect.** `evals/results/orchestration_replay.json`, 60 days offline: quiet days 0 → 5 (0% → 8.3%: 07-19, 07-27, 08-01, 08-15, 08-29), each passing review on the first pass; scenario 1 passes. The rate is below the 15 of 59 that the `p_late` test alone allows because rule (b) still holds a day open when a counted matched event is new or takes effect that day. Trade-off for the report: a supplier whose `p_late` moves by up to 0.15 in one day is not re-scored that day; its next non-quiet day scores it.
 
 ## 2. The loop guard would have pre-empted REVIEW_LIMIT
 

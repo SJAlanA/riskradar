@@ -2,10 +2,7 @@
  "scenario_id": "scenario_1",
  "description": "Quiet day: a normal day, then a next day with nothing new, which skips risk and writes the short brief",
  "runner": "graph",
- "failures": [
-  "followup: quiet_day False, expected True",
-  "followup: route has 'risk'"
- ],
+ "failures": [],
  "days": [
   {
    "as_of": "2026-07-18",
@@ -229,13 +226,13 @@
     {
      "node": "prediction",
      "as_of": "2026-07-18",
-     "ms": 435,
+     "ms": 267,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-18",
-     "ms": 3,
+     "ms": 2,
      "ok": true
     },
     {
@@ -247,13 +244,13 @@
     {
      "node": "intel_one",
      "as_of": "2026-07-18",
-     "ms": 2414,
+     "ms": 2311,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-18",
-     "ms": 2450,
+     "ms": 2342,
      "ok": true
     },
     {
@@ -301,7 +298,7 @@
     {
      "node": "review",
      "as_of": "2026-07-18",
-     "ms": 1306,
+     "ms": 1436,
      "ok": true
     },
     {
@@ -323,11 +320,10 @@
   },
   {
    "as_of": "2026-07-19",
-   "status": "complete",
-   "quiet_day": false,
+   "status": "quiet",
+   "quiet_day": true,
    "route_history": [
     "fork",
-    "risk",
     "briefing",
     "review",
     "finalize"
@@ -431,60 +427,18 @@
      "from_agent": "orchestrator",
      "to_agent": "orchestrator",
      "kind": "info",
-     "reason": "not quiet (S06 p_late moved by 0.05 or more); score suppliers",
-     "payload": {
-      "step": "risk",
-      "next": "risk",
-      "seen": 7
-     }
-    },
-    {
-     "from_agent": "risk",
-     "to_agent": "orchestrator",
-     "kind": "handoff",
-     "reason": "suppliers scored",
-     "payload": {
-      "scored": [
-       "S01",
-       "S02",
-       "S03",
-       "S04",
-       "S05",
-       "S06",
-       "S07",
-       "S08",
-       "S09",
-       "S10",
-       "S11",
-       "S12",
-       "S13",
-       "S14",
-       "S15",
-       "S16",
-       "S17",
-       "S18",
-       "S19",
-       "S20"
-      ],
-      "critical": []
-     }
-    },
-    {
-     "from_agent": "orchestrator",
-     "to_agent": "orchestrator",
-     "kind": "info",
-     "reason": "suppliers scored; write the brief",
+     "reason": "quiet day: nothing changed since 2026-07-18; skip risk",
      "payload": {
       "step": "briefing",
       "next": "briefing",
-      "seen": 9
+      "seen": 7
      }
     },
     {
      "from_agent": "briefing",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "brief written",
+     "reason": "quiet-day brief written",
      "payload": {}
     },
     {
@@ -495,7 +449,7 @@
      "payload": {
       "step": "review",
       "next": "review",
-      "seen": 11
+      "seen": 9
      }
     },
     {
@@ -515,14 +469,14 @@
      "payload": {
       "step": "finalize",
       "next": "finalize",
-      "seen": 13
+      "seen": 11
      }
     },
     {
      "from_agent": "finalize",
      "to_agent": "orchestrator",
      "kind": "info",
-     "reason": "day ended complete",
+     "reason": "day ended quiet",
      "payload": {}
     }
    ],
@@ -543,31 +497,31 @@
     {
      "node": "prediction",
      "as_of": "2026-07-19",
-     "ms": 378,
+     "ms": 261,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-19",
-     "ms": 3,
+     "ms": 1,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-19",
-     "ms": 8,
+     "ms": 6,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-19",
-     "ms": 2419,
+     "ms": 2354,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-19",
-     "ms": 2453,
+     "ms": 2381,
      "ok": true
     },
     {
@@ -580,18 +534,6 @@
      "node": "branch_join",
      "as_of": "2026-07-19",
      "ms": 0,
-     "ok": true
-    },
-    {
-     "node": "orchestrator",
-     "as_of": "2026-07-19",
-     "ms": 0,
-     "ok": true
-    },
-    {
-     "node": "risk",
-     "as_of": "2026-07-19",
-     "ms": 8,
      "ok": true
     },
     {
@@ -615,7 +557,7 @@
     {
      "node": "review",
      "as_of": "2026-07-19",
-     "ms": 10,
+     "ms": 9,
      "ok": true
     },
     {

@@ -15,7 +15,7 @@ Scope: the Orchestrator agent, the graph (`src/graph.py`), the CLI (`run.py`), t
 - A runaway loop: the loop guard fires on the step budget (40) or on a repeat send-back whose target produced the same output, and asks a human. It fires long before LangGraph's recursion limit (150).
 - A bad analyst decision (not allowed, or a missing note): `human_review` pauses again with the reason instead of crashing.
 - A killed process: every superstep is checkpointed, so the day resumes from the last finished node.
-- Known weakness: the quiet-day rule almost never fires on this data (1 of 59 transitions), so the cost saving it was meant to give is not there yet. The fix is a team decision (see the iteration log).
+- The quiet-day rule fired on almost no day at the original 0.05 threshold. At 0.15 it skips `risk` on 5 of 60 days; the trade-off is that a one-day `p_late` move of up to 0.15 waits for the next scored day (see the iteration log).
 
 ## Why AI here (and why not)
 
