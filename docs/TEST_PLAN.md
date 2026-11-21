@@ -99,5 +99,13 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 <!-- ishitha:start -->
 | Test | Data | Pass criterion | File | Owner |
 | --- | --- | --- | --- | --- |
-| _to fill_ | | | | Ishitha |
+| Routing table: each quiet-day condition (a)-(d), blocking HITL open, review send-back, review limit, review pass, error today, QA flow, stop decision | hand-built states per pattern (no agents run) | `route()` returns the documented next node and a one-line reason for every row of the orchestrator's routing table | `tests/test_routing.py` | Ishitha |
+| Full day end to end through `build_graph` | first replay day, real agents + stubs, in-memory checkpointer | both branches ran, `branch_join` fired exactly once, every agent node returned to `orchestrator`, `status` is final, `node_log` has one row per node run | `tests/test_graph.py` | Ishitha |
+| Send-back to intelligence re-runs the whole fork | first replay day, injected Review send-back to `intelligence` | `intel_aggregate` and `prediction` both run twice, the join fires twice, `revision` is 1 | `tests/test_graph.py` | Ishitha |
+| HITL from two parallel branches in one superstep | stub `intel_one` and `prediction` both call `raise_hitl` | no `InvalidUpdateError`; both events are in `hitl` | `tests/test_graph.py` | Ishitha |
+| HITL pause, process restart, resume | scenario-style day with a planted `CRITICAL_RISK`, SQLite checkpointer | day pauses at `human_review`; a new graph on the same checkpoint DB resumes it through the dashboard handler and it completes; the next day ran while this one waited | `tests/test_hitl_resume.py` | Ishitha |
+| Loop guard | `fault_injection={"orchestrator.force_loop": true}`; a repeated send-back with an unchanged output hash | ends with `LOOP_GUARD` raised, never a `GraphRecursionError` | `tests/test_loop_guard.py` | Ishitha |
+| Agent exception | an agent node that raises | the day ends `escalated` with the error recorded; the next day still runs; `SimulatedCrash` is re-raised | `tests/test_errors.py` | Ishitha |
+| CLI `--day` | first replay day, offline | exit code 0, `outputs/<run_id>/<as_of>/` written, one summary line | `tests/test_graph.py` | Ishitha |
+| Dashboard | Flask test client on a paused day | queue lists open events; POST resolves; a decision outside `allowed_decisions` shows an error; injected HTML in a title is escaped; every form input has a label | `tests/test_dashboard.py` | Ishitha |
 <!-- ishitha:end -->
