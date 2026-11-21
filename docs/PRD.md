@@ -66,7 +66,7 @@ Proposed targets, to agree at review; measured values are filled in as the evals
 **Success metric.** Every routing pattern in the orchestrator's table is covered by a test (36 of 36 today); 60 replay days run through the graph with no crash and no recursion error (60 of 60 today, 0 escalated).
 
 **Open decisions.**
-- Quiet-day rule: with `max_p_late_change` = 0.05, 1 of 59 day transitions would be quiet. Choose a threshold, a smoothed `p_late` or a tier-crossing rule with Shruti (`docs/iterations/task_division_and_management.md`).
+- Quiet-day rule: threshold raised to 0.15 (decision log, #11); waiting for Shruti's and Juee's approval.
 - Demo step 2: offline no supplier reaches critical, so the demo shows the planted sanctions near-match instead of scenario 3. Confirm with Juee and Parth, or plant a clearly labelled critical case.
 <!-- ishitha:end -->
 
@@ -115,3 +115,4 @@ _Iris to fill: 1-2 user stories, a success metric, open decisions._
 | Date | Decision | Who agreed |
 | --- | --- | --- |
 | 2026-11-19 | Adopt shared contract final-1 as binding for all six areas; later changes need Juee's and Ishitha's approval plus a row here | _to fill: names of those who agreed_ |
+| 2026-11-21 | Quiet-day rule: `quiet_day.max_p_late_change` 0.05 → 0.15. At 0.05 only 1 of 59 day transitions could be quiet (scenario 1 failed); at 0.15 the replay has 5 quiet days of 60. Trade-off: a one-day `p_late` move of up to 0.15 is not re-scored that day (#11) | Ishitha; pending approval from Shruti and Juee |
