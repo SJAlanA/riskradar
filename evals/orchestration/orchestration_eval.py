@@ -28,6 +28,9 @@ TRACES = ROOT / "evals" / "traces"
 TRACE_SCENARIOS = ("scenario_1", "scenario_2", "scenario_3", "scenario_4", "scenario_5")
 QUICK_DAYS = 7
 RUN_ID = "eval-orchestration"
+#: The real company files, whatever an earlier eval in the same ``run_all`` process left set (the comms
+#: evals point RISKRADAR_INVENTORY_CSV at a small fixture and do not restore it).
+REAL_DATA = {"RISK_TOOLS_INPROCESS": "1", "RISKRADAR_INVENTORY_CSV": None}
 
 
 def _write(name: str, body: dict) -> Path:
@@ -60,8 +63,15 @@ def traces() -> tuple[list[dict], list[dict]]:
         if unmet:
             rows.append({"scenario": sid, "result": "skipped", "reason": "; ".join(unmet)})
             continue
-        with _day.env(RISK_TOOLS_INPROCESS="1"):
-            result = scenario_runner.run(scenario)
+        try:
+            with _day.env(**REAL_DATA):
+                result = scenario_runner.run(scenario)
+        except AssertionError as exc:  # an unexpected blocking HITL: record it, keep evaluating
+            rows.append({"scenario": sid, "result": "error", "reason": str(exc)})
+            failures.append(
+                {"kind": "scenario", "scenario": sid, "detail": str(exc), "suspected_cause": _cause(str(exc))}
+            )
+            continue
         days = [d for d in (result["day"], result["followup"]) if d]
         trace = {"scenario_id": sid, "description": scenario["description"], "runner": "graph",
                  "failures": result["failures"], "days": [_trace(d) for d in days]}  # fmt: skip
@@ -114,7 +124,7 @@ def replay(days: list[str]) -> list[dict]:
     graph = build_graph(checkpointer=InMemorySaver())
     memory.reset_run(RUN_ID)
     rows = []
-    with _day.env(RISK_TOOLS_INPROCESS="1", RISKRADAR_INCLUDE_PLANTED=None):
+    with _day.env(**REAL_DATA, RISKRADAR_INCLUDE_PLANTED=None):
         for day in days:
             started = time.perf_counter()
             state = run_day(graph, initial_state(RUN_ID, day), lambda r: hitl.auto_approve_payload(r["event"]))
