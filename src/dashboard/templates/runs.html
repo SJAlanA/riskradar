@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status %}
+{% block title %}Runs{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Runs</h1>
+  <p class="summary">{{ rows | length }} replay days · {{ rows | selectattr('status', 'equalto', 'awaiting_human') | list | length }} waiting on a human ·
+    {{ rows | selectattr('status', 'equalto', 'escalated') | list | length }} escalated</p>
+</div>
+{% if not rows %}
+<p class="empty">No replay days yet. Run <code>python run.py --day 2026-07-15</code> or <code>python run.py --demo</code>.</p>
+{% else %}
+<div class="scroll">
+<table class="grid">
+  <caption class="sr">Replay days, newest first</caption>
+  <thead><tr><th scope="col">Day</th><th scope="col">Run</th><th scope="col">Status</th><th scope="col">Open reviews</th>
+    <th scope="col">Review passes</th><th scope="col">Loop guard</th><th scope="col">Model</th><th scope="col">Brief</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td class="num"><a href="{{ url_for('day', run_id=r.run_id, as_of=r.as_of) }}">{{ r.as_of }}</a></td>
+    <td class="mono">{{ r.run_id }}</td>
+    <td>{{ status(r.status) }}</td>
+    <td class="num">{{ r.open_hitl }}</td>
+    <td class="num">{{ r.review_iterations if r.review_iterations is not none else '' }}</td>
+    <td>{{ 'fired' if r.loop_guard else 'no' }}</td>
+    <td class="mono">{{ r.model_version or '' }}</td>
+    <td>{% if r.brief %}<a href="{{ url_for('brief_file', run_id=r.run_id, as_of=r.as_of) }}">brief.html</a>{% else %}<span class="meta">none yet</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% macro tier(name) -%}
+<span class="tier tier-{{ name or 'none' }}">{{ name or 'not scored' }}</span>
+{%- endmacro %}
+
+{% macro status(name) -%}
+<span class="status status-{{ name }}">{{ (name or 'unknown') | replace('_', ' ') }}</span>
+{%- endmacro %}
+
+{% macro claim(rec) -%}
+{% if rec %}
+<details class="prov">
+  <summary class="num">{{ fmt(rec) }}</summary>
+  <div class="prov-body">
+    <p class="mono">{{ rec.formula }}</p>
+    <dl>
+      <dt>Claim</dt><dd class="mono">{{ rec.claim_id }}</dd>
+      <dt>Tool</dt><dd class="mono">{{ rec.tool }}</dd>
+      <dt>By</dt><dd>{{ rec.computed_by }}, revision {{ rec.revision }}</dd>
+    </dl>
+    {% if rec.sources %}
+    <ul class="sources">
+      {% for s in rec.sources %}
+      <li><span class="mono">{{ s.kind }}</span> {{ s.ref_id }}{% if s.published_at %} · {{ s.published_at }}{% endif %}
+        {% if safe_url(s.url) %}<a href="{{ safe_url(s.url) }}" rel="noopener noreferrer">source</a>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</details>
+{% else %}
+<span class="num missing">no record</span>
+{% endif %}
+{%- endmacro %}
+
+{% macro event_row(e, status) -%}
+<li class="evt-row">
+  <p class="evt-title">{% if e.quarantined %}<span class="flag">Quarantined</span> {% endif %}{{ e.title }}</p>
+  <p class="meta"><span class="mono">{{ e.event_id }}</span> · {{ e.category }} · severity {{ e.severity }} ·
+    {{ 'verified' if e.verified else 'unverified' }} · confidence {{ e.confidence }}
+    {% if status.get(e.event_id) %} · {{ status[e.event_id].status | replace('_', ' ') }}{% endif %}</p>
+  {% if e.citations %}
+  <ul class="cites">
+    {% for c in e.citations %}
+    <li>{% if c.quote %}<q>{{ c.quote }}</q>{% endif %}
+      <span class="meta">{{ c.kind }} {{ c.published_at or '' }}</span>
+      {% if safe_url(c.url) %}<a href="{{ safe_url(c.url) }}" rel="noopener noreferrer">source</a>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</li>
+{%- endmacro %}

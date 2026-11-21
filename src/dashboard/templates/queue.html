@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% from "_macros.html" import claim, event_row, status as status_badge %}
+{% block title %}Review queue{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Review queue</h1>
+  {% set blocking = q.open | selectattr('event.blocking') | list %}
+  <p class="summary">{{ q.open | length }} open ({{ blocking | length }} blocking a day) · {{ q.resolved | length }} resolved</p>
+</div>
+
+{% if resumed %}
+<p class="notice" role="status">Run resumed. <span class="mono">{{ resumed.event_id }}</span> is resolved;
+  the day is now {{ resumed.status | replace('_', ' ') }}{% if resumed.waiting %}, waiting on
+  <span class="mono">{{ resumed.waiting }}</span>{% endif %}.</p>
+{% endif %}
+
+<section aria-labelledby="open-h">
+  <h2 id="open-h" class="section-h">Open</h2>
+  {% if not q.open %}
+  <p class="empty">No open reviews. Every day in the checkpoint store has finished or been decided.</p>
+  {% endif %}
+  <ol class="queue">
+    {% for item in q.open %}
+    {% set e = item.event %}{% set ev = item.evidence %}{% set fid = e.event_id %}
+    <li class="q-item" id="{{ fid }}">
+      <div class="q-head">
+        <h3 class="q-title">{{ e.condition | replace('_', ' ') | lower | capitalize }} · <span class="mono">{{ e.subject }}</span></h3>
+        <p class="meta"><span class="mono">{{ fid }}</span> · {{ e.as_of }} · run {{ e.run_id }} · raised by {{ e.raised_by }} ·
+          {% if e.blocking %}<strong>blocks the day</strong>{% else %}does not block{% endif %}</p>
+      </div>
+      <p class="reason">{{ e.reason }}</p>
+
+      <details class="evidence" {% if loop.first %}open{% endif %}>
+        <summary>Evidence</summary>
+        {% if ev.details %}
+        <dl class="kv">
+          {% for k, v in ev.details.items() %}<dt>{{ k | replace('_', ' ') }}</dt><dd>{{ v }}</dd>{% endfor %}
+        </dl>
+        {% endif %}
+        {% if ev.claims %}
+        <h4>Numbers for {{ ev.supplier }} on {{ e.as_of }}</h4>
+        <table class="grid">
+          <thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+          {% for r in ev.claims %}<tr><td class="mono">{{ r.claim_id.split('-')[-1] | replace('_', ' ') }}</td><td>{{ claim(r) }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        {% endif %}
+        {% if ev.events %}
+        <h4>Events</h4>
+        <ul class="events">{% for x in ev.events %}{{ event_row(x, ev.status) }}{% endfor %}</ul>
+        {% endif %}
+        {% if not ev.details and not ev.claims and not ev.events %}<p class="empty">No further evidence was recorded.</p>{% endif %}
+      </details>
+
+      <form class="resolve" method="post" action="{{ url_for('resolve_event') }}#{{ fid }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="event_id" value="{{ fid }}">
+        <input type="hidden" name="thread_id" value="{{ item.thread_id }}">
+        {% if errors.get(fid) %}<p class="error" role="alert" id="{{ fid }}-err">{{ errors[fid] }}</p>{% endif %}
+        <fieldset>
+          <legend>Decision</legend>
+          {% for o in item.options %}
+          <div class="opt">
+            <input type="radio" id="{{ fid }}-{{ loop.index }}" name="decision" value="{{ o.value }}" required
+              {% if form.get('event_id') == fid and form.get('decision') == o.value %}checked{% endif %}
+              aria-describedby="{{ fid }}-{{ loop.index }}-help">
+            <label for="{{ fid }}-{{ loop.index }}">{{ o.label }}</label>
+            <p class="help" id="{{ fid }}-{{ loop.index }}-help">{{ o.help }}</p>
+          </div>
+          {% endfor %}
+        </fieldset>
+        {% if 'override' in e.allowed_decisions %}
+        <div class="field">
+          <label for="{{ fid }}-tier">Tier, if you override</label>
+          <select id="{{ fid }}-tier" name="tier">
+            <option value="">Keep the computed tier</option>
+            {% for t in tiers %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+          </select>
+        </div>
+        {% endif %}
+        <div class="field-row">
+          <div class="field grow">
+            <label for="{{ fid }}-note">Note</label>
+            <textarea id="{{ fid }}-note" name="note" rows="2" required>{{ form.get('note', '') if form.get('event_id') == fid else '' }}</textarea>
+          </div>
+          <div class="field">
+            <label for="{{ fid }}-who">Your name</label>
+            <input id="{{ fid }}-who" name="resolved_by" autocomplete="name" required
+              value="{{ form.get('resolved_by', '') if form.get('event_id') == fid else '' }}">
+          </div>
+        </div>
+        <button type="submit" class="primary">Resolve</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section aria-labelledby="done-h">
+  <h2 id="done-h" class="section-h">Resolved</h2>
+  {% if not q.resolved %}
+  <p class="empty">No decisions yet in this checkpoint store.</p>
+  {% else %}
+  <div class="scroll">
+  <table class="grid">
+    <caption class="sr">Resolved reviews, newest first</caption>
+    <thead><tr><th scope="col">Event</th><th scope="col">Day</th><th scope="col">Condition</th><th scope="col">Subject</th>
+      <th scope="col">Decision</th><th scope="col">By</th><th scope="col">When</th><th scope="col">Note</th></tr></thead>
+    <tbody>
+    {% for item in q.resolved %}{% set e = item.event %}{% set r = e.resolution or {} %}
+    <tr>
+      <td class="mono">{{ e.event_id }}</td><td class="num">{{ e.as_of }}</td>
+      <td>{{ e.condition | replace('_', ' ') | lower }}</td><td class="mono">{{ e.subject }}</td>
+      <td>{{ label(r.decision or '') }}</td>
+      <td>{% if r.resolved_by == 'memory' %}remembered from {{ r.remembered_from or 'an earlier day' }}{% else %}{{ r.resolved_by }}{% endif %}</td>
+      <td class="num">{{ (r.at or '')[:16] | replace('T', ' ') }}</td><td class="note">{{ r.note }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
