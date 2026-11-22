@@ -44,7 +44,7 @@ def run() -> dict:
         )
         tokens_out = len(kept) * sum(OUTPUT_TOKENS.values())
         for item in kept:
-            volume.update(find_countries(item_text(item)))
+            volume.update(find_countries(item_text(item)).keys())
         days.append({"as_of": as_of, "items_in": len(items), "quarantined": len(items) - len(clean), "after_prefilter": len(kept),
                      "est_input_tokens": tokens_in, "est_output_tokens": tokens_out,
                      "est_usd": round((tokens_in * price["input"] + tokens_out * price["output"]) / 1e6, 5),

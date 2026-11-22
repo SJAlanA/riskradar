@@ -17,6 +17,12 @@ DAY = "2026-08-10"
 PLAIN = (dict, list, str, int, float, bool, type(None))
 
 
+@pytest.fixture(autouse=True)
+def _with_news(monkeypatch):
+    """The model's news features are trained on the full archive (CI trains before the tests), so read it too."""
+    monkeypatch.delenv("RISKRADAR_SKIP_SOURCES", raising=False)
+
+
 @pytest.fixture(scope="module")
 def out() -> dict:
     return prediction.run({"as_of": DAY, "revision": 2})

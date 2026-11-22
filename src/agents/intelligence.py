@@ -24,6 +24,7 @@ from langgraph.types import Send
 from src import hitl, memory, messages
 from src.data import archive
 from src.intel import classifier, matcher, sanctions
+from src.intel.keys import names_one_measure
 from src.intel.prefilter import item_text, prefilter
 from src.provenance import load_config, load_suppliers
 from src.security import scan_untrusted_text
@@ -236,6 +237,8 @@ def _conflicts(events: dict) -> dict[str, list[dict]]:
     """
     found: dict[str, list[dict]] = {}
     for eid, event in events.items():
+        if not names_one_measure(event):
+            continue
         for c in event.get("conflicts") or []:
             if c.get("field") in ("rate_pct", "effective_date"):
                 found.setdefault(eid, []).append(c)

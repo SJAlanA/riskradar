@@ -233,9 +233,11 @@ def _scenario(name: str) -> dict:
 
 def _unmet(scenario: dict) -> list[str]:
     files = archive.manifest().get("files") or {}
-    return [
-        need for need in scenario.get("requires") or [] if need == "news_archive" and "news/gdelt.jsonl" not in files
-    ]
+    have = {
+        "news_archive": "news/gdelt.jsonl" in files and "news" not in archive.skipped_sources(),
+        "disruptions": (Path(__file__).resolve().parent / "data" / "scenarios" / "disruptions.json").is_file(),
+    }
+    return [need for need in scenario.get("requires") or [] if not have.get(need, True)]
 
 
 def _demo_day(graph, scenario: dict) -> dict:
@@ -244,13 +246,14 @@ def _demo_day(graph, scenario: dict) -> dict:
 
 
 def _waiting_step(graph) -> tuple[dict, dict]:
-    """Scenario 3 (critical risk). Offline no supplier reaches critical, so the demo says so and shows a
-    real blocking event that does occur offline (scenario 6, the planted sanctions near-match). Nothing
-    is faked: whatever waits in the queue was raised by the agents."""
+    """Scenario 3 (critical risk). Until its ``requires`` are met no supplier reaches critical, so the demo
+    says so and shows a real blocking event that does occur offline (scenario 6, the planted sanctions
+    near-match). Nothing is faked: whatever waits in the queue was raised by the agents."""
     critical = _scenario("scenario_3")
-    if not _unmet(critical):
+    missing = _unmet(critical)
+    if not missing:
         return critical, _demo_day(graph, critical)
-    print("   Scenario 3 needs the news archive, which is not fetched in this checkout, so no supplier")
+    print(f"   Scenario 3 needs {' and '.join(missing)}, not available in this checkout, so no supplier")
     print("   reaches critical offline. Showing scenario 6 instead: a real sanctions near-match.")
     fallback = _scenario("scenario_6")
     return fallback, _demo_day(graph, fallback)

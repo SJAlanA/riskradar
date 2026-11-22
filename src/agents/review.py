@@ -26,6 +26,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from src import guardrails, hitl, memory
+from src.intel.keys import names_one_measure
 from src.messages import handoff, send_back
 from src.provenance import format_value, load_config, load_suppliers, lookup_claim, make_claim_id
 from src.security import is_verified, sanitize_for_prompt
@@ -399,6 +400,7 @@ def _check_escalations(ctx: _Context) -> None:
         fields = {c.get("field") for c in event.get("conflicts") or []} & {"rate_pct", "effective_date"}
         if (
             fields
+            and names_one_measure(event)
             and event_id in matched
             and not ctx.excluded(event_id)
             and not _raised(ctx, "DATA_CONFLICT", event_id)

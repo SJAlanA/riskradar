@@ -4,7 +4,7 @@ Owner: Parth (Security). Everything the agents read at run time comes from here,
 
 | Path | Source | What is stored | Fetched by |
 | --- | --- | --- | --- |
-| `news/gdelt.jsonl` | [GDELT DOC 2.0 API](https://api.gdeltproject.org/api/v2/doc/doc) | `item_id, published_at, title, url, domain, source_country, language, query` (metadata only, never article text) | `scripts/fetch_gdelt.py` |
+| `news/gdelt.jsonl` | [GDELT](https://www.gdeltproject.org/): the DOC 2.0 API, or the raw GKG 2.1 files when the API is rate-limited (the manifest's `method` says which) | `item_id, published_at, title, url, domain, source_country, language, query` (metadata only, never article text) | `scripts/fetch_gdelt.py` or `scripts/fetch_gdelt_bulk.py` |
 | `federal_register/fr.jsonl` | [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1) | `item_id, published_at, title, abstract, url, agencies, doc_type, effective_date` | `scripts/fetch_federal_register.py` |
 | `sanctions/sdn.csv` | OFAC SDN list (CSV, OFAC's column order, no header) | non-individual entries only | `scripts/fetch_ofac.py` |
 | `sanctions/actions.jsonl` | [OFAC recent actions](https://ofac.treasury.gov/recent-actions) | `item_id, published_at, title, url, names, sdn_uids` | `scripts/fetch_ofac.py` |
@@ -20,12 +20,15 @@ python scripts/fetch_federal_register.py   # ~1 min
 python scripts/fetch_ofac.py               # ~5 min (one page per recent action)
 python scripts/fetch_weather.py            # ~1 min (20 suppliers)
 python scripts/fetch_gdelt.py              # ~30 min (150 requests, 10 s apart; GDELT throttles bursts)
+python scripts/fetch_gdelt_bulk.py         # ~25 min instead, if the DOC API answers HTTP 429 (streams ~40 GB, keeps ~7 MB)
 python scripts/register_planted.py
 python scripts/pick_disruptions.py         # picks real causes for D1-D5, validates, writes data/scenarios/disruptions.json
 pytest tests/test_archive.py tests/test_security.py
 ```
 
 Each script is idempotent: rows are merged by `item_id` (or date) and written sorted. `src.data.archive.verify_manifest()` lists any file whose sha256 no longer matches, and `run.py` refuses to start if the list is not empty. `.gitattributes` here turns off line-ending conversion so the hashes hold on every OS. The whole archive must stay under 25 MB (`_fetch_common.check_size` stops a fetch that would exceed it).
+
+**News source in this archive.** The DOC API rate-limited our network for days, so `news/gdelt.jsonl` was built with `fetch_gdelt_bulk.py` from GDELT's raw GKG files. It keeps the same countries, keywords and row schema, but matches keywords in titles and GKG themes instead of full text, and caps rows per country per day (details in the script's docstring).
 
 ## Replay window
 

@@ -19,6 +19,7 @@ SUPPLIERS = load_suppliers()
 @pytest.fixture(autouse=True)
 def _offline(monkeypatch):
     monkeypatch.setenv("RISKRADAR_OFFLINE", "1")
+    monkeypatch.delenv("RISKRADAR_SKIP_SOURCES", raising=False)  # these tests read news
     monkeypatch.setenv("RISKRADAR_INCLUDE_PLANTED", "1")
 
 
@@ -391,3 +392,17 @@ def test_pure_python_ratio_matches_rapidfuzz():
 def test_dispatch_sends_one_task_per_source():
     sends = intelligence.dispatch(initial_state("t", "2026-08-10"))
     assert sorted(s.arg["source"] for s in sends) == sorted(intelligence.SOURCES)
+
+
+def test_rates_in_a_week_bucket_are_not_a_data_conflict():
+    """Without an HS heading or effective date the key is country + week, which collects unrelated
+    headlines (a 30% citrus tariff next to a 100% tariff bill): no DATA_CONFLICT. Anchored events still conflict."""
+    from src.agents.intelligence import _conflicts
+    from src.intel.keys import names_one_measure
+
+    rates = {"field": "rate_pct", "values": [{"value": 30.0, "ref_id": "a"}, {"value": 100.0, "ref_id": "b"}]}
+    bucket = {"event_id": "E-1", "event_key": "tariff|IN||2026-W33", "hs_codes": [], "effective_date": None,
+              "conflicts": [rates]}  # fmt: skip
+    measure = {**bucket, "event_id": "E-2", "event_key": "tariff|IN|7208|2026-W33", "hs_codes": ["7208"]}
+    assert not names_one_measure(bucket) and names_one_measure(measure)
+    assert _conflicts({"E-1": bucket, "E-2": measure}) == {"E-2": [rates]}

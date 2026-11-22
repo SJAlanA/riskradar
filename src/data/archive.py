@@ -136,6 +136,15 @@ def _include_planted() -> bool:
     return os.environ.get("RISKRADAR_INCLUDE_PLANTED") == "1"
 
 
+def skipped_sources() -> set[str]:
+    """Sources named in ``RISKRADAR_SKIP_SOURCES`` (comma list): their archived file is not read.
+
+    Planted items still load. The test suite skips ``news`` so mechanics tests replay the same days
+    whether or not the GDELT archive is fetched; tests about news opt back in.
+    """
+    return {s.strip() for s in (os.environ.get("RISKRADAR_SKIP_SOURCES") or "").split(",") if s.strip()}
+
+
 def _archived(rel: str) -> Path | None:
     """The file if the manifest lists it; ``None`` (with a warning) if it was never fetched."""
     if rel not in (manifest().get("files") or {}):
@@ -178,7 +187,7 @@ def _in_window(published_at: str, as_of: str, lookback_days: int | None) -> bool
 
 
 def _jsonl_items(source: str, rel: str | None, as_of: str, lookback_days: int | None) -> list[dict]:
-    files = [p for p in [_archived(rel) if rel else None] if p]
+    files = [p for p in [_archived(rel) if rel and source not in skipped_sources() else None] if p]
     if _include_planted() and source in PLANTED_FILES:
         planted = _path(PLANTED_FILES[source])
         if planted.is_file():
