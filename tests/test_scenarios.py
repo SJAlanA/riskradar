@@ -64,6 +64,22 @@ def test_scenario_through_the_graph(scenario):
     assert result["failures"] == [], f"{scenario['scenario_id']}: {result['failures']}"
 
 
+def test_brief_excludes_ignores_required_disclaimers_but_catches_advice():
+    from src.guardrails import HEADER_TEXT
+
+    expected = {"brief_excludes": ["recommend", "you should"]}
+    header = "\n".join(f"> {line}" for line in HEADER_TEXT)
+    clean = {"mode": "daily", "brief": {"markdown": f"# Risk brief\n\n{header}\n\nS04 is high."}}
+    answer = {
+        "mode": "qa",
+        "qa": {"answer": "Revenue at risk is $1.\n\nAnalysis of exposure only, not a recommendation."},
+    }
+    advice = {"mode": "daily", "brief": {"markdown": f"{header}\n\nWe recommend switching suppliers."}}
+    assert scenario_runner.check(expected, clean) == []
+    assert scenario_runner.check(expected, answer) == []
+    assert scenario_runner.check(expected, advice) == ["text contains 'recommend'"]
+
+
 # --------------------------------------------------------------------------- golden data
 
 

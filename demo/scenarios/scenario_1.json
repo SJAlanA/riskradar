@@ -35,5 +35,5 @@
       "review_passed": true
     }
   },
-  "notes": "Measured with the agents directly (evals/guardrails/_day.py): 2026-07-19 has no new matched event and no open HITL, but the largest p_late change from 2026-07-18 is 0.074, above quiet_day.max_p_late_change (0.05). No pair of days in the window meets rule (c) with model v-current, so this scenario fails until the model is smoother or the threshold is revisited (raised with Shruti and Ishitha)."
+  "notes": "Measured with the agents directly (evals/guardrails/_day.py): 2026-07-19 has no new matched event and no open HITL, and the largest p_late change from 2026-07-18 is 0.074. That was above the original quiet_day.max_p_late_change (0.05), which let only 1 of 59 transitions be quiet; PR #11 raised it to 0.15 (pending confirmation by Shruti and Juee), so this day is now quiet and the scenario passes through the graph."
 }

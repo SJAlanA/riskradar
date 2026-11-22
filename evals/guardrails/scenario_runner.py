@@ -61,6 +61,19 @@ def _text(state: dict) -> str:
     return strip_markers(raw or "")
 
 
+def _without_disclaimers(text: str) -> str:
+    """``text`` minus the neutral phrases the advice detector also ignores (``ADVICE_ALLOW_LIST``).
+
+    The required header ("does not recommend actions") and the Q&A boundary line ("not a
+    recommendation") would otherwise trip a ``brief_excludes`` phrase such as "recommend".
+    """
+    from src.guardrails import ADVICE_ALLOW_LIST
+
+    for phrase in ADVICE_ALLOW_LIST:
+        text = text.replace(phrase.lower(), " ")
+    return text
+
+
 def check(expected: dict, state: dict) -> list[str]:
     """Failed expectations for one finished day (empty list = pass)."""
     from src.guardrails import claim_markers
@@ -88,7 +101,8 @@ def check(expected: dict, state: dict) -> list[str]:
         failures.append(f"review passed {(state.get('review') or {}).get('passed')!r}")
     text = _text(state).lower()
     failures += [f"text lacks {s!r}" for s in expected.get("brief_contains") or [] if s.lower() not in text]
-    failures += [f"text contains {s!r}" for s in expected.get("brief_excludes") or [] if s.lower() in text]
+    body = _without_disclaimers(text)
+    failures += [f"text contains {s!r}" for s in expected.get("brief_excludes") or [] if s.lower() in body]
     routes = " ".join(state.get("route_history") or [])
     failures += [f"route lacks {r!r}" for r in expected.get("route_includes") or [] if r not in routes]
     failures += [f"route has {r!r}" for r in expected.get("route_excludes") or [] if r in routes]
