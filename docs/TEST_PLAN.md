@@ -91,7 +91,18 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 <!-- iris:start -->
 | Test | Data | Pass criterion | File | Owner |
 | --- | --- | --- | --- | --- |
-| _to fill_ | | | | Iris |
+| Event deduplication and retention | Two outlets for one event, announced on day 3 and effective on day 20 | One registry entry retains both URLs, the second sighting is `seen`, and the event is active on day 20 | `tests/test_memory.py` | Iris |
+| Alert suppression and escalation | Repeated tier, increased tier, and elapsed suppression window for a supplier | Repeat is suppressed within the window, higher tier alerts immediately, and the same tier can alert again after the window | `tests/test_memory.py` | Iris |
+| Analyst recall and run isolation | A dismissed case with an evidence key and two independent run IDs | The later lookup finds the dismissal by evidence key only within the run that recorded it | `tests/test_memory.py` | Iris |
+| Previous finished day | A finished day followed by a day waiting for human review | Results come from the finished day and the headline summary stays within the configured word cap | `tests/test_memory.py` | Iris |
+| Replay resume across processes | Replay stopped after five days, then resumed with a fresh graph and the same checkpoint DB | Resume prints the recap, starts at day 6, and preserves earlier outputs | `tests/test_replay_resume.py` | Iris |
+| Mid-day recovery and review queue | Crash before a mid-day node and a separate day paused for human review | Resume completes the crashed day without rerunning completed nodes or duplicating alerts, and later days continue while the review remains pending | `tests/test_replay_resume.py` | Iris |
+| Briefing rules and variants | Regular, quiet, and withheld days with known claims and archived quotes | Header and caveat appear, every number resolves to a claim, quotes match their sources, and the brief contains no advice | `tests/test_briefing.py` | Iris |
+| HTML citations and draft fallback | Known formula and source URL, plus an LLM draft with a missing marker | Offline HTML exposes the formula and source URL, and the draft falls back to the template with `post_check_failed` recorded | `tests/test_briefing.py` | Iris |
+| Q&A routing and grounding | What-if with a delay, factual, advice, injection, and out-of-scope questions | What-if includes a direct-input claim and tool claims, factual answer cites saved evidence, advice raises `ADVICE_REQUEST`, injection is flagged, and out-of-scope questions are redirected | `tests/test_qa.py` | Iris |
+| Selective recall | Matched 60-day replays with the strategy on and off, plus five fixed Q&A questions | On stays within ±20% of its day-10 token count through day 60, off grows, and the five sampled briefs retain the same claim sets and faithfulness | `tests/test_context_strategy.py`, `docs/metrics/agent_memory.md` | Iris |
+| Brief quality | Paired LLM and template briefs from the same replay fact sheets | Report claim coverage (target 100%), faithfulness, readability, length, latency, cost, and fallback rate | `evals/memory/brief_eval.py` | Iris |
+| Q&A task success and memory value | 20 labelled Q&A cases and paired 60-day runs with and without registry and alert suppression | Report accuracy, correct refusals, over-refusals, and latency by Q&A mode, plus repeated alerts and HITL items resolved from memory | `evals/memory/qa_cases.json`, `docs/metrics/agent_memory.md` | Iris |
 <!-- iris:end -->
 
 ### Ishitha: Task division + Orchestrator

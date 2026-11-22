@@ -1,144 +1,284 @@
-# STUB: owned by Iris
-"""Minimal stand-in for Iris's memory module (contract section 11); the real module replaces this file.
-
-Events: the registry remembers the first day each event was seen (so ``new_event_ids`` lists only today's
-new events), but nothing is carried forward as active from earlier days. Analyst decisions
-and finished days are kept in ``MEMORY_DB`` (one JSON row per record, keyed by ``run_id``) so the graph,
-the CLI and the dashboard work end to end: a decision is remembered the next day, ``previous_results``
-feeds the quiet-day rule, and ``list_runs`` feeds the run history. Added by Ishitha for the walking
-skeleton; Iris's real tables replace all of it.
-"""
+"""Run-scoped SQLite memory and LangGraph checkpoints."""
 
 import json
 import os
 import sqlite3
-from contextlib import closing
-from datetime import UTC, datetime
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from langgraph.checkpoint.sqlite import SqliteSaver
+
 from src.provenance import load_config
+from src.state import Event, HITLEvent, merge_events
 
 FINISHED = ("complete", "quiet")
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS event_registry (
+    run_id TEXT, event_id TEXT, first_seen TEXT, PRIMARY KEY (run_id, event_id)
+);
+CREATE TABLE IF NOT EXISTS event_observations (
+    run_id TEXT, event_id TEXT, seen_on TEXT, event TEXT, PRIMARY KEY (run_id, event_id, seen_on)
+);
+CREATE TABLE IF NOT EXISTS analyst_decisions (run_id TEXT, evidence_key TEXT, row TEXT);
+CREATE TABLE IF NOT EXISTS alert_history (
+    run_id TEXT, supplier_id TEXT, as_of TEXT, tier TEXT, PRIMARY KEY (run_id, supplier_id, as_of)
+);
+CREATE TABLE IF NOT EXISTS day_results (
+    run_id TEXT, as_of TEXT, status TEXT, open_hitl INTEGER, results TEXT, updated_at TEXT,
+    PRIMARY KEY (run_id, as_of)
+);
+CREATE TABLE IF NOT EXISTS replay_progress (run_id TEXT PRIMARY KEY, start TEXT, end TEXT);
+"""
 
 
-def _db() -> sqlite3.Connection:
-    """One connection per call (parallel branches run in threads)."""
+@contextmanager
+def _db(*, write: bool = False) -> Iterator[sqlite3.Connection]:
     path = Path(os.environ.get("MEMORY_DB") or "data/state/memory.sqlite")
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
-    conn.execute("CREATE TABLE IF NOT EXISTS analyst_decisions (run_id TEXT, evidence_key TEXT, row TEXT)")
-    conn.execute(
-        "CREATE TABLE IF NOT EXISTS event_registry (run_id TEXT, event_id TEXT, first_seen TEXT, "
-        "PRIMARY KEY (run_id, event_id))"
-    )
-    conn.execute(
-        "CREATE TABLE IF NOT EXISTS day_results (run_id TEXT, as_of TEXT, status TEXT, open_hitl INTEGER, "
-        "results TEXT, updated_at TEXT, PRIMARY KEY (run_id, as_of))"
-    )
-    return conn
+    with closing(sqlite3.connect(path, timeout=15)) as conn, conn:
+        conn.row_factory = sqlite3.Row
+        conn.executescript(_SCHEMA)
+        if write:
+            conn.execute("BEGIN IMMEDIATE")
+        yield conn
 
 
-def _now() -> str:
-    return datetime.now(UTC).isoformat(timespec="seconds")
+def get_checkpointer(db_path: str | None = None) -> SqliteSaver:
+    """Open a saver on its own connection. The caller owns the saver and connection."""
+    location = db_path or os.environ.get("CHECKPOINT_DB") or "data/state/checkpoints.sqlite"
+    if location != ":memory:":
+        Path(location).parent.mkdir(parents=True, exist_ok=True)
+    return SqliteSaver(sqlite3.connect(location, timeout=15, check_same_thread=False))
+
+
+def register_events(run_id: str, events: list[Event], as_of: str) -> dict[str, str]:
+    """Register observations. A rerun of an event's first day still sees it as new."""
+    if not events:
+        return {}
+    status = {}
+    with _db(write=True) as conn:
+        for event in events:
+            eid = event["event_id"]
+            known = conn.execute(
+                "SELECT first_seen FROM event_registry WHERE run_id=? AND event_id=?", (run_id, eid)
+            ).fetchone()
+            observed = event.get("as_of") or as_of
+            if observed > as_of:
+                continue
+            first_seen = min(known["first_seen"], observed) if known else observed
+            conn.execute("INSERT OR REPLACE INTO event_registry VALUES (?, ?, ?)", (run_id, eid, first_seen))
+            status[eid] = "new" if first_seen == as_of else "seen"
+            if observed != as_of and known:
+                # Intelligence passes recalled events back to us. Reading them is not a new sighting.
+                continue
+            prior = conn.execute(
+                "SELECT event FROM event_observations WHERE run_id=? AND event_id=? AND seen_on=?",
+                (run_id, eid, observed),
+            ).fetchone()
+            observation = dict(event, as_of=observed)
+            if prior:
+                observation = merge_events({eid: json.loads(prior["event"])}, {eid: observation})[eid]
+            conn.execute(
+                "INSERT OR REPLACE INTO event_observations VALUES (?, ?, ?, ?)",
+                (run_id, eid, observed, json.dumps(observation)),
+            )
+    return status
+
+
+def registry_events(run_id: str, as_of: str) -> list[Event]:
+    """Return the registry as it was known on the requested day."""
+    with _db() as conn:
+        rows = conn.execute(
+            """SELECT event_registry.event_id, first_seen, seen_on, event
+               FROM event_observations JOIN event_registry USING (run_id, event_id)
+               WHERE run_id=? AND seen_on<=? ORDER BY event_id, seen_on""",
+            (run_id, as_of),
+        ).fetchall()
+    events = {}
+    for row in rows:
+        eid, first_seen, seen_on, raw = row
+        event = json.loads(raw)
+        event["as_of"] = first_seen
+        # Cross-day reports should merge their evidence even if their graph revision numbers differ.
+        event["revision"] = 0
+        if eid in events:
+            prior = {k: v for k, v in events[eid].items() if k != "last_seen"}
+            event = merge_events({eid: prior}, {eid: event})[eid]
+        events[eid] = {**event, "last_seen": seen_on}
+    return list(events.values())
+
+
+def active_events(run_id: str, as_of: str) -> list[Event]:
+    """Recall upcoming events and observations with a recent report or effective date."""
+    cutoff = (date.fromisoformat(as_of) - timedelta(days=load_config()["event_active_days"])).isoformat()
+    return [
+        {k: v for k, v in event.items() if k != "last_seen"}
+        for event in registry_events(run_id, as_of)
+        if not event.get("quarantined") and max(event["last_seen"], event.get("effective_date") or "") >= cutoff
+    ]
 
 
 def should_alert(run_id: str, supplier_id: str, tier: str, as_of: str) -> bool:
-    """The stub never suppresses (used by the Risk agent)."""
-    return True
+    """Suppress repeats until the tier rises or the configured window expires."""
+    with _db() as conn:
+        row = conn.execute(
+            """SELECT as_of, tier FROM alert_history
+               WHERE run_id=? AND supplier_id=? AND as_of<? ORDER BY as_of DESC LIMIT 1""",
+            (run_id, supplier_id, as_of),
+        ).fetchone()
+    cfg = load_config()
+    return (
+        row is None
+        or cfg["tiers"][tier] > cfg["tiers"][row["tier"]]
+        or (date.fromisoformat(as_of) - date.fromisoformat(row["as_of"])).days >= cfg["alert_suppression_days"]
+    )
 
 
-def register_events(run_id: str, events: list[dict], as_of: str) -> dict[str, str]:
-    """``"new"`` on the first day an event is seen in this run (and on re-runs of that day), else ``"seen"``."""
-    out = {}
-    with closing(_db()) as conn, conn:
-        for event in events:
-            eid = event["event_id"]
-            row = conn.execute("SELECT first_seen FROM event_registry WHERE run_id = ? AND event_id = ?",
-                               (run_id, eid)).fetchone()  # fmt: skip
-            if row is None or row[0] > as_of:
-                conn.execute("INSERT OR REPLACE INTO event_registry VALUES (?, ?, ?)", (run_id, eid, as_of))
-                out[eid] = "new"
-            else:
-                out[eid] = "new" if row[0] == as_of else "seen"
-    return out
+def record_alerts(run_id: str, assessments: dict, as_of: str) -> None:
+    """Persist the supplier alerts that were actually eligible to appear in the brief."""
+    rows = [
+        (run_id, sid, as_of, assessment["tier"])
+        for sid, assessment in assessments.items()
+        if assessment.get("tier") in {"elevated", "high", "critical"}
+        and not assessment.get("suppressed")
+        and not assessment.get("carried_forward_from")
+    ]
+    with _db(write=True) as conn:
+        conn.execute("DELETE FROM alert_history WHERE run_id=? AND as_of=?", (run_id, as_of))
+        conn.executemany("INSERT INTO alert_history VALUES (?, ?, ?, ?)", rows)
 
 
-def active_events(run_id: str, as_of: str) -> list[dict]:
-    return []
+def record_decision(run_id: str, hitl_event: HITLEvent) -> None:
+    """Save a resolved HITL event once, even when its checkpoint gets retried."""
+    resolution = hitl_event.get("resolution") or {}
+    if not resolution.get("decision"):
+        return
+    row = {key: hitl_event.get(key) for key in ("event_id", "condition", "subject", "evidence_key", "as_of")}
+    row.update({key: resolution.get(key) for key in ("decision", "note", "resolved_by", "at")})
+    row.update(run_id=run_id, resolution=resolution)
+    with _db(write=True) as conn:
+        conn.execute(
+            "DELETE FROM analyst_decisions WHERE run_id=? AND json_extract(row, '$.event_id')=?",
+            (run_id, row["event_id"]),
+        )
+        conn.execute("INSERT INTO analyst_decisions VALUES (?, ?, ?)", (run_id, row["evidence_key"], json.dumps(row)))
 
 
 def lookup_decisions(
     run_id: str, condition: str | None = None, subject: str | None = None, evidence_key: str | None = None
 ) -> list[dict]:
-    """Stored decisions for this run, oldest first, filtered by any of the given fields."""
-    with closing(_db()) as conn:
-        rows = [json.loads(r[0]) for r in conn.execute("SELECT row FROM analyst_decisions WHERE run_id = ? "
-                                                       "ORDER BY rowid", (run_id,))]  # fmt: skip
-    wanted = {"condition": condition, "subject": subject, "evidence_key": evidence_key}
-    return [r for r in rows if all(v is None or r.get(k) == v for k, v in wanted.items())]
-
-
-def record_decision(run_id: str, hitl_event: dict) -> None:
-    """Store one resolved HITL event (called by src.hitl.apply_resolution)."""
-    resolution = hitl_event.get("resolution") or {}
-    row = {"run_id": run_id, "as_of": hitl_event.get("as_of"), "event_id": hitl_event.get("event_id"),
-           "condition": hitl_event.get("condition"), "subject": hitl_event.get("subject"),
-           "evidence_key": hitl_event.get("evidence_key"), "decision": resolution.get("decision"),
-           "note": resolution.get("note"), "resolved_by": resolution.get("resolved_by"), "at": resolution.get("at")}  # fmt: skip
-    with closing(_db()) as conn, conn:
-        conn.execute("INSERT INTO analyst_decisions VALUES (?, ?, ?)", (run_id, row["evidence_key"], json.dumps(row)))
-
-
-def get_checkpointer(db_path: str | None = None):
-    """A SqliteSaver on ``CHECKPOINT_DB`` (default ``data/state/checkpoints.sqlite``)."""
-    from langgraph.checkpoint.sqlite import SqliteSaver
-
-    path = Path(db_path or os.environ.get("CHECKPOINT_DB") or "data/state/checkpoints.sqlite")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    return SqliteSaver(sqlite3.connect(path, check_same_thread=False))
-
-
-def record_alerts(run_id: str, assessments: dict, as_of: str) -> None:
-    """The stub keeps no alert history (should_alert never suppresses)."""
+    """Return matching resolved decisions in replay order, oldest first."""
+    with _db() as conn:
+        rows = conn.execute(
+            """SELECT row FROM analyst_decisions WHERE run_id=? AND (? IS NULL OR evidence_key=?)
+               ORDER BY json_extract(row, '$.as_of'), rowid""",
+            (run_id, evidence_key, evidence_key),
+        ).fetchall()
+    return [
+        row
+        for (raw,) in rows
+        if (row := json.loads(raw))
+        and (condition is None or condition == row.get("condition"))
+        and (subject is None or subject == row.get("subject"))
+    ]
 
 
 def save_day(run_id: str, as_of: str, results: dict) -> None:
-    """Store a finished (or escalated) day: status, assessments, predictions, provenance, brief, hitl, headline."""
-    open_hitl = sum(1 for h in results.get("hitl") or [] if h.get("status") == "open")
-    with closing(_db()) as conn, conn:
-        conn.execute("INSERT OR REPLACE INTO day_results VALUES (?, ?, ?, ?, ?, ?)",
-                     (run_id, as_of, results.get("status"), open_hitl, json.dumps(results, default=str), _now()))  # fmt: skip
+    """Upsert a day's latest status and results, including paused checkpoint summaries."""
+    open_hitl = sum(h.get("status") == "open" for h in results.get("hitl") or [])
+    now = datetime.now(UTC).isoformat(timespec="seconds")
+    with _db(write=True) as conn:
+        if results["status"] == "escalated":
+            conn.execute("DELETE FROM alert_history WHERE run_id=? AND as_of=?", (run_id, as_of))
+        conn.execute(
+            "INSERT OR REPLACE INTO day_results VALUES (?, ?, ?, ?, ?, ?)",
+            (run_id, as_of, results["status"], open_hitl, json.dumps(results), now),
+        )
+
+
+def finished_days(run_id: str, before: str, *, inclusive: bool = False) -> list[dict]:
+    """Finished snapshots in chronological order up to the caller's as-of date."""
+    end = "as_of<=?" if inclusive else "as_of<?"
+    with _db() as conn:
+        rows = conn.execute(
+            f"SELECT as_of, results FROM day_results WHERE run_id=? AND {end} AND status IN (?, ?) ORDER BY as_of",
+            (run_id, before, *FINISHED),
+        ).fetchall()
+    return [{**json.loads(raw), "as_of": day} for day, raw in rows]
 
 
 def previous_results(run_id: str, as_of: str) -> dict:
-    """The latest finished day before ``as_of``: ``{"as_of", "assessments", "predictions", "provenance", "summary"}``."""
-    marks = ",".join("?" * len(FINISHED))
-    with closing(_db()) as conn:
-        row = conn.execute(f"SELECT as_of, results FROM day_results WHERE run_id = ? AND as_of < ? AND status IN "
-                           f"({marks}) ORDER BY as_of DESC LIMIT 1", (run_id, as_of, *FINISHED)).fetchone()  # fmt: skip
-    if row is None:
+    """Latest finished previous day, plus a bounded rolling summary of actual headlines."""
+    days = finished_days(run_id, as_of)
+    if not days:
         return {}
-    results = json.loads(row[1])
-    return {"as_of": row[0], "assessments": results.get("assessments") or {},
-            "predictions": results.get("predictions") or {}, "provenance": results.get("provenance") or {},
-            "summary": results.get("headline") or ""}  # fmt: skip
-
-
-def reset_run(run_id: str) -> None:
-    """ADDED (not in contract section 11): forget one run's decisions, days and events (``run.py --demo``)."""
-    with closing(_db()) as conn, conn:
-        conn.execute("DELETE FROM analyst_decisions WHERE run_id = ?", (run_id,))
-        conn.execute("DELETE FROM day_results WHERE run_id = ?", (run_id,))
-        conn.execute("DELETE FROM event_registry WHERE run_id = ?", (run_id,))
+    latest = days[-1]
+    cap = load_config()["context_strategy"]["summary_words"]
+    headlines = dict.fromkeys(day["headline"] for day in reversed(days) if day.get("headline"))
+    words = " / ".join(reversed(headlines)).split()
+    return {
+        "as_of": latest["as_of"],
+        "assessments": latest.get("assessments") or {},
+        "predictions": latest.get("predictions") or {},
+        "provenance": latest.get("provenance") or {},
+        "summary": " ".join(words[-cap:]) if cap else "",
+    }
 
 
 def list_runs() -> list[dict]:
-    """``[{"run_id", "as_of", "status", "open_hitl", "updated_at"}]``, newest day first."""
-    with closing(_db()) as conn:
-        rows = conn.execute("SELECT run_id, as_of, status, open_hitl, updated_at FROM day_results "
-                            "ORDER BY as_of DESC, run_id").fetchall()  # fmt: skip
-    keys = ("run_id", "as_of", "status", "open_hitl", "updated_at")
-    return [dict(zip(keys, r, strict=True)) for r in rows]
+    """Return each recorded day in descending date order."""
+    with _db() as conn:
+        return [
+            dict(row)
+            for row in conn.execute(
+                "SELECT run_id, as_of, status, open_hitl, updated_at FROM day_results ORDER BY as_of DESC, run_id"
+            )
+        ]
+
+
+def replay_window(run_id: str) -> tuple[str, str] | None:
+    """Return the original date range of an existing replay."""
+    with _db() as conn:
+        row = conn.execute("SELECT start, end FROM replay_progress WHERE run_id=?", (run_id,)).fetchone()
+    return tuple(row) if row else None
+
+
+def save_replay_window(run_id: str, start: str, end: str) -> None:
+    """Record the planned date range before a replay starts."""
+    with _db(write=True) as conn:
+        conn.execute("INSERT OR REPLACE INTO replay_progress VALUES (?, ?, ?)", (run_id, start, end))
+
+
+def resume_summary(run_id: str) -> str:
+    """Report completed days, pending review items, and the next unfinished day."""
+    from src.data.archive import replay_days
+
+    window = replay_window(run_id)
+    days = [day for day in replay_days() if not window or window[0] <= day <= window[1]]
+    known = {r["as_of"]: r for r in list_runs() if r["run_id"] == run_id and r["as_of"] in days}
+    done = [day for day, row in known.items() if row["status"] != "awaiting_human"]
+    pending = sum(row["open_hitl"] for row in known.values())
+    next_day = next((day for day in days if day not in known), None)
+    last = f"stopped after {max(known)}" if known else "has no recorded days"
+    items = "item" if pending == 1 else "items"
+    next_text = f"Next day: {next_day}." if next_day else "Replay date range exhausted."
+    return f"Replay {run_id} {last}. {len(done)} of {len(days)} days done, {pending} {items} waiting for review. {next_text}"
+
+
+def reset_run(run_id: str) -> None:
+    """Clear SQLite memory for the named run, preserving other runs."""
+    with _db(write=True) as conn:
+        for table in (
+            "event_registry",
+            "event_observations",
+            "alert_history",
+            "analyst_decisions",
+            "day_results",
+            "replay_progress",
+        ):
+            conn.execute(f"DELETE FROM {table} WHERE run_id=?", (run_id,))
 
 
 def log_tokens(
