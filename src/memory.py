@@ -124,6 +124,14 @@ def previous_results(run_id: str, as_of: str) -> dict:
             "summary": results.get("headline") or ""}  # fmt: skip
 
 
+def reset_run(run_id: str) -> None:
+    """ADDED (not in contract section 11): forget one run's decisions, days and events (``run.py --demo``)."""
+    with closing(_db()) as conn, conn:
+        conn.execute("DELETE FROM analyst_decisions WHERE run_id = ?", (run_id,))
+        conn.execute("DELETE FROM day_results WHERE run_id = ?", (run_id,))
+        conn.execute("DELETE FROM event_registry WHERE run_id = ?", (run_id,))
+
+
 def list_runs() -> list[dict]:
     """``[{"run_id", "as_of", "status", "open_hitl", "updated_at"}]``, newest day first."""
     with closing(_db()) as conn:

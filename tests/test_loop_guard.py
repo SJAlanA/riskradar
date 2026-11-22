@@ -17,8 +17,14 @@ def inprocess_tools(monkeypatch):
     monkeypatch.setenv("RISK_TOOLS_INPROCESS", "1")
 
 
-def stop(event):
-    return {"event_id": event["event_id"], "decision": "stop", "note": "test", "resolved_by": "t", "updates": {}}
+def stop(request):
+    return {
+        "event_id": request["event"]["event_id"],
+        "decision": "stop",
+        "note": "test",
+        "resolved_by": "t",
+        "updates": {},
+    }
 
 
 def test_force_loop_ends_in_loop_guard():
