@@ -23,6 +23,22 @@
         "\"entity list\""
       ]
     },
+    "news/gdelt.jsonl": {
+      "source_url": "https://data.gdeltproject.org/gdeltv2/ (GKG 2.1 raw files)",
+      "retrieved_at": "2026-11-22T08:08:37+00:00",
+      "sha256": "64dee884ab72fe4a544f4c977d99dcb9d4579c39c91acde283b20c642fec9ad2",
+      "rows": 13441,
+      "bytes": 5080215,
+      "window": {
+        "start": "2026-06-10",
+        "end": "2026-09-12"
+      },
+      "method": "gkg-bulk",
+      "relevant_per_country_per_day": 40,
+      "other_per_country_per_day": 5,
+      "files": 9120,
+      "files_skipped": 0
+    },
     "planted/federal_register.jsonl": {
       "source_url": "synthetic (written by hand for tests; not real data)",
       "retrieved_at": "2026-11-20T01:06:09+00:00",
