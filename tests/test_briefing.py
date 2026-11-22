@@ -53,7 +53,9 @@ def test_brief_claims_and_html_sources(briefing_day):
     html = Path(files["brief_html"]).read_text()
     assert "Formula" in html and "example.com/a?ref=12" in html and 'href="#claim-' in html
     assert "Port &lt;b&gt;closure&lt;/b&gt;" in html and "Port <b>closure" not in html
-    assert "https://example.com/a?ref=12" in Path(files["brief_md"]).read_text()
+    markdown = Path(files["brief_md"]).read_text()
+    assert "https://example.com/a?ref=12" in markdown
+    assert f"> {guardrails.HEADER_TEXT[0]}" in markdown
 
 
 def test_quiet_and_withheld_variants(briefing_day):

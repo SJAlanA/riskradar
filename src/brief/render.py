@@ -165,7 +165,8 @@ def _markdown_citations(markdown: str, state: dict) -> str:
         quote, eid = match.groups()
         event = (state.get("events") or {}).get(eid) or {}
         links = " ".join(f"[Source](<{url}>)" for url in _urls(event, quote))
-        return f"{html.escape(match[0], quote=False)} {links}".rstrip()
+        literal = re.sub(r"([\\\[\]*_`])", r"\\\1", html.escape(quote, quote=False))
+        return f'"{literal}" [[{eid}]] {links}'.rstrip()
 
     chunks, prior = [], 0
     for match in EVENT_MARKER.finditer(markdown):
@@ -173,7 +174,10 @@ def _markdown_citations(markdown: str, state: dict) -> str:
         chunks.append(add_source(match))
         prior = match.end()
     chunks.append(html.escape(markdown[prior:], quote=False))
-    return "".join(chunks)
+    result = "".join(chunks)
+    for line in HEADER_TEXT:
+        result = result.replace(f"&gt; {line}", f"> {line}", 1)
+    return result
 
 
 def render_outputs(state: dict) -> dict:
