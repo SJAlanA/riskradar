@@ -116,7 +116,7 @@ def active_events(run_id: str, as_of: str) -> list[Event]:
     return [
         {k: v for k, v in event.items() if k != "last_seen"}
         for event in registry_events(run_id, as_of)
-        if max(event["last_seen"], event.get("effective_date") or "") >= cutoff
+        if not event.get("quarantined") and max(event["last_seen"], event.get("effective_date") or "") >= cutoff
     ]
 
 
@@ -190,6 +190,8 @@ def save_day(run_id: str, as_of: str, results: dict) -> None:
     open_hitl = sum(h.get("status") == "open" for h in results.get("hitl") or [])
     now = datetime.now(UTC).isoformat(timespec="seconds")
     with _db(write=True) as conn:
+        if results["status"] == "escalated":
+            conn.execute("DELETE FROM alert_history WHERE run_id=? AND as_of=?", (run_id, as_of))
         conn.execute(
             "INSERT OR REPLACE INTO day_results VALUES (?, ?, ?, ?, ?, ?)",
             (run_id, as_of, results["status"], open_hitl, json.dumps(results), now),
@@ -214,7 +216,8 @@ def previous_results(run_id: str, as_of: str) -> dict:
         return {}
     latest = days[-1]
     cap = load_config()["context_strategy"]["summary_words"]
-    words = " / ".join(day["headline"] for day in days if day.get("headline")).split()
+    headlines = dict.fromkeys(day["headline"] for day in reversed(days) if day.get("headline"))
+    words = " / ".join(reversed(headlines)).split()
     return {
         "as_of": latest["as_of"],
         "assessments": latest.get("assessments") or {},
