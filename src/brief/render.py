@@ -51,11 +51,12 @@ dt { font-weight: 650; }
 
 
 def output_dir(run_id: str, as_of: str) -> Path:
-    """Resolve a daily output folder without allowing a run ID or date to escape it."""
+    """Return the absolute daily output folder without allowing a run ID or date to escape it."""
     for part in (run_id, as_of):
         if not re.fullmatch(r"[\w.:-]+", part) or part in {".", ".."}:
             raise ValueError("Invalid run ID or replay date")
-    return Path(os.environ.get("RISKRADAR_OUTPUT_DIR") or "outputs") / run_id / as_of
+    root = Path(os.environ.get("RISKRADAR_OUTPUT_DIR") or "outputs").absolute()
+    return root / run_id / as_of
 
 
 def _source_url(value: str | None) -> str | None:

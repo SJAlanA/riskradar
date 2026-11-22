@@ -76,6 +76,36 @@ def test_quiet_and_withheld_variants(briefing_day):
     assert "Results withheld" in body and "CRITICAL_RISK" in body
 
 
+@pytest.mark.parametrize("configured_dir", [None, "custom/reports"])
+def test_dashboard_serves_brief_from_relative_output_directory(briefing_day, monkeypatch, tmp_path, configured_dir):
+    from pathlib import Path
+
+    from src.agents import briefing
+    from src.brief.render import render_outputs
+    from src.dashboard import create_app
+
+    monkeypatch.chdir(tmp_path)
+    if configured_dir is None:
+        monkeypatch.delenv("RISKRADAR_OUTPUT_DIR")
+    else:
+        monkeypatch.setenv("RISKRADAR_OUTPUT_DIR", configured_dir)
+    update = briefing.run(briefing_day)
+    files = render_outputs(
+        {
+            **briefing_day,
+            "brief": update["brief"],
+            "provenance": {**briefing_day["provenance"], **update["provenance"]},
+            "status": "complete",
+        }
+    )
+
+    assert Path(files["brief_html"]).is_file()
+    with create_app().test_client() as client:
+        response = client.get(f"/runs/{briefing_day['run_id']}/{DAY}/brief.html")
+        assert response.status_code == 200
+        assert b'<a href="#claim-' in response.data and b"<dt>Formula</dt>" in response.data
+
+
 def test_dropped_marker_falls_back_to_template(briefing_day, monkeypatch):
     from src.agents import briefing
 
