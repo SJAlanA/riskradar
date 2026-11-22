@@ -18,6 +18,7 @@ from pathlib import Path
 from evals.guardrails import _day
 
 SCENARIOS = Path(_day.ROOT) / "demo" / "scenarios"
+DISRUPTIONS = Path(_day.ROOT) / "data" / "scenarios" / "disruptions.json"
 EXPECTED_KEYS = {
     "hitl_conditions", "tiers", "quiet_day", "review_passed", "brief_contains", "brief_excludes", "route_includes",
     "route_excludes", "hitl_not_raised", "review_iterations_at_most", "final_status", "unverified_items",
@@ -40,13 +41,17 @@ def load_all() -> list[dict]:
 
 
 def unmet_requirements(scenario: dict) -> list[str]:
-    """``requires`` entries this checkout cannot satisfy (e.g. the GDELT news archive is not fetched)."""
+    """``requires`` entries this checkout cannot satisfy (the GDELT news archive, the picked disruptions)."""
     from src.data import archive
 
     missing = []
     for need in scenario.get("requires") or []:
         if need == "news_archive" and "news/gdelt.jsonl" not in (archive.manifest().get("files") or {}):
             missing.append("news/gdelt.jsonl is not in the archive yet")
+        elif need == "news_archive" and "news" in archive.skipped_sources():
+            missing.append("news is skipped (RISKRADAR_SKIP_SOURCES)")
+        if need == "disruptions" and not DISRUPTIONS.is_file():
+            missing.append("data/scenarios/disruptions.json is not picked yet (scripts/pick_disruptions.py)")
     return missing
 
 
@@ -163,7 +168,9 @@ def run(scenario: dict, graph_factory=None) -> dict:
     run_id = f"scenario-{scenario['scenario_id']}"
     resolutions = [dict(r) for r in scenario.get("hitl_resolutions") or []]
     planted = "1" if scenario.get("include_planted") else None
-    with _day.env(RISKRADAR_INCLUDE_PLANTED=planted, RISK_TOOLS_INPROCESS="1"):
+    # News is read only by scenarios that declare it; the rest replay the same days with or without it.
+    skip = None if "news_archive" in (scenario.get("requires") or []) else "news"
+    with _day.env(RISKRADAR_INCLUDE_PLANTED=planted, RISK_TOOLS_INPROCESS="1", RISKRADAR_SKIP_SOURCES=skip):
         day = run_day(graph, run_id, scenario, scenario["as_of"], scenario.get("mode") or "daily", resolutions)
         failures = check(scenario["expected"], day)
         followup = None

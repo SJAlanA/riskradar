@@ -15,6 +15,7 @@ SCENARIOS = Path(__file__).resolve().parents[1] / "data" / "scenarios"
 @pytest.fixture(autouse=True)
 def _offline(monkeypatch):
     monkeypatch.setenv("RISKRADAR_OFFLINE", "1")
+    monkeypatch.delenv("RISKRADAR_SKIP_SOURCES", raising=False)  # these tests read news
     monkeypatch.delenv("RISKRADAR_INCLUDE_PLANTED", raising=False)
 
 

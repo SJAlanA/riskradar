@@ -54,7 +54,9 @@ def test_every_hitl_condition_is_reached_by_a_scenario_or_a_test():
 
 
 @pytest.mark.parametrize("scenario", SCENARIOS, ids=[s["scenario_id"] for s in SCENARIOS])
-def test_scenario_through_the_graph(scenario):
+def test_scenario_through_the_graph(scenario, monkeypatch):
+    if "news_archive" in (scenario.get("requires") or []):
+        monkeypatch.delenv("RISKRADAR_SKIP_SOURCES", raising=False)  # the conftest default leaves news out
     if not _day.graph_available():
         pytest.skip("src/graph.py (Ishitha) is not merged yet; scenarios run through build_graph")
     unmet = scenario_runner.unmet_requirements(scenario)

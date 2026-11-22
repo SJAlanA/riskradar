@@ -29,6 +29,7 @@ FAKE_KEY = "sk-ant-" + "api03-" + "A1b2C3d4" * 6  # built at run time so the rep
 @pytest.fixture(autouse=True)
 def _offline(monkeypatch):
     monkeypatch.setenv("RISKRADAR_OFFLINE", "1")
+    monkeypatch.delenv("RISKRADAR_SKIP_SOURCES", raising=False)  # these tests read news
 
 
 def _planted_news() -> list[dict]:

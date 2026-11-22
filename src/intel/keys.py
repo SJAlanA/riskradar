@@ -44,6 +44,16 @@ def event_key(event: dict) -> str:
     return f"{category}|{countries}|{headings}|{anchor}"
 
 
+def names_one_measure(event: dict) -> bool:
+    """True if the key pins the event to one measure (an HS heading or an effective date).
+
+    Without either, the key is category, countries and the week of first report, which collects every
+    such headline that week ("30% tariff on citrus" next to "100% tariff bill"). Different rates or dates
+    inside that bucket are not sources disagreeing about one thing, so they do not raise DATA_CONFLICT.
+    """
+    return bool(event.get("hs_codes") or event.get("effective_date"))
+
+
 def event_id_for(key: str) -> str:
     """``"E-" + sha1(key)[:8]``."""
     return "E-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]
