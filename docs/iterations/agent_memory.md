@@ -13,3 +13,9 @@ The initial offline labelled set passed 19 of 20 questions. The broad domain rul
 ## Preserve claim and event markers during drafting
 
 The response writer test supplies a draft missing all of its claim markers. The post-check rejects the draft and records `post_check_failed`. Published evidence then comes from the same template used for the offline comparison. `test_dropped_marker_falls_back_to_template` verifies the full writer path through its audit log.
+
+## Compress repeated headlines
+
+The first paired replay placed 45 of days 10–60 outside the ±20% token band. Repeated identical prior headlines took up summary space without adding evidence. The headline summary now keeps each distinct headline once, ordered by its most recent occurrence. The final replay cut the number of out-of-band days to 17, with matching claim sets and fact sheets on all five sample days. The remaining variation comes from different current-day assessments and event evidence. The input token comparison is reported at its measured values.
+
+The implementation passes review's no-advice check. The combined scenario harness also applies a literal `recommend` substring check. That check conflicts with the contract's required brief header and its required what-if closing sentence, so it flags both on the pending orchestration branch.
