@@ -4,7 +4,7 @@ import re
 from datetime import date
 
 from src import guardrails
-from src.brief.text import accepted_draft, marker, safe_text, write_prose
+from src.brief.text import accepted_draft, changed_claims, marker, safe_text, write_prose
 from src.messages import handoff
 from src.provenance import lookup_claim, make_claim_id, record, source_ref
 from src.security import scan_untrusted_text
@@ -165,6 +165,7 @@ def run(state: dict) -> dict:
             previous = previous.replace(f"\n\n{line}", "")
     if state.get("revision", 0) and accepted_draft(previous, template, combined):
         text, tokens = previous, []
+        claims = changed_claims(state.get("provenance") or {}, claims)
     else:
         text, usage = write_prose("briefing_writer", template, combined, AGENT)
         tokens = [usage]

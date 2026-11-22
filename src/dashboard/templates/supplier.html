@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tier, claim, event_row %}
+{% block title %}{{ info.supplier_id }}{% endblock %}
+{% block content %}
+{% set days = h.days %}{% set last = days[-1] if days else None %}
+<div class="page-head">
+  <h1><span class="mono">{{ info.supplier_id }}</span> {{ info.name }}</h1>
+  <p class="summary">{{ info.part }} · {{ info.city }}, {{ info.country }}{% if info.hq_country != info.country %} (HQ {{ info.hq_country }}){% endif %} ·
+    {{ 'single source' if info.single_source else 'multiple sources' }} · run <span class="mono">{{ run_id }}</span></p>
+</div>
+
+{% if h.pending %}
+<div class="pending" role="note">
+  <h2 class="section-h">Waiting on a human</h2>
+  <ul>{% for e in h.pending %}<li><a class="mono" href="{{ url_for('index') }}#{{ e.event_id }}">{{ e.event_id }}</a>
+    {{ e.condition | replace('_', ' ') | lower }} ({{ e.as_of }}): {{ e.reason }}
+    {% if e.details.event_id %}This event still counts toward the score shown below until it is decided.{% endif %}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+{% if not days %}
+<p class="empty">No scored days for {{ info.supplier_id }} in run {{ run_id }}.</p>
+{% else %}
+{% set a = last.assessment %}
+<section aria-labelledby="now-h">
+  <h2 id="now-h" class="section-h">Latest, {{ last.as_of }}</h2>
+  {% if a %}
+  <dl class="facts">
+    <div><dt>Tier</dt><dd>{{ tier(a.tier) }}{% if a.carried_forward_from %} <span class="meta">carried from {{ a.carried_forward_from }}</span>{% endif %}</dd></div>
+    {% for cid in a.claim_ids if not cid.endswith('-risk_tier') %}
+    <div><dt>{{ cid.split(info.supplier_id + '-')[-1] | replace('_', ' ') }}</dt><dd>{{ claim(last.claims.get(cid)) }}</dd></div>
+    {% endfor %}
+    {% if last.prediction %}<div><dt>p late</dt><dd>{{ claim(last.claims.get(last.prediction.claim_id)) }}</dd></div>{% endif %}
+    <div><dt>Trend</dt><dd>{{ a.trend }}</dd></div>
+  </dl>
+  {% endif %}
+</section>
+
+<section aria-labelledby="chart-h">
+  <h2 id="chart-h" class="section-h">Over the replay</h2>
+  <div class="charts">
+    {% for c, name, top in [(score_chart, 'Risk score', '100'), (p_chart, 'Probability late', '1.0')] %}
+    <figure class="chart">
+      <figcaption>{{ name }} <span class="meta">({{ days | length }} days, scale 0 to {{ top }})</span></figcaption>
+      <svg viewBox="-4 -4 {{ c.width + 8 }} {{ c.height + 8 }}" role="img" aria-label="{{ name }} by day for {{ info.supplier_id }}">
+        <line class="axis" x1="0" y1="{{ c.height }}" x2="{{ c.width }}" y2="{{ c.height }}"></line>
+        <path class="line" d="{{ c.path }}"></path>
+        {% for d in c.dots %}<circle class="dot" cx="{{ d.x }}" cy="{{ d.y }}" r="2.5"><title>{{ d.day }}: {{ d.value }}</title></circle>{% endfor %}
+      </svg>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="days-h">
+  <h2 id="days-h" class="section-h">Day by day</h2>
+  <div class="scroll">
+  <table class="grid">
+    <thead><tr><th scope="col">Day</th><th scope="col">Tier</th><th scope="col">Score</th><th scope="col">p late</th><th scope="col">Driving events</th></tr></thead>
+    <tbody>
+    {% for d in days | reverse %}{% set a = d.assessment %}
+    <tr>
+      <td class="num"><a href="{{ url_for('day', run_id=run_id, as_of=d.as_of) }}">{{ d.as_of }}</a></td>
+      <td>{{ tier(a.tier if a else None) }}</td>
+      <td class="num">{% if a %}{{ claim(d.claims.get(claim_for(a, 'risk_score'))) }}{% endif %}</td>
+      <td class="num">{% if d.prediction %}{{ claim(d.claims.get(d.prediction.claim_id)) }}{% endif %}</td>
+      <td>{% for e in d.events %}<span class="mono">{{ e.event_id }}</span> {{ e.title | truncate(70) }}{% if not loop.last %}<br>{% endif %}{% else %}<span class="meta">none</span>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% if last.events %}
+<section aria-labelledby="ev-h">
+  <h2 id="ev-h" class="section-h">Events driving the latest score</h2>
+  <ul class="events">{% for e in last.events %}{{ event_row(e, last.status) }}{% endfor %}</ul>
+</section>
+{% endif %}
+{% endif %}
+
+<section aria-labelledby="dec-h">
+  <h2 id="dec-h" class="section-h">Analyst decisions</h2>
+  {% if not h.decisions %}<p class="empty">No decisions about {{ info.supplier_id }} in this run.</p>{% else %}
+  <ul class="plain">{% for e in h.decisions %}{% set r = e.resolution or {} %}
+    <li><span class="mono">{{ e.event_id }}</span> {{ e.as_of }} · {{ e.condition | replace('_', ' ') | lower }} · {{ label(r.decision or '') }} by {{ r.resolved_by }}{% if r.note %}: {{ r.note }}{% endif %}</li>
+  {% endfor %}</ul>{% endif %}
+</section>
+{% endblock %}

@@ -97,3 +97,47 @@ def test_fault_only_fires_on_first_pass(briefing_day):
     injected = {**briefing_day, "fault_injection": {"briefing.unsourced_number": True}}
     assert guardrails.untagged_numbers(briefing.run(injected)["brief"]["markdown"])
     assert not guardrails.untagged_numbers(briefing.run({**injected, "revision": 1})["brief"]["markdown"])
+
+
+def test_unchanged_send_back_retains_existing_provenance(briefing_day):
+    from src.agents import briefing
+
+    first = briefing.run(briefing_day)
+    revised = briefing.run(
+        {
+            **briefing_day,
+            "brief": first["brief"],
+            "provenance": {**briefing_day["provenance"], **first["provenance"]},
+            "revision": 1,
+        }
+    )
+
+    assert revised["brief"] == first["brief"]
+    assert revised["provenance"] == {}
+
+
+def test_send_back_refreshes_count_inputs_even_when_display_is_unchanged(briefing_day):
+    from src.agents import briefing
+
+    quiet_day = {
+        **briefing_day,
+        "quiet_day": True,
+        "previous": {"as_of": "2026-08-03", "assessments": {"S04": {"tier": "elevated"}}},
+    }
+    first = briefing.run(quiet_day)
+    revised = briefing.run(
+        {
+            **quiet_day,
+            "brief": first["brief"],
+            "previous": {**quiet_day["previous"], "assessments": {"S05": {"tier": "elevated"}}},
+            "provenance": {**quiet_day["provenance"], **first["provenance"]},
+            "revision": 1,
+        }
+    )
+
+    flagged = make_claim_id(DAY, "brief", "flagged_suppliers")
+    priority = make_claim_id(DAY, "brief", "priority_suppliers")
+    assert revised["brief"] == first["brief"]
+    assert revised["provenance"][flagged]["inputs"]["item_ids"] == ["S05"]
+    assert revised["provenance"][flagged]["revision"] == 1
+    assert priority not in revised["provenance"]

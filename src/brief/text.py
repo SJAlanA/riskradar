@@ -11,6 +11,15 @@ def marker(record: dict) -> str:
     return f"[[{format_value(record)}|{record['claim_id']}]]"
 
 
+def changed_claims(existing: dict, claims: dict) -> dict:
+    """Keep evidence updates and leave unchanged records in the graph state."""
+
+    def evidence(record: dict) -> dict:
+        return {key: value for key, value in record.items() if key not in {"at", "revision"}}
+
+    return {cid: record for cid, record in claims.items() if evidence(record) != evidence(existing.get(cid, {}))}
+
+
 def safe_text(text: str) -> bool:
     return not any(
         (

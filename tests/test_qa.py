@@ -97,3 +97,14 @@ def test_factual_count_uses_recorded_brief_claim():
     output = _ask("How many suppliers were flagged in the risk brief?")
     assert output["qa"]["claim_ids"] == [cid]
     assert output["provenance"][cid]["value"] == 2
+
+
+def test_unchanged_what_if_send_back_retains_existing_provenance():
+    from src.agents import qa
+
+    state = initial_state("test-qa", DAY, "qa", qa={"question": "What if S04 is delayed 3 weeks?"})
+    first = qa.run(state)
+    revised = qa.run({**state, "qa": first["qa"], "provenance": first["provenance"], "revision": 1})
+
+    assert revised["qa"] == first["qa"]
+    assert revised["provenance"] == {}

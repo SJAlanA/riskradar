@@ -25,10 +25,11 @@ def test_registry_merges_sources_without_looking_ahead():
 
 def test_recalling_an_event_does_not_refresh_its_last_seen_date():
     event = {"event_id": "E-test", "as_of": "2026-07-01", "citations": []}
-    memory.register_events("r", [event], "2026-07-01")
+    assert memory.register_events("r", [event], "2026-07-01") == {"E-test": "new"}
+    assert memory.register_events("r", [{**event, "revision": 1}], "2026-07-01") == {"E-test": "new"}
     recalled = memory.active_events("r", "2026-08-14")
     assert recalled
-    memory.register_events("r", recalled, "2026-08-14")
+    assert memory.register_events("r", recalled, "2026-08-14") == {"E-test": "seen"}
     assert memory.active_events("r", "2026-08-16") == []
 
 

@@ -85,6 +85,7 @@ def replay(arm: str, days: list[str]) -> list[dict]:
     graph = None
     if _day.graph_available():
         from langgraph.checkpoint.memory import InMemorySaver
+
         from src.graph import build_graph
 
         graph = build_graph(checkpointer=InMemorySaver())

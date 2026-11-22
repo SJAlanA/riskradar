@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 from src import guardrails, hitl, llm, memory
 from src.brief.render import output_dir
-from src.brief.text import marker, write_prose
+from src.brief.text import changed_claims, marker, write_prose
 from src.messages import handoff
 from src.provenance import direct_input_record, load_suppliers, make_claim_id, record, source_ref
 from src.security import redact_secrets, sanitize_for_prompt, scan_untrusted_text
@@ -223,6 +223,8 @@ def run(state: dict) -> dict:
         "refused": refused,
         "claim_ids": sorted({cid for _, cid in guardrails.claim_markers(answer)}),
     }
+    if state.get("revision", 0):
+        records = changed_claims(state.get("provenance") or {}, records)
     return {
         "qa": qa,
         "provenance": records,

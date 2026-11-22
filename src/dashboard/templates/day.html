@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import status, tier %}
+{% block title %}{{ s.as_of }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ s.as_of }} <span class="mono soft">{{ s.run_id }}</span></h1>
+  <p class="summary">{{ status(s.status) }}{% if s.quiet_day %} · quiet day{% endif %} · review passes {{ s.review_iterations }} ·
+    revision {{ s.revision }}{% if has_file %} · <a href="{{ url_for('brief_file', run_id=s.run_id, as_of=s.as_of) }}">brief.html</a>{% endif %}</p>
+</div>
+
+<div class="two">
+<section aria-labelledby="brief-h" class="brief">
+  <h2 id="brief-h" class="section-h">Brief</h2>
+  {% if s.status == 'escalated' %}
+  <p class="empty">Results withheld for this day. The reason is in the route trace and in audit.json.</p>
+  {% elif s.brief and s.brief.markdown %}
+  <div class="prose">{{ marked(s.brief.markdown, s) }}</div>
+  {% else %}
+  <p class="empty">No brief yet: the day has not reached the Briefing agent.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="route-h">
+  <h2 id="route-h" class="section-h">Route trace</h2>
+  <ol class="trace">
+    {% for m in s.handoffs if m.from_agent == 'orchestrator' %}
+    <li><span class="mono">{{ m.payload.step }}</span> {{ m.reason }}</li>
+    {% endfor %}
+  </ol>
+  <h3 class="sub-h">Nodes</h3>
+  <div class="scroll">
+  <table class="grid compact">
+    <thead><tr><th scope="col">Node</th><th scope="col">ms</th><th scope="col">Result</th></tr></thead>
+    <tbody>{% for n in s.node_log %}<tr><td class="mono">{{ n.node }}</td><td class="num">{{ n.ms }}</td><td>{{ 'ok' if n.ok else 'failed' }}</td></tr>{% endfor %}</tbody>
+  </table>
+  </div>
+  {% if s.errors %}<h3 class="sub-h">Errors</h3><ul>{% for e in s.errors %}<li><span class="mono">{{ e.node }}</span> {{ e.error }}</li>{% endfor %}</ul>{% endif %}
+</section>
+</div>
+{% endblock %}
