@@ -68,3 +68,23 @@ def test_previous_results_skips_unfinished_and_future_days():
     assert 0 < len(saved["summary"].split()) <= 150
     assert "Pending" not in saved["summary"] and "Future" not in saved["summary"]
     assert memory.previous_results("other", "2026-08-04") == {}
+
+
+def test_rolling_summary_collapses_repeated_headlines():
+    for day in ("2026-08-01", "2026-08-02", "2026-08-03"):
+        memory.save_day("r", day, {"status": "complete", "headline": "No suppliers at high or critical"})
+    summary = memory.previous_results("r", "2026-08-04")["summary"]
+    assert summary == "No suppliers at high or critical"
+
+
+def test_withheld_day_does_not_suppress_a_later_public_alert():
+    memory.record_alerts("r", {"S04": {"tier": "high"}}, "2026-08-01")
+    memory.save_day("r", "2026-08-01", {"status": "escalated"})
+    assert memory.should_alert("r", "S04", "high", "2026-08-02")
+
+
+def test_quarantined_event_is_kept_in_registry_but_never_recalled_by_intelligence():
+    event = {"event_id": "E-quarantine", "as_of": "2026-08-01", "quarantined": True}
+    memory.register_events("r", [event], "2026-08-01")
+    assert [e["event_id"] for e in memory.registry_events("r", "2026-08-02")] == ["E-quarantine"]
+    assert memory.active_events("r", "2026-08-02") == []

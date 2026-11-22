@@ -11,7 +11,7 @@ from pathlib import Path
 from langgraph.checkpoint.sqlite import SqliteSaver
 
 from src.provenance import load_config
-from src.state import Event, HITLEvent, merge_events
+from src.state import Event, HITLEvent, RiskRadarState, merge_events
 
 FINISHED = ("complete", "quiet")
 _SCHEMA = """
@@ -116,7 +116,7 @@ def active_events(run_id: str, as_of: str) -> list[Event]:
     return [
         {k: v for k, v in event.items() if k != "last_seen"}
         for event in registry_events(run_id, as_of)
-        if max(event["last_seen"], event.get("effective_date") or "") >= cutoff
+        if not event.get("quarantined") and max(event["last_seen"], event.get("effective_date") or "") >= cutoff
     ]
 
 
@@ -190,6 +190,8 @@ def save_day(run_id: str, as_of: str, results: dict) -> None:
     open_hitl = sum(h.get("status") == "open" for h in results.get("hitl") or [])
     now = datetime.now(UTC).isoformat(timespec="seconds")
     with _db(write=True) as conn:
+        if results["status"] == "escalated":
+            conn.execute("DELETE FROM alert_history WHERE run_id=? AND as_of=?", (run_id, as_of))
         conn.execute(
             "INSERT OR REPLACE INTO day_results VALUES (?, ?, ?, ?, ?, ?)",
             (run_id, as_of, results["status"], open_hitl, json.dumps(results), now),
@@ -214,7 +216,8 @@ def previous_results(run_id: str, as_of: str) -> dict:
         return {}
     latest = days[-1]
     cap = load_config()["context_strategy"]["summary_words"]
-    words = " / ".join(day["headline"] for day in days if day.get("headline")).split()
+    headlines = dict.fromkeys(day["headline"] for day in reversed(days) if day.get("headline"))
+    words = " / ".join(reversed(headlines)).split()
     return {
         "as_of": latest["as_of"],
         "assessments": latest.get("assessments") or {},
@@ -295,3 +298,35 @@ def log_tokens(
     return {"agent": agent, "as_of": as_of, "input_tokens": input_tokens, "output_tokens": output_tokens,
             "estimated": estimated, "strategy": strategy, "model": model, "prompt_version": prompt_version,
             "latency_ms": latency_ms, "fallback_reason": fallback_reason, "cost_usd": round(cost, 6)}  # fmt: skip
+
+
+def apply_context_strategy(messages: list, state: RiskRadarState, enabled: bool) -> list:
+    """Append bounded recall or the full pre-as-of transcript to the prompt messages."""
+    from src.security import sanitize_for_prompt
+
+    run_id, as_of = state["run_id"], state["as_of"]
+    config = load_config()["context_strategy"]
+    recalled = registry_events(run_id, as_of)
+    if enabled:
+        decisions = [d for d in lookup_decisions(run_id) if (d.get("as_of") or "") <= as_of]
+        max_decisions = config["max_decisions"]
+        recent = decisions[-max_decisions:] if max_decisions else []
+        inactive = {"dismissed", "quarantined"}
+        statuses = state.get("event_status") or {}
+        events = [
+            e
+            for e in sorted(recalled, key=lambda item: item["last_seen"], reverse=True)
+            if not e.get("quarantined") and statuses.get(e["event_id"], {}).get("status") not in inactive
+        ]
+        active_ids = {e["event_id"] for e in active_events(run_id, as_of)}
+        events = [e for e in events if e["event_id"] in active_ids][: config["max_open_events"]]
+        lines = ["Previous headlines: " + ((state.get("previous") or {}).get("summary") or "None.")]
+        lines.extend(f"{d['as_of']} {d['condition']} {d['subject']}: {d['decision']}" for d in recent)
+        lines.extend(
+            f"{e['event_id']} {e.get('category') or 'event'} {e.get('effective_date') or e['as_of']}" for e in events
+        )
+    else:
+        lines = [(day.get("brief") or {}).get("markdown") or "" for day in finished_days(run_id, as_of)]
+        lines.extend(json.dumps(e, ensure_ascii=False) for e in recalled if not e.get("quarantined"))
+    recall = "\n".join(lines)
+    return [*messages, {"role": "user", "content": sanitize_for_prompt(recall, max_chars=max(1, 6 * len(recall)))}]

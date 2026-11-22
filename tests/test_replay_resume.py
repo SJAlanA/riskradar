@@ -69,3 +69,38 @@ def test_pending_day_keeps_checkpoint_and_next_day_runs():
     assert [state["status"] for state in states] == ["awaiting_human", "complete"]
     assert run_replay("r", resume=True, graph=_replay_graph(pause_on=first)) == []
     assert "1 item waiting for review" in memory.resume_summary("r")
+
+
+def test_full_graph_replay_resume_keeps_outputs_and_finished_nodes(monkeypatch, tmp_path, capsys):
+    from pathlib import Path
+
+    graph_module = pytest.importorskip("src.graph")
+    from src.replay import run_replay
+    from src.state import initial_state
+
+    monkeypatch.setenv("RISKRADAR_OFFLINE", "1")
+    monkeypatch.setenv("RISK_TOOLS_INPROCESS", "1")
+    monkeypatch.setenv("RISKRADAR_OUTPUT_DIR", str(tmp_path / "outputs"))
+    first, second = replay_days()[:2]
+    graph = graph_module.build_graph(checkpointer=memory.get_checkpointer())
+    (published,) = run_replay("iris-crash", first, first, graph=graph)
+    earlier = Path(published["outputs"]["audit"])
+    original = earlier.read_bytes()
+    cfg = graph_module.day_config(f"iris-crash:{second}")
+    with pytest.raises(graph_module.SimulatedCrash):
+        graph.invoke(initial_state("iris-crash", second, fault_injection={"crash_before": "briefing"}), cfg)
+    crashed = graph.get_state(cfg).values
+    graph.update_state(cfg, {"fault_injection": {}})
+    graph.checkpointer.conn.close()
+
+    graph = graph_module.build_graph(checkpointer=memory.get_checkpointer())
+    try:
+        (finished,) = run_replay("iris-crash", first, second, resume=True, graph=graph)
+        nodes = finished["node_log"]
+        assert nodes[: len(crashed["node_log"])] == crashed["node_log"]
+        assert sum(row["node"] == "intel_aggregate" for row in nodes) == 1
+        assert finished["status"] in {"complete", "quiet"}
+        assert earlier.read_bytes() == original
+        assert "1 of 1 days done" in capsys.readouterr().out
+    finally:
+        graph.checkpointer.conn.close()
