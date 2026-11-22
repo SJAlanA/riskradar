@@ -107,7 +107,13 @@ _Alan to fill: 1-2 user stories, a success metric, open decisions._
 <!-- iris:start -->
 **Agent and focus area.** Briefing and Q&A agents; memory stores, replay resume and the context-window strategy.
 
-_Iris to fill: 1-2 user stories, a success metric, open decisions._
+**User stories.**
+- As a general manager, I can scan the daily brief for changes since the last finished day and open the evidence behind each number.
+- As a procurement analyst, I can ask how a specific supplier delay changes our exposure and trace the answer to the inputs and risk calculation. After a replay interruption, I can see what has finished and resume from the saved state.
+
+**Success metrics.** Every brief number resolves to a provenance record. An interrupted replay resumes without duplicating completed work or alerts. With selective recall enabled, daily input tokens stay within ±20% of the day-10 value through day 60, and the five sampled briefs retain the same claims and faithfulness as the full-context run.
+
+**Open decision.** Align the replay runner with the CLI. The Iris prompt specifies `hitl_mode`, and the current CLI branch passes `resolver` and `on_day`. Agree on the public call before integrating resume.
 <!-- iris:end -->
 
 ## Decision log
