@@ -1,0 +1,43 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	orchestrator(orchestrator)
+	intel_dispatch(intel_dispatch)
+	intel_one(intel_one)
+	intel_aggregate(intel_aggregate)
+	prediction(prediction)
+	branch_join(branch_join)
+	risk(risk)
+	briefing(briefing)
+	qa(qa)
+	review(review)
+	human_review(human_review)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> orchestrator;
+	branch_join --> orchestrator;
+	briefing --> orchestrator;
+	human_review --> orchestrator;
+	intel_aggregate --> branch_join;
+	intel_dispatch -.-> intel_one;
+	intel_one --> intel_aggregate;
+	orchestrator -.-> briefing;
+	orchestrator -.-> finalize;
+	orchestrator -.-> human_review;
+	orchestrator -.-> intel_dispatch;
+	orchestrator -.-> prediction;
+	orchestrator -.-> qa;
+	orchestrator -.-> review;
+	orchestrator -.-> risk;
+	prediction --> branch_join;
+	qa --> orchestrator;
+	review --> orchestrator;
+	risk --> orchestrator;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

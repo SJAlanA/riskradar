@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Ask{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Ask a question</h1>
+  <p class="summary">What-if and factual questions about the company's suppliers. Requests for advice are refused and logged.</p></div>
+
+<form class="ask" method="post" action="{{ url_for('ask') }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <div class="field">
+    <label for="question">Question</label>
+    <textarea id="question" name="question" rows="2" required>{{ form.get('question', '') }}</textarea>
+  </div>
+  <div class="field-row">
+    <div class="field"><label for="as_of">Replay day</label>
+      <select id="as_of" name="as_of">{% for d in days %}<option {% if d == form.get('as_of', days[20]) %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="run_id">Run</label>
+      <select id="run_id" name="run_id">{% for r in run_ids %}<option {% if r == form.get('run_id') %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></div>
+  </div>
+  <button type="submit" class="primary">Ask</button>
+</form>
+
+<section aria-labelledby="ex-h">
+  <h2 id="ex-h" class="section-h">Examples</h2>
+  <ul class="plain">{% for q in examples %}<li><a href="{{ url_for('ask', question=q) }}">{{ q }}</a></li>{% endfor %}</ul>
+</section>
+
+{% if answer %}{% set qa = answer.qa or {} %}
+<section aria-labelledby="ans-h" class="answer" role="status">
+  <h2 id="ans-h" class="section-h">Answer</h2>
+  <p class="meta">{{ qa.intent | replace('_', ' ') }} · {{ 'refused' if qa.refused else 'answered' }} · review {{ 'passed' if (answer.review or {}).passed else 'did not pass' }} · {{ answer.as_of }}</p>
+  <div class="prose">{{ marked(qa.answer or '', answer) }}</div>
+</section>
+{% endif %}
+{% endblock %}

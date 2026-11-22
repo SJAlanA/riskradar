@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Risk Radar{% endblock %} · Risk Radar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="{{ url_for('index') }}">Risk Radar</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="{{ url_for('index') }}" {% if page == 'queue' %}aria-current="page"{% endif %}>Review queue</a></li>
+          <li><a href="{{ url_for('runs') }}" {% if page == 'runs' %}aria-current="page"{% endif %}>Runs</a></li>
+          <li><a href="{{ url_for('suppliers') }}" {% if page == 'suppliers' %}aria-current="page"{% endif %}>Suppliers</a></li>
+          <li><a href="{{ url_for('ask') }}" {% if page == 'ask' %}aria-current="page"{% endif %}>Ask</a></li>
+        </ul>
+      </nav>
+      <p class="caveat">Decision support only. Fictional company data; real public archive.</p>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

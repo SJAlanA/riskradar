@@ -1,0 +1,873 @@
+{
+ "scenario_id": "scenario_5",
+ "description": "Review send-back: an unsourced number and a future-dated citation are caught and fixed within two revisions",
+ "runner": "graph",
+ "failures": [],
+ "days": [
+  {
+   "as_of": "2026-08-04",
+   "status": "complete",
+   "quiet_day": false,
+   "route_history": [
+    "fork",
+    "risk",
+    "briefing",
+    "review",
+    "fork",
+    "risk",
+    "briefing",
+    "review",
+    "finalize"
+   ],
+   "handoffs": [
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "day start; previous results from none; fork intelligence and prediction",
+     "payload": {
+      "step": "fork",
+      "next": [
+       "intel_dispatch",
+       "prediction"
+      ],
+      "seen": 1
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "news: field evidence and counts",
+     "payload": {
+      "source": "news",
+      "as_of": "2026-08-04",
+      "stats": {
+       "items": 0,
+       "quarantined": 0,
+       "in": 0,
+       "out": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "federal_register: field evidence and counts",
+     "payload": {
+      "source": "federal_register",
+      "as_of": "2026-08-04",
+      "stats": {
+       "items": 22,
+       "quarantined": 0,
+       "in": 22,
+       "out": 8
+      },
+      "evidence": [
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Tariff",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CA",
+        "quote": "Canada",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CN",
+        "quote": "China",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "IN",
+        "quote": "India",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "KR",
+        "quote": "South Korea",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "MX",
+        "quote": "Mexico",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "hs_codes",
+        "value": "841221",
+        "quote": "subheadings 8412.21.00",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "hs_codes",
+        "value": "841290",
+        "quote": "8412.90.90",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Tariff",
+        "ref_id": "FR-2026-15722",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Duty",
+        "ref_id": "FR-2026-15742",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CN",
+        "quote": "China",
+        "ref_id": "FR-2026-15742",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Duty",
+        "ref_id": "FR-2026-15742",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Tariff",
+        "ref_id": "FR-2026-15745",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CA",
+        "quote": "Canada",
+        "ref_id": "FR-2026-15745",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "hs_codes",
+        "value": "070951",
+        "quote": "subheading 0709.51.01",
+        "ref_id": "FR-2026-15745",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Tariff",
+        "ref_id": "FR-2026-15745",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Duty",
+        "ref_id": "FR-2026-15747",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CN",
+        "quote": "China",
+        "ref_id": "FR-2026-15747",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Duty",
+        "ref_id": "FR-2026-15747",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Duty",
+        "ref_id": "FR-2026-15748",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CN",
+        "quote": "China",
+        "ref_id": "FR-2026-15748",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Duty",
+        "ref_id": "FR-2026-15748",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Duty",
+        "ref_id": "FR-2026-15749",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "CN",
+        "quote": "China",
+        "ref_id": "FR-2026-15749",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Duty",
+        "ref_id": "FR-2026-15749",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Duty",
+        "ref_id": "FR-2026-15802",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "KR",
+        "quote": "Korea",
+        "ref_id": "FR-2026-15802",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Duty",
+        "ref_id": "FR-2026-15802",
+        "kept": true,
+        "reason": null
+       }
+      ],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "sanctions: field evidence and counts",
+     "payload": {
+      "source": "sanctions",
+      "as_of": "2026-08-04",
+      "stats": {
+       "entries": 12014,
+       "possible_matches": 0
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "weather: field evidence and counts",
+     "payload": {
+      "source": "weather",
+      "as_of": "2026-08-04",
+      "stats": {
+       "rows": 60
+      },
+      "evidence": [],
+      "rerun": false
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "4 events (4 count toward risk), 4 supplier matches",
+     "payload": {
+      "events": 4,
+      "counting": 4,
+      "matches": 4,
+      "new": 4,
+      "hitl": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "not quiet (no previous assessments for all suppliers); score suppliers",
+     "payload": {
+      "step": "risk",
+      "next": "risk",
+      "seen": 7
+     }
+    },
+    {
+     "from_agent": "risk",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "suppliers scored",
+     "payload": {
+      "scored": [
+       "S01",
+       "S02",
+       "S03",
+       "S04",
+       "S05",
+       "S06",
+       "S07",
+       "S08",
+       "S09",
+       "S10",
+       "S11",
+       "S12",
+       "S13",
+       "S14",
+       "S15",
+       "S16",
+       "S17",
+       "S18",
+       "S19",
+       "S20"
+      ],
+      "critical": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "suppliers scored; write the brief",
+     "payload": {
+      "step": "briefing",
+      "next": "briefing",
+      "seen": 9
+     }
+    },
+    {
+     "from_agent": "briefing",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "brief written",
+     "payload": {}
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "briefing done; review it",
+     "payload": {
+      "step": "review",
+      "next": "review",
+      "seen": 11
+     }
+    },
+    {
+     "from_agent": "review",
+     "to_agent": "intelligence",
+     "kind": "send_back",
+     "reason": "review found 1 issue(s): look_ahead",
+     "payload": {
+      "issue_codes": [
+       "look_ahead"
+      ],
+      "targets": [
+       "E-02dabfb6"
+      ],
+      "updates": {}
+     }
+    },
+    {
+     "from_agent": "review",
+     "to_agent": "risk",
+     "kind": "send_back",
+     "reason": "review found 3 issue(s): look_ahead",
+     "payload": {
+      "issue_codes": [
+       "look_ahead"
+      ],
+      "targets": [
+       "C-2026-08-04-S11-revenue_at_risk",
+       "C-2026-08-04-S11-risk_score",
+       "C-2026-08-04-S11-risk_tier"
+      ],
+      "updates": {}
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "review sent intelligence back (look_ahead); re-run the fork",
+     "payload": {
+      "step": "fork",
+      "next": [
+       "intel_dispatch",
+       "prediction"
+      ],
+      "seen": 14,
+      "send_back": {
+       "agent": "intelligence",
+       "codes": [
+        "look_ahead"
+       ],
+       "hash": "dc81dfaa6f25",
+       "from": [
+        "review"
+       ]
+      }
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "news: field evidence and counts",
+     "payload": {
+      "source": "news",
+      "as_of": "2026-08-04",
+      "stats": {
+       "items": 0,
+       "quarantined": 0,
+       "in": 0,
+       "out": 0
+      },
+      "evidence": [],
+      "rerun": true
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "federal_register: field evidence and counts",
+     "payload": {
+      "source": "federal_register",
+      "as_of": "2026-08-04",
+      "stats": {
+       "items": 1,
+       "quarantined": 0,
+       "in": 1,
+       "out": 1
+      },
+      "evidence": [
+       {
+        "field": "category",
+        "value": "tariff",
+        "quote": "Duty",
+        "ref_id": "FR-2026-15802",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "countries",
+        "value": "KR",
+        "quote": "Korea",
+        "ref_id": "FR-2026-15802",
+        "kept": true,
+        "reason": null
+       },
+       {
+        "field": "severity",
+        "value": 3,
+        "quote": "Duty",
+        "ref_id": "FR-2026-15802",
+        "kept": true,
+        "reason": null
+       }
+      ],
+      "rerun": true
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "sanctions: field evidence and counts",
+     "payload": {
+      "source": "sanctions",
+      "as_of": "2026-08-04",
+      "stats": {
+       "entries": 12014,
+       "possible_matches": 0
+      },
+      "evidence": [],
+      "rerun": true
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "review",
+     "kind": "info",
+     "reason": "weather: field evidence and counts",
+     "payload": {
+      "source": "weather",
+      "as_of": "2026-08-04",
+      "stats": {
+       "rows": 60
+      },
+      "evidence": [],
+      "rerun": true
+     }
+    },
+    {
+     "from_agent": "intelligence",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "4 events (4 count toward risk), 4 supplier matches",
+     "payload": {
+      "events": 4,
+      "counting": 4,
+      "matches": 4,
+      "new": 4,
+      "hitl": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "not quiet (no previous assessments for all suppliers); score suppliers",
+     "payload": {
+      "step": "risk",
+      "next": "risk",
+      "seen": 20
+     }
+    },
+    {
+     "from_agent": "risk",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "suppliers scored",
+     "payload": {
+      "scored": [
+       "S01",
+       "S02",
+       "S03",
+       "S04",
+       "S05",
+       "S06",
+       "S07",
+       "S08",
+       "S09",
+       "S10",
+       "S11",
+       "S12",
+       "S13",
+       "S14",
+       "S15",
+       "S16",
+       "S17",
+       "S18",
+       "S19",
+       "S20"
+      ],
+      "critical": []
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "suppliers scored; write the brief",
+     "payload": {
+      "step": "briefing",
+      "next": "briefing",
+      "seen": 22
+     }
+    },
+    {
+     "from_agent": "briefing",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "brief written",
+     "payload": {}
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "briefing done; review it",
+     "payload": {
+      "step": "review",
+      "next": "review",
+      "seen": 24
+     }
+    },
+    {
+     "from_agent": "review",
+     "to_agent": "orchestrator",
+     "kind": "handoff",
+     "reason": "review passed",
+     "payload": {
+      "iteration": 2
+     }
+    },
+    {
+     "from_agent": "orchestrator",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "review passed on pass 2",
+     "payload": {
+      "step": "finalize",
+      "next": "finalize",
+      "seen": 26
+     }
+    },
+    {
+     "from_agent": "finalize",
+     "to_agent": "orchestrator",
+     "kind": "info",
+     "reason": "day ended complete",
+     "payload": {}
+    }
+   ],
+   "hitl": [],
+   "node_log": [
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "intel_dispatch",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "prediction",
+     "as_of": "2026-08-04",
+     "ms": 236,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 2,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 170,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 2422,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 2450,
+     "ok": true
+    },
+    {
+     "node": "intel_aggregate",
+     "as_of": "2026-08-04",
+     "ms": 2,
+     "ok": true
+    },
+    {
+     "node": "branch_join",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "risk",
+     "as_of": "2026-08-04",
+     "ms": 8,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "briefing",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "review",
+     "as_of": "2026-08-04",
+     "ms": 9,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "intel_dispatch",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "prediction",
+     "as_of": "2026-08-04",
+     "ms": 326,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 2,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 12,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 2349,
+     "ok": true
+    },
+    {
+     "node": "intel_one",
+     "as_of": "2026-08-04",
+     "ms": 2377,
+     "ok": true
+    },
+    {
+     "node": "intel_aggregate",
+     "as_of": "2026-08-04",
+     "ms": 1,
+     "ok": true
+    },
+    {
+     "node": "branch_join",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "risk",
+     "as_of": "2026-08-04",
+     "ms": 9,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "briefing",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "review",
+     "as_of": "2026-08-04",
+     "ms": 9,
+     "ok": true
+    },
+    {
+     "node": "orchestrator",
+     "as_of": "2026-08-04",
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "node": "finalize",
+     "as_of": "2026-08-04",
+     "ms": 6,
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "review_iterations": 2,
+   "revision": 1
+  }
+ ]
+}
