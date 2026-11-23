@@ -1,7 +1,7 @@
 {
   "scenario_id": "scenario_3",
   "description": "Critical risk on a single-source supplier goes to a human, who approves; the decision is remembered",
-  "as_of": "2026-08-12",
+  "as_of": "2026-08-05",
   "mode": "daily",
   "qa_question": null,
   "include_planted": false,
@@ -32,7 +32,7 @@
     "route_excludes": []
   },
   "followup": {
-    "as_of": "2026-08-13",
+    "as_of": "2026-08-06",
     "expected": {
       "hitl_not_raised": [
         "CRITICAL_RISK"
@@ -41,7 +41,8 @@
   },
   "requires": [
     "news_archive",
-    "disruptions"
+    "disruptions",
+    "critical_day"
   ],
-  "notes": "D1 (S04, Houston weather) is meant to hit on 2026-08-12. That date is a placeholder until scripts/pick_disruptions.py writes data/scenarios/disruptions.json from the news archive and the delivery-history model is retrained on it; with news alone S04 stays low (score 16 on 2026-08-12), so the test skips until both exist. After picking, set as_of to D1's hit_date. The followup holds only while S04's score stays in the same 5-point band (evidence key critical:S04:<score // 5>)."
+  "notes": "D1 (S04, Houston weather) hits on 2026-08-05 in data/scenarios/disruptions.json. The scenario needs a day on which a single-source supplier reaches tier critical, and the committed data has none: across the 60 replay days (news on, fresh state) the highest score is S09 at 60 (high) on 2026-08-18, and S04 is low on its hit day. The runner's critical_day requirement checks this and skips with the measured score until the data or the model produce a critical day. CRITICAL_RISK itself is exercised on the fixture day in tests/test_risk_agent.py (S04 scores 85). The followup holds only while S04's score stays in the same 5-point band (evidence key critical:S04:<score // 5>)."
 }

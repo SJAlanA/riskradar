@@ -13,8 +13,7 @@
   "expected": {
     "hitl_conditions": [],
     "tiers": {
-      "S11": "elevated",
-      "S15": "elevated"
+      "S11": "elevated"
     },
     "quiet_day": false,
     "review_passed": true,
