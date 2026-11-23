@@ -53,3 +53,18 @@ Replay AUC went from 0.52 to 0.67, and false alarms dropped from 27 to 6 per 100
 Weather improves ranking (AUC 0.669 → 0.691) at an honest operating point. The two weather disruptions (D1, D2) are not caught yet because their dates are still provisional (no `disruptions.json` until the GDELT news is fetched), so they don't line up with real storms; rerun `make backtest` once it lands.
 
 **Old behaviour runnable:** `python -c "import src.ml.train as t; t.FA_BUDGET_PER_100 = float('inf'); t.train()"` then `python -m evals.devops.backtest_eval` reproduces the best-F1 row.
+
+## 3. The real disruption schedule: one planted disruption never hit
+
+**What failed.** With `data/scenarios/disruptions.json` committed (picked by `scripts/pick_disruptions.py` from the real archive), regenerating the history failed `tests/test_synthetic.py::test_disruptions_make_deliveries_late_and_normal_periods_mostly_are_not` with `AssertionError: D5`. D5 (S08, Chennai, logistics) lasts 10 days, and S08 had exactly one delivery due in it (PO-S08-0073, due 2026-07-22). The generator makes a delivery in a disruption late with probability 0.85, and that one landed in the 15 %: it arrived a day early, so the planted disruption never happened in the data.
+
+**What changed.** `data/generate_synthetic.py`: the delivery due in a disruption's first week (`ORDER_CYCLE_DAYS`) is always late; later deliveries keep the 0.85 rate. The random stream is drawn the same way, so only that rule changes the output. Blips are unaffected.
+
+**After** (seed 7, real schedule, retrained):
+
+| | Replay AUC | Brier | Threshold | Precision / recall | Early (of 6) | False alarms / 100 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Model | 0.783 | 0.118 | 0.421 | 0.63 / 0.39 | 2 (D4, D6) | 3.8 |
+| Baseline | 0.672 | 0.137 | 0.583 | 0.42 / 0.04 | 0 | 0.9 |
+
+Before the fix, on the same schedule: model AUC 0.778, 1 of 6 early. The real schedule also exposed a limit of the picker: it takes the earliest matching archive item, so D2, D3 and D5 hit on 2026-07-15/16, the first two days of the window, and no 14-28 day warning is possible for them inside the replay. The early-warning count is out of 6, but only D1, D4 and D6 can be caught in time.
