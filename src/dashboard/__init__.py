@@ -208,6 +208,11 @@ def create_app(graph=None) -> Flask:
         return render_template("ask.html", run_ids=run_ids or ["replay"], days=days, examples=EXAMPLE_QUESTIONS,
                                answer=answer, error=error, form=form, csrf=app.config["CSRF"], page="ask")  # fmt: skip
 
+    @app.get("/favicon.ico")
+    def favicon():
+        """Browsers ask for /favicon.ico before reading the page's icon links."""
+        return redirect(url_for("static", filename="favicon-32.png"), code=301)
+
     @app.errorhandler(404)
     def not_found(_exc):
         return render_template("message.html", title="Not found", text="There is nothing at this address.",
