@@ -3,11 +3,11 @@
 {% block title %}{{ info.supplier_id }}{% endblock %}
 {% block content %}
 {% set days = h.days %}{% set last = days[-1] if days else None %}
-<div class="page-head">
-  <h1><span class="mono">{{ info.supplier_id }}</span> {{ info.name }}</h1>
+<header class="page-head"><div>
+  <h1><span class="mono id">{{ info.supplier_id }}</span> {{ info.name }}</h1>
   <p class="summary">{{ info.part }} · {{ info.city }}, {{ info.country }}{% if info.hq_country != info.country %} (HQ {{ info.hq_country }}){% endif %} ·
     {{ 'single source' if info.single_source else 'multiple sources' }} · run <span class="mono">{{ run_id }}</span></p>
-</div>
+</div></header>
 
 {% if h.pending %}
 <div class="pending" role="note">
@@ -25,7 +25,7 @@
 <section aria-labelledby="now-h">
   <h2 id="now-h" class="section-h">Latest, {{ last.as_of }}</h2>
   {% if a %}
-  <dl class="facts">
+  <dl class="facts boxed">
     <div><dt>Tier</dt><dd>{{ tier(a.tier) }}{% if a.carried_forward_from %} <span class="meta">carried from {{ a.carried_forward_from }}</span>{% endif %}</dd></div>
     {% for cid in a.claim_ids if not cid.endswith('-risk_tier') %}
     <div><dt>{{ cid.split(info.supplier_id + '-')[-1] | replace('_', ' ') }}</dt><dd>{{ claim(last.claims.get(cid)) }}</dd></div>
@@ -54,8 +54,8 @@
 
 <section aria-labelledby="days-h">
   <h2 id="days-h" class="section-h">Day by day</h2>
-  <div class="scroll">
-  <table class="grid">
+  <div class="scroll tall boxed">
+  <table class="grid compact">
     <thead><tr><th scope="col">Day</th><th scope="col">Tier</th><th scope="col">Score</th><th scope="col">p late</th><th scope="col">Driving events</th></tr></thead>
     <tbody>
     {% for d in days | reverse %}{% set a = d.assessment %}
@@ -75,7 +75,7 @@
 {% if last.events %}
 <section aria-labelledby="ev-h">
   <h2 id="ev-h" class="section-h">Events driving the latest score</h2>
-  <ul class="events">{% for e in last.events %}{{ event_row(e, last.status) }}{% endfor %}</ul>
+  <ul class="events boxed card-pad">{% for e in last.events %}{{ event_row(e, last.status) }}{% endfor %}</ul>
 </section>
 {% endif %}
 {% endif %}

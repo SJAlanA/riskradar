@@ -78,14 +78,14 @@ class Controls(HTMLParser):
 
 
 def test_queue_lists_open_events_with_decision_help(client):
-    page = client.get("/").get_data(as_text=True)
+    page = client.get("/queue").get_data(as_text=True)
     assert "Sanctions match" in page and "blocks the day" in page
     assert hitl.DECISION_HELP["SANCTIONS_MATCH"]["dismiss"] in page
     assert "Resolve" in page
 
 
 def test_resolve_resumes_the_day_and_lists_the_decision(client, graph):
-    form = sanctions_form(client.get("/").get_data(as_text=True))
+    form = sanctions_form(client.get("/queue").get_data(as_text=True))
     resp = client.post(
         "/resolve", data={**form, "decision": "dismiss", "note": "Different entity", "resolved_by": "ana"}
     )
@@ -107,14 +107,14 @@ def test_resolve_resumes_the_day_and_lists_the_decision(client, graph):
     ],
 )
 def test_invalid_resolutions_show_an_error_and_keep_the_day_paused(client, graph, extra, message):
-    form = sanctions_form(client.get("/").get_data(as_text=True))
+    form = sanctions_form(client.get("/queue").get_data(as_text=True))
     resp = client.post("/resolve", data={**form, **extra})
     assert resp.status_code == 400 and message in resp.get_data(as_text=True)
     assert graph.get_state({"configurable": {"thread_id": f"dash:{SANCTIONS_DAY}"}}).next
 
 
 def test_a_post_without_the_page_token_is_refused(client):
-    form = sanctions_form(client.get("/").get_data(as_text=True))
+    form = sanctions_form(client.get("/queue").get_data(as_text=True))
     resp = client.post(
         "/resolve", data={**form, "csrf": "forged", "decision": "approve", "note": "n", "resolved_by": "a"}
     )
@@ -122,7 +122,7 @@ def test_a_post_without_the_page_token_is_refused(client):
 
 
 def test_archive_html_is_escaped_and_bad_links_are_dropped(client):
-    page = client.get("/").get_data(as_text=True)
+    page = client.get("/queue").get_data(as_text=True)
     assert INJECTED not in page and "<script>alert" not in page and "onerror=alert(1)>" not in page
     assert "&lt;script&gt;" in page
     assert 'href="javascript:' not in page
@@ -130,13 +130,21 @@ def test_archive_html_is_escaped_and_bad_links_are_dropped(client):
     assert "<script>alert" not in day
 
 
-@pytest.mark.parametrize("path", ["/", "/ask", "/suppliers"])
+@pytest.mark.parametrize("path", ["/queue", "/ask", "/suppliers"])
 def test_every_form_control_has_a_label(client, path):
     parser = Controls()
     parser.feed(client.get(path).get_data(as_text=True))
     assert parser.controls, path
     assert None not in parser.controls
     assert set(parser.controls) <= parser.labelled
+
+
+def test_overview_shows_the_run_open_reviews_and_ranked_suppliers(client):
+    page = client.get("/").get_data(as_text=True)
+    assert "Overview" in page and "Needs a decision" in page and "Sanctions match" in page
+    assert re.search(r"Supplier risk, 2026-\d\d-\d\d", page) and "Tier mix" in page and 'class="prov"' in page
+    assert INJECTED not in page and "<script>alert" not in page
+    assert 'href="/queue#H-' in page
 
 
 def test_runs_day_supplier_and_brief_pages(client):

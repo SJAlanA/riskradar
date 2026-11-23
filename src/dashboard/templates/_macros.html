@@ -1,9 +1,27 @@
 {% macro tier(name) -%}
-<span class="tier tier-{{ name or 'none' }}">{{ name or 'not scored' }}</span>
+<span class="tier tier-{{ name or 'none' }}"><span class="dot" aria-hidden="true"></span>{{ name or 'not scored' }}</span>
 {%- endmacro %}
 
 {% macro status(name) -%}
-<span class="status status-{{ name }}">{{ (name or 'unknown') | replace('_', ' ') }}</span>
+<span class="status status-{{ name }}"><span class="dot" aria-hidden="true"></span>{{ (name or 'unknown') | replace('_', ' ') }}</span>
+{%- endmacro %}
+
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+{%- if name == 'overview' %}<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+{%- elif name == 'queue' %}<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+{%- elif name == 'suppliers' %}<path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+{%- elif name == 'runs' %}<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+{%- elif name == 'ask' %}<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+{%- endif %}</svg>
+{%- endmacro %}
+
+{% macro spark(c, label) -%}
+{% if c.dots | length > 1 %}
+<svg class="spark" viewBox="-2 -2 {{ c.width + 4 }} {{ c.height + 4 }}" width="{{ c.width + 4 }}" height="{{ c.height + 4 }}" role="img" aria-label="{{ label }}">
+  <path d="{{ c.path }}"></path>{% set d = c.dots[-1] %}<circle cx="{{ d.x }}" cy="{{ d.y }}" r="2"></circle>
+</svg>
+{% else %}<span class="meta">one day</span>{% endif %}
 {%- endmacro %}
 
 {% macro claim(rec) -%}

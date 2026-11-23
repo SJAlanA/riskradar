@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tier, status, claim, spark %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+{% set day = o.latest.as_of if o.latest else None %}
+<header class="page-head">
+  <div>
+    <h1>Overview</h1>
+    <p class="summary">{% if day %}{{ run_label(o.run_id) }} · {{ o.days_scored }} days scored, {{ o.first_day }} to {{ day }} ·
+      latest brief <a href="{{ url_for('day', run_id=o.run_id, as_of=day) }}">{{ day }}</a>{% else %}No scored days in this run yet.{% endif %}</p>
+  </div>
+  {% if run_ids | length > 1 %}
+  <form class="inline-form" method="get" action="{{ url_for('overview') }}">
+    <label for="run">Run</label>
+    <select id="run" name="run">{% for r in run_ids %}<option value="{{ r }}" {% if r == run_id %}selected{% endif %}>{{ run_label(r) }}</option>{% endfor %}</select>
+    <button type="submit">Show</button>
+  </form>
+  {% endif %}
+</header>
+
+{% if scenario %}
+<section class="panel scenario-run" aria-labelledby="scn-h">
+  <div class="panel-head"><h2 id="scn-h">Scenario {{ scenario.number }} · {{ scenario.title }}</h2></div>
+  <div class="pad">
+    <p>{{ scenario.short }}</p>
+    {% if ran == scenario.scenario_id %}<p class="notice" role="status">Scenario ran. Cases it raised are in the review queue.</p>{% endif %}
+    {% if scenario.unmet %}
+    <p class="empty">Needs data not in this checkout: {{ scenario.unmet | join(', ') }}.</p>
+    {% else %}
+    <form method="post" action="{{ url_for('run_scenario') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="run_id" value="{{ scenario.run_id }}">
+      <button type="submit" class="primary">{{ 'Run again' if day else 'Run scenario' }}</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if not day %}
+{% if not scenario %}
+<p class="empty">Nothing has been scored yet. Run <code>python run.py --replay</code> or <code>python run.py --demo</code>, then reload.</p>
+{% elif scenario.mode == 'qa' %}
+<p class="empty">This scenario asks a question rather than scoring a day; running it opens the answer.</p>
+{% endif %}
+{% else %}
+{% set flagged = o.tiers.elevated + o.tiers.high + o.tiers.critical %}
+<dl class="strip">
+  <div><dt>Suppliers scored</dt><dd>{{ o.rows | length }}</dd></div>
+  <div><dt>Elevated or above</dt><dd>{{ flagged }}</dd></div>
+  <div><dt>Single source, flagged</dt><dd>{{ o.single_source_flagged }}</dd></div>
+  <div><dt>Open reviews</dt><dd>{% if o.open %}<a href="{{ url_for('index') }}">{{ o.open | length }}</a>{% else %}0{% endif %}</dd></div>
+  <div><dt>Events matched today</dt><dd>{{ o.events | length }}</dd></div>
+</dl>
+
+<div class="ov">
+  <div class="ov-main">
+    <section class="panel" aria-labelledby="attn-h">
+      <div class="panel-head"><h2 id="attn-h">Needs a decision</h2>
+        {% if o.open %}<a class="panel-link" href="{{ url_for('index') }}">Open review queue</a>{% endif %}</div>
+      {% if not o.open %}
+      <p class="empty pad">Nothing is waiting on a human. Every raised case has been decided.</p>
+      {% else %}
+      <ul class="rows">
+        {% for item in o.open[:5] %}{% set e = item.event %}
+        <li class="row-attn">
+          <span class="sev {{ 'sev-block' if e.blocking else 'sev-info' }}">{{ 'Blocking' if e.blocking else 'Open' }}</span>
+          <div class="attn-body">
+            <p class="attn-title">{{ e.condition | replace('_', ' ') | lower | capitalize }} · <span class="mono">{{ e.subject }}</span></p>
+            <p class="meta clamp">{{ e.reason }}</p>
+          </div>
+          <span class="meta num">{{ e.as_of }}</span>
+          <a class="row-act" href="{{ url_for('index') }}#{{ e.event_id }}">Review</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if o.open | length > 5 %}<p class="meta pad">{{ o.open | length - 5 }} more in the queue.</p>{% endif %}
+      {% endif %}
+    </section>
+
+  </div>
+
+  <div class="ov-side">
+    <section class="panel" aria-labelledby="mix-h">
+      <div class="panel-head"><h2 id="mix-h">Tier mix</h2></div>
+      <div class="pad">
+        {% set total = o.rows | length or 1 %}{% set ns = namespace(x=0) %}
+        <svg class="mix" viewBox="0 0 100 6" preserveAspectRatio="none" role="img"
+          aria-label="{% for t in tiers %}{{ o.tiers[t] }} {{ t }}{% if not loop.last %}, {% endif %}{% endfor %}">
+          {% for t in tiers %}{% set w = o.tiers[t] / total * 100 %}{% if w %}<rect class="mix-{{ t }}" x="{{ ns.x }}" y="0" width="{{ w }}" height="6"></rect>{% endif %}{% set ns.x = ns.x + w %}{% endfor %}
+        </svg>
+        <ul class="legend">
+          {% for t in tiers %}<li>{{ tier(t) }}<span class="num">{{ o.tiers[t] }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="panel" aria-labelledby="days-h">
+      <div class="panel-head"><h2 id="days-h">Recent days</h2><a class="panel-link" href="{{ url_for('runs') }}">All runs</a></div>
+      <table class="grid flat">
+        <caption class="sr">Most recent days in run {{ o.run_id }}</caption>
+        <thead><tr><th scope="col">Day</th><th scope="col">Status</th><th scope="col" class="r">Open</th></tr></thead>
+        <tbody>{% for d in o.recent %}<tr><td class="num"><a href="{{ url_for('day', run_id=d.run_id, as_of=d.as_of) }}">{{ d.as_of }}</a></td>
+          <td>{{ status(d.status) }}</td><td class="r num">{{ d.open_hitl or 0 }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+<section class="panel" aria-labelledby="sup-h">
+      <div class="panel-head"><h2 id="sup-h">Supplier risk, {{ day }}</h2>
+        <a class="panel-link" href="{{ url_for('suppliers', run=o.run_id) }}">All {{ o.rows | length }} suppliers</a></div>
+      <div class="scroll">
+      <table class="grid">
+        <caption class="sr">Suppliers ranked by risk score on {{ day }}</caption>
+        <thead><tr><th scope="col">Supplier</th><th scope="col">Tier</th><th scope="col" class="r">Score</th>
+          <th scope="col">Last 30 days</th><th scope="col" class="r">Days of cover</th><th scope="col" class="r">Revenue at risk</th>
+          <th scope="col">Driving event</th></tr></thead>
+        <tbody>
+        {% for r in o.rows[:10] %}{% set sup = r.supplier %}
+        <tr>
+          <td><a class="sup" href="{{ url_for('supplier', supplier_id=sup.supplier_id, run=o.run_id) }}"><span class="mono id">{{ sup.supplier_id }}</span> {{ sup.name }}</a>
+            <span class="meta block">{{ sup.part }} · {{ sup.city }}, {{ sup.country }}{% if sup.single_source %} · <strong class="ss">single source</strong>{% endif %}</span></td>
+          <td>{{ tier(r.a.tier) }}</td>
+          <td class="r">{{ claim(r.score) }}</td>
+          <td>{{ spark(r.spark, 'Risk score for ' ~ sup.supplier_id ~ ', trend ' ~ r.a.trend) }}</td>
+          <td class="r">{{ claim(r.cover) }}</td>
+          <td class="r">{{ claim(r.revenue) }}</td>
+          <td class="driver">{% if r.driver %}<span class="clamp">{{ r.driver.title }}</span>{% if r.more_drivers %}<span class="meta"> +{{ r.more_drivers }} more</span>{% endif %}{% else %}<span class="meta">none</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+<section class="panel" aria-labelledby="ev-h">
+  <div class="panel-head"><h2 id="ev-h">Events matched to suppliers on {{ day }}</h2>
+    <a class="panel-link" href="{{ url_for('day', run_id=o.run_id, as_of=day) }}">Day view and brief</a></div>
+  {% if not o.events %}<p class="empty pad">No events matched a supplier that day.</p>{% else %}
+  <div class="scroll">
+  <table class="grid">
+    <caption class="sr">Events matched to suppliers on {{ day }}, most severe first</caption>
+    <thead><tr><th scope="col">Event</th><th scope="col">Category</th><th scope="col" class="r">Severity</th>
+      <th scope="col">Sources</th><th scope="col">Suppliers</th></tr></thead>
+    <tbody>
+    {% for x in o.events[:8] %}{% set e = x.event %}
+    <tr>
+      <td class="ev"><span class="clamp">{{ e.title }}</span><span class="meta block mono">{{ e.event_id }}</span></td>
+      <td class="nowrap">{{ e.category | replace('_', ' ') | capitalize }}</td>
+      <td class="r num">{{ e.severity }}</td>
+      <td class="nowrap">{{ 'Verified' if e.verified else 'Single source' }} · {{ e.citations | length }}</td>
+      <td class="mono nowrap">{{ x.suppliers | join(' ') }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if o.events | length > 8 %}<p class="meta pad foot">{{ o.events | length - 8 }} more in the <a href="{{ url_for('day', run_id=o.run_id, as_of=day) }}">day view</a>.</p>{% endif %}
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,7 +1,7 @@
 """Risk Radar dashboard (contract O3): Flask, server-rendered, offline, no JS build step. Owner: Ishitha.
 
-``python -m src.dashboard`` serves http://localhost:8000. Pages: the review queue (primary), run history,
-suppliers, briefs and questions. Resolve resumes the paused day with ``Command(resume=...)`` through
+``python -m src.dashboard`` serves http://localhost:8000. Pages: the overview (home), the review queue,
+run history, suppliers, briefs and questions. Resolve resumes the paused day with ``Command(resume=...)`` through
 ``src.graph.resolve``, the same payload as ``run.py --resolve``.
 """
 
@@ -38,10 +38,16 @@ def create_app(graph=None) -> Flask:
         tiers=TIER_CHOICES,
         fmt=format_value,
         claim_for=data.claim_for,
+        run_label=data.run_label,
     )
 
     def g():
         return app.config["GRAPH"]
+
+    @app.context_processor
+    def shell():
+        """The sidebar's open-review count, on every page."""
+        return {"open_count": len(data.queue(g())["open"])}
 
     @app.after_request
     def headers(resp):
@@ -55,13 +61,52 @@ def create_app(graph=None) -> Flask:
 
     def queue_page(errors: dict | None = None, form=None, resumed: dict | None = None):
         q = data.queue(g())
-        for item in q["open"]:
-            item["evidence"] = data.evidence(item)
-            item["options"] = data.decision_options(item["event"])
-        return render_template("queue.html", q=q, errors=errors or {}, form=form or {}, resumed=resumed,
-                               csrf=app.config["CSRF"], page="queue")  # fmt: skip
+        wanted = request.args.get("case") or next(iter(errors or {}), None) or (form or {}).get("event_id")
+        selected = next((i for i in q["open"] if i["event"]["event_id"] == wanted), None) or next(iter(q["open"]), None)
+        if selected:
+            selected["evidence"] = data.evidence(selected)
+            selected["options"] = data.decision_options(selected["event"])
+        return render_template("queue.html", q=q, selected=selected, errors=errors or {}, form=form or {},
+                               resumed=resumed, csrf=app.config["CSRF"], page="queue")  # fmt: skip
 
     @app.get("/")
+    def overview():
+        scenarios = data.scenarios()
+        run_ids = data.order_runs(set(data.run_ids(g())) | {s["run_id"] for s in scenarios})
+        run_id = request.args.get("run") or data.default_run(g())
+        return render_template("overview.html", o=data.overview(g(), run_id), run_ids=run_ids, run_id=run_id,
+                               scenario=data.scenario_for(run_id), ran=request.args.get("ran"),
+                               csrf=app.config["CSRF"], page="overview")  # fmt: skip
+
+    @app.post("/scenarios/run")
+    def run_scenario():
+        """Run a scripted scenario in-process, the same as ``run.py --scenario`` with ``--hitl-mode queue``.
+        The scenario's run starts clean, its own ``hitl_resolutions`` are applied and any other case waits in
+        the review queue."""
+        import run
+        from src.graph import reset_run
+
+        if request.form.get("csrf") != app.config["CSRF"]:
+            abort(400)
+        scenario = data.scenario_for(request.form.get("run_id", ""))
+        if scenario is None:
+            abort(404)
+        if scenario["unmet"]:
+            return render_template("message.html", title="Scenario unavailable",
+                                   text=f"{scenario['scenario_id']} needs data not in this checkout: "
+                                        f"{', '.join(scenario['unmet'])}.", page="overview"), 409  # fmt: skip
+        reset_run(g(), scenario["run_id"])
+        memory.reset_run(scenario["run_id"])
+        finals = run.run_scenario(str(scenario["path"]), graph=g(), resolver_mode="queue")
+        if scenario["mode"] == "qa":
+            return render_template("ask.html", run_ids=[scenario["run_id"]], days=archive.replay_days(),
+                                   examples=EXAMPLE_QUESTIONS, answer=finals[-1], error=None,
+                                   form={"question": (finals[-1].get("qa") or {}).get("question", ""),
+                                         "as_of": finals[-1]["as_of"], "run_id": scenario["run_id"]},
+                                   csrf=app.config["CSRF"], page="ask")  # fmt: skip
+        return redirect(url_for("overview", run=scenario["run_id"], ran=scenario["scenario_id"]))
+
+    @app.get("/queue")
     def index():
         resumed = None
         if request.args.get("resumed"):
@@ -122,7 +167,7 @@ def create_app(graph=None) -> Flask:
     @app.get("/suppliers")
     def suppliers():
         run_ids = data.run_ids(g())
-        run_id = request.args.get("run") or (run_ids[-1] if run_ids else "")
+        run_id = request.args.get("run") or data.default_run(g())
         as_of, latest = data.latest_assessments(g(), run_id)
         return render_template("suppliers.html", suppliers=data.suppliers(), run_ids=run_ids, run_id=run_id,
                                as_of=as_of, s=latest, page="suppliers")  # fmt: skip
@@ -133,7 +178,7 @@ def create_app(graph=None) -> Flask:
         if info is None:
             abort(404)
         run_ids = data.run_ids(g())
-        run_id = request.args.get("run") or (run_ids[-1] if run_ids else "")
+        run_id = request.args.get("run") or data.default_run(g())
         history = data.supplier_history(g(), run_id, supplier_id)
         scores = [(d["as_of"], d["assessment"]["risk_score"]) for d in history["days"] if d["assessment"]]
         p_late = [(d["as_of"], d["prediction"]["p_late"]) for d in history["days"] if d["prediction"]]
