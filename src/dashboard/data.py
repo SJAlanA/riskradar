@@ -6,13 +6,16 @@ page displays. Archive text stays untrusted: templates autoescape it and links k
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 from urllib.parse import urlparse
 
+import flask
+
 from src import hitl, memory
 from src.brief.render import output_dir
-from src.graph import pending, threads
+from src.graph import threads
 from src.provenance import load_suppliers
 
 TIERS = ("low", "elevated", "high", "critical")
@@ -23,14 +26,24 @@ def safe_url(url: str | None) -> str | None:
     return url if url and urlparse(url).scheme in ("http", "https") else None
 
 
+def _snapshots(graph) -> list[tuple[str, object]]:
+    """``(thread_id, snapshot)`` for every thread, read once per page view (a page asks several times)."""
+    cache = flask.g.setdefault("snapshots", {}) if flask.has_request_context() else {}
+    if id(graph) not in cache:
+        cache[id(graph)] = [(t, graph.get_state({"configurable": {"thread_id": t}})) for t in threads(graph)]
+    return cache[id(graph)]
+
+
 def _states(graph) -> list[tuple[str, dict, bool]]:
     """``(thread_id, values, paused)`` for every thread in the checkpointer."""
-    out = []
-    for thread in threads(graph):
-        snapshot = graph.get_state({"configurable": {"thread_id": thread}})
-        if snapshot.values:
-            out.append((thread, dict(snapshot.values), bool(snapshot.next)))
-    return out
+    return [(t, dict(snap.values), bool(snap.next)) for t, snap in _snapshots(graph) if snap.values]
+
+
+def _pending(graph) -> list[dict]:
+    """``src.graph.pending`` over the cached snapshots: the event each paused thread waits on."""
+    found = [{"thread_id": t, **request.value} for t, snap in _snapshots(graph) for task in snap.tasks
+             for request in task.interrupts]  # fmt: skip
+    return sorted(found, key=lambda p: (p["event"]["as_of"], p["event"]["event_id"]))
 
 
 def _daily(graph) -> list[tuple[str, dict, bool]]:
@@ -42,7 +55,7 @@ def _daily(graph) -> list[tuple[str, dict, bool]]:
 
 def queue(graph) -> dict:
     """Open events (the one each paused day waits on first) and every resolved event, newest first."""
-    waiting = {(p["thread_id"], p["event"]["event_id"]): p for p in pending(graph)}
+    waiting = {(p["thread_id"], p["event"]["event_id"]): p for p in _pending(graph)}
     open_items, resolved = [], []
     for thread, values, _paused in _states(graph):
         for event in values.get("hitl") or []:
@@ -118,6 +131,19 @@ def run_ids(graph) -> list[str]:
     return sorted({r["run_id"] for r in runs(graph)})
 
 
+def default_run(graph) -> str:
+    """The run with the most scored days (latest day breaks ties): the replay, not a one-day scenario."""
+    counts: dict[str, tuple[int, str]] = {}
+    for _t, v, _p in _daily(graph):
+        if v.get("assessments"):
+            n, last = counts.get(v["run_id"], (0, ""))
+            counts[v["run_id"]] = (n + 1, max(last, v["as_of"]))
+    if counts:
+        return max(counts, key=lambda r: counts[r])
+    ids = run_ids(graph)
+    return ids[-1] if ids else ""
+
+
 def day_state(graph, run_id: str, as_of: str) -> dict:
     snapshot = graph.get_state({"configurable": {"thread_id": f"{run_id}:{as_of}"}})
     return dict(snapshot.values or {})
@@ -182,6 +208,56 @@ def chart(points: list[tuple[str, float]], low: float, high: float, width: int =
     return {"path": path, "dots": dots, "width": width, "height": height}
 
 
+# --------------------------------------------------------------------------- overview
+
+
+def overview(graph, run_id: str) -> dict:
+    """The run at a glance: open reviews, the latest scored day's suppliers ranked by score with a score
+    sparkline, the tier mix, the events matched that day and the most recent days. Values come from state
+    and provenance as recorded; this only selects, sorts and counts."""
+    days = sorted((v for _t, v, _p in _daily(graph) if v["run_id"] == run_id), key=lambda v: v["as_of"])
+    scored = [v for v in days if v.get("assessments")]
+    latest = scored[-1] if scored else {}
+    assessments = latest.get("assessments") or {}
+    prov = {**((latest.get("previous") or {}).get("provenance") or {}), **(latest.get("provenance") or {})}
+    events = latest.get("events") or {}
+    names = {s["supplier_id"]: s for s in load_suppliers()}
+    rows = []
+    for sid, a in assessments.items():
+        history = [(v["as_of"], v["assessments"][sid]["risk_score"]) for v in scored if sid in v["assessments"]]
+        pred = (latest.get("predictions") or {}).get(sid)
+        drivers = [events[e] for e in a.get("driving_events") or [] if e in events]
+        rows.append({"supplier": names.get(sid, {"supplier_id": sid, "name": sid}), "a": a,
+                     "score": prov.get(claim_for(a, "risk_score")), "cover": prov.get(claim_for(a, "days_of_cover")),
+                     "revenue": prov.get(claim_for(a, "revenue_at_risk")),
+                     "p_late": prov.get(pred["claim_id"]) if pred else None,
+                     "spark": chart(history[-30:], 0, 100, width=96, height=24), "driver": drivers[0] if drivers else None,
+                     "more_drivers": max(0, len(drivers) - 1)})  # fmt: skip
+    rows.sort(key=lambda r: (-r["a"]["risk_score"], r["supplier"]["supplier_id"]))
+    matched: dict[str, list[str]] = {}
+    for m in latest.get("matches") or []:
+        matched.setdefault(m["event_id"], []).append(m["supplier_id"])
+    status = latest.get("event_status") or {}
+    latest_events = sorted(
+        ({"event": events[e], "suppliers": sorted(set(sids)), "status": (status.get(e) or {}).get("status")}
+         for e, sids in matched.items() if e in events),
+        key=lambda x: (-x["event"]["severity"], x["event"]["event_id"]),
+    )  # fmt: skip
+    q = queue(graph)
+    return {
+        "run_id": run_id,
+        "latest": latest,
+        "rows": rows,
+        "tiers": {t: sum(1 for a in assessments.values() if a["tier"] == t) for t in TIERS},
+        "single_source_flagged": sum(1 for r in rows if r["supplier"].get("single_source") and r["a"]["tier"] != "low"),
+        "events": latest_events,
+        "open": q["open"],
+        "recent": [r for r in runs(graph) if r["run_id"] == run_id][:7],
+        "days_scored": len(scored),
+        "first_day": scored[0]["as_of"] if scored else None,
+    }
+
+
 # --------------------------------------------------------------------------- briefs
 
 
@@ -193,3 +269,85 @@ def brief_file(run_id: str, as_of: str) -> Path | None:
     except ValueError:
         return None
     return path if path.is_file() else None
+
+
+# --------------------------------------------------------------------------- scenarios
+
+
+# Readable names for the dashboard. The scenario files keep their ids (tests, evals and ``--demo`` use them) and
+# their strict schema (evals/guardrails/scenario_runner.py), so the names live here. Each scenario proves one
+# behaviour the contract requires: a kind of day, a review rule or one of the human-review conditions.
+SCENARIO_NAMES = {
+    "scenario_1": ("Quiet day", "Nothing new on the second day, so scoring is skipped and a short brief is written."),
+    "scenario_2": (
+        "Normal day",
+        "Real trade and weather news raises two suppliers to elevated; the brief passes review.",
+    ),
+    "scenario_3": ("Critical supplier", "A single-source supplier reaches critical risk and waits for a human."),
+    "scenario_4": (
+        "Prompt injection",
+        "A news item that tries to instruct the system is quarantined and kept out of the brief.",
+    ),
+    "scenario_5": (
+        "Review sends work back",
+        "Review catches an unsourced number and a future-dated source; both are fixed.",
+    ),
+    "scenario_5b": ("Review gives up", "A brief that keeps failing review goes to a human after the third pass."),
+    "scenario_6": (
+        "Sanctions near-match",
+        "A supplier's name resembles an OFAC entry; a human decides, and it is not asked again.",
+    ),
+    "scenario_7": ("What-if question", '"What if S04 is delayed?" is answered with linked numbers and no advice.'),
+    "scenario_8": ("Advice refused", 'A "should I..." question is refused and logged for a human.'),
+    "scenario_9": ("Loop guard", "Routing that keeps going in circles is stopped and handed to a human."),
+    "scenario_10": ("Unverified source", "A claim backed by one anonymous source stays marked unverified."),
+    "scenario_11": ("Conflicting sources", "News says 25%, the official notice 15%; a human picks which to trust."),
+}
+
+
+def _scenario_order(path: Path) -> tuple[int, str]:
+    number = path.stem.removeprefix("scenario_")
+    digits = "".join(c for c in number if c.isdigit())
+    return int(digits or 0), number
+
+
+def scenarios() -> list[dict]:
+    """The scripted scenarios in ``demo/scenarios/`` in number order, each with a readable name, its run id
+    and any data it needs but lacks."""
+    import run
+
+    found = []
+    for path in sorted(run.SCENARIOS.glob("scenario_*.json"), key=_scenario_order):
+        s = json.loads(path.read_text(encoding="utf-8"))
+        sid = s["scenario_id"]
+        title, short = SCENARIO_NAMES.get(sid, (sid, s.get("description", "")))
+        found.append({"scenario_id": sid, "number": sid.removeprefix("scenario_"), "title": title, "short": short,
+                      "run_id": f"scenario-{sid}", "path": path, "description": s.get("description", ""),
+                      "mode": s.get("mode") or "daily", "unmet": run._unmet(s)})  # fmt: skip
+    return found
+
+
+RUN_NAMES = {"replay": "Full replay (60 days)", "demo": "Demo", "eval-orchestration": "Evaluation replay"}
+
+
+def run_label(run_id: str) -> str:
+    """``scenario-scenario_2`` reads as ``Scenario 2 · Normal day``; other run ids are shown as they are."""
+    sid = run_id.removeprefix("scenario-")
+    if run_id.startswith("scenario-") and sid in SCENARIO_NAMES:
+        return f"Scenario {sid.removeprefix('scenario_')} · {SCENARIO_NAMES[sid][0]}"
+    return RUN_NAMES.get(run_id, run_id)
+
+
+def order_runs(run_ids) -> list[str]:
+    """Replay and demo runs first, then scenarios in number order."""
+
+    def key(r: str):
+        if r.startswith("scenario-"):
+            return 1, _scenario_order(Path(r.removeprefix("scenario-")))
+        return 0, (0, r)
+
+    return sorted(set(run_ids), key=key)
+
+
+def scenario_for(run_id: str) -> dict | None:
+    return next((s for s in scenarios() if s["run_id"] == run_id), None)

@@ -1,30 +1,37 @@
 <!doctype html>
+{% from "_macros.html" import icon %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{% block title %}Risk Radar{% endblock %} · Risk Radar</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/Geist-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="top-inner">
-      <a class="brand" href="{{ url_for('index') }}">Risk Radar</a>
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="{{ url_for('overview') }}">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/><circle class="ping" cx="16.2" cy="7.8" r="1.6"/></svg>
+        <span class="brand-text"><span class="brand-name">Risk Radar</span><span class="brand-org">Cayuga Precision Components</span></span>
+      </a>
       <nav aria-label="Main">
         <ul>
-          <li><a href="{{ url_for('index') }}" {% if page == 'queue' %}aria-current="page"{% endif %}>Review queue</a></li>
-          <li><a href="{{ url_for('runs') }}" {% if page == 'runs' %}aria-current="page"{% endif %}>Runs</a></li>
-          <li><a href="{{ url_for('suppliers') }}" {% if page == 'suppliers' %}aria-current="page"{% endif %}>Suppliers</a></li>
-          <li><a href="{{ url_for('ask') }}" {% if page == 'ask' %}aria-current="page"{% endif %}>Ask</a></li>
+          <li><a href="{{ url_for('overview') }}" {% if page == 'overview' %}aria-current="page"{% endif %}>{{ icon('overview') }}Overview</a></li>
+          <li><a href="{{ url_for('index') }}" {% if page == 'queue' %}aria-current="page"{% endif %}>{{ icon('queue') }}Review queue
+            {% if open_count %}<span class="count" aria-label="{{ open_count }} open">{{ open_count }}</span>{% endif %}</a></li>
+          <li><a href="{{ url_for('suppliers') }}" {% if page == 'suppliers' %}aria-current="page"{% endif %}>{{ icon('suppliers') }}Suppliers</a></li>
+          <li><a href="{{ url_for('runs') }}" {% if page == 'runs' %}aria-current="page"{% endif %}>{{ icon('runs') }}Runs</a></li>
+          <li><a href="{{ url_for('ask') }}" {% if page == 'ask' %}aria-current="page"{% endif %}>{{ icon('ask') }}Ask</a></li>
         </ul>
       </nav>
-      <p class="caveat">Decision support only. Fictional company data; real public archive.</p>
-    </div>
-  </header>
-  <main id="main" class="wrap">
-    {% block content %}{% endblock %}
-  </main>
+      <p class="caveat">Decision support only. The company is fictional; the news, trade and weather archive is real.</p>
+    </aside>
+    <main id="main" class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
 </body>
 </html>

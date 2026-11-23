@@ -2,11 +2,11 @@
 {% from "_macros.html" import status, tier %}
 {% block title %}{{ s.as_of }}{% endblock %}
 {% block content %}
-<div class="page-head">
+<header class="page-head"><div>
   <h1>{{ s.as_of }} <span class="mono soft">{{ s.run_id }}</span></h1>
   <p class="summary">{{ status(s.status) }}{% if s.quiet_day %} · quiet day{% endif %} · review passes {{ s.review_iterations }} ·
     revision {{ s.revision }}{% if has_file %} · <a href="{{ url_for('brief_file', run_id=s.run_id, as_of=s.as_of) }}">brief.html</a>{% endif %}</p>
-</div>
+</div></header>
 
 <div class="two">
 <section aria-labelledby="brief-h" class="brief">
@@ -14,7 +14,7 @@
   {% if s.status == 'escalated' %}
   <p class="empty">Results withheld for this day. The reason is in the route trace and in audit.json.</p>
   {% elif s.brief and s.brief.markdown %}
-  <div class="prose">{{ marked(s.brief.markdown, s) }}</div>
+  <div class="prose boxed card-pad">{{ marked(s.brief.markdown, s) }}</div>
   {% else %}
   <p class="empty">No brief yet: the day has not reached the Briefing agent.</p>
   {% endif %}
@@ -28,7 +28,7 @@
     {% endfor %}
   </ol>
   <h3 class="sub-h">Nodes</h3>
-  <div class="scroll">
+  <div class="scroll boxed">
   <table class="grid compact">
     <thead><tr><th scope="col">Node</th><th scope="col">ms</th><th scope="col">Result</th></tr></thead>
     <tbody>{% for n in s.node_log %}<tr><td class="mono">{{ n.node }}</td><td class="num">{{ n.ms }}</td><td>{{ 'ok' if n.ok else 'failed' }}</td></tr>{% endfor %}</tbody>

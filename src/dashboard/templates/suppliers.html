@@ -2,27 +2,29 @@
 {% from "_macros.html" import tier, claim %}
 {% block title %}Suppliers{% endblock %}
 {% block content %}
-<div class="page-head">
-  <h1>Suppliers</h1>
+<header class="page-head">
+  <div>
+    <h1>Suppliers</h1>
+    <p class="summary">{% if as_of %}Latest scored day in run <span class="mono">{{ run_id }}</span>: {{ as_of }}{% else %}No scored days in this run yet.{% endif %}</p>
+  </div>
   <form class="inline-form" method="get" action="{{ url_for('suppliers') }}">
     <label for="run">Run</label>
-    <select id="run" name="run">{% for r in run_ids %}<option value="{{ r }}" {% if r == run_id %}selected{% endif %}>{{ r }}</option>{% endfor %}</select>
+    <select id="run" name="run">{% for r in run_ids %}<option value="{{ r }}" {% if r == run_id %}selected{% endif %}>{{ run_label(r) }}</option>{% endfor %}</select>
     <button type="submit">Show</button>
   </form>
-</div>
-<p class="summary">{% if as_of %}Latest scored day in run <span class="mono">{{ run_id }}</span>: {{ as_of }}{% else %}No scored days in this run yet.{% endif %}</p>
-<div class="scroll">
+</header>
+<div class="scroll boxed">
 <table class="grid">
   <caption class="sr">Suppliers with their latest tier and score</caption>
   <thead><tr><th scope="col">Supplier</th><th scope="col">Part</th><th scope="col">Origin</th><th scope="col">Tier</th>
-    <th scope="col">Score</th><th scope="col">Trend</th><th scope="col">Single source</th></tr></thead>
+    <th scope="col" class="r">Score</th><th scope="col">Trend</th><th scope="col">Single source</th></tr></thead>
   <tbody>
   {% for sup in suppliers %}{% set a = (s.assessments or {}).get(sup.supplier_id) %}
   <tr>
-    <td><a class="mono" href="{{ url_for('supplier', supplier_id=sup.supplier_id, run=run_id) }}">{{ sup.supplier_id }}</a> {{ sup.name }}</td>
+    <td><a class="sup" href="{{ url_for('supplier', supplier_id=sup.supplier_id, run=run_id) }}"><span class="mono id">{{ sup.supplier_id }}</span> {{ sup.name }}</a></td>
     <td>{{ sup.part }}</td><td>{{ sup.city }}, {{ sup.country }}</td>
     <td>{{ tier(a.tier if a else None) }}</td>
-    <td class="num">{% if a %}{{ claim((s.provenance or {}).get(claim_for(a, 'risk_score')) or ((s.previous or {}).provenance or {}).get(claim_for(a, 'risk_score'))) }}{% endif %}</td>
+    <td class="num r">{% if a %}{{ claim((s.provenance or {}).get(claim_for(a, 'risk_score')) or ((s.previous or {}).provenance or {}).get(claim_for(a, 'risk_score'))) }}{% endif %}</td>
     <td>{{ a.trend if a else '' }}</td><td>{{ 'yes' if sup.single_source else 'no' }}</td>
   </tr>
   {% endfor %}

@@ -22,6 +22,8 @@ import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.errors import GraphBubbleUp
 from langgraph.graph import END, StateGraph
 from langgraph.types import Command, interrupt
@@ -210,9 +212,19 @@ def _interrupt_of(result) -> dict | None:
 
 def threads(graph, prefix: str = "") -> list[str]:
     """Every thread id in the checkpointer that starts with ``prefix``."""
-    # Materialise first: SqliteSaver holds its lock while list() is iterated, so calling get_state
-    # inside that loop would deadlock.
-    found = {c.config["configurable"]["thread_id"] for c in list(graph.checkpointer.list(None))}
+    saver = graph.checkpointer
+    if isinstance(saver, SqliteSaver):
+        # Ids only: list(None) would deserialise every checkpoint of every thread (hundreds of MB
+        # after a full replay) just to read their thread ids.
+        with saver.lock:
+            saver.setup()
+            found = {row[0] for row in saver.conn.execute("SELECT DISTINCT thread_id FROM checkpoints")}
+    elif isinstance(saver, InMemorySaver):
+        found = {t for t, namespaces in saver.storage.items() if any(namespaces.values())}
+    else:
+        # Materialise first: a saver may hold its lock while list() is iterated, so calling get_state
+        # inside that loop would deadlock.
+        found = {c.config["configurable"]["thread_id"] for c in list(saver.list(None))}
     return sorted(t for t in found if t.startswith(prefix))
 
 

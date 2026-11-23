@@ -2,15 +2,15 @@
 {% from "_macros.html" import status %}
 {% block title %}Runs{% endblock %}
 {% block content %}
-<div class="page-head">
+<header class="page-head"><div>
   <h1>Runs</h1>
   <p class="summary">{{ rows | length }} replay days · {{ rows | selectattr('status', 'equalto', 'awaiting_human') | list | length }} waiting on a human ·
     {{ rows | selectattr('status', 'equalto', 'escalated') | list | length }} escalated</p>
-</div>
+</div></header>
 {% if not rows %}
 <p class="empty">No replay days yet. Run <code>python run.py --day 2026-07-15</code> or <code>python run.py --demo</code>.</p>
 {% else %}
-<div class="scroll">
+<div class="scroll boxed">
 <table class="grid">
   <caption class="sr">Replay days, newest first</caption>
   <thead><tr><th scope="col">Day</th><th scope="col">Run</th><th scope="col">Status</th><th scope="col">Open reviews</th>

@@ -2,11 +2,13 @@
 {% from "_macros.html" import claim, event_row, status as status_badge %}
 {% block title %}Review queue{% endblock %}
 {% block content %}
-<div class="page-head">
-  <h1>Review queue</h1>
-  {% set blocking = q.open | selectattr('event.blocking') | list %}
-  <p class="summary">{{ q.open | length }} open ({{ blocking | length }} blocking a day) · {{ q.resolved | length }} resolved</p>
-</div>
+{% set blocking = q.open | selectattr('event.blocking') | list %}
+<header class="page-head">
+  <div>
+    <h1>Review queue</h1>
+    <p class="summary">{{ q.open | length }} open ({{ blocking | length }} blocking a day) · {{ q.resolved | length }} resolved</p>
+  </div>
+</header>
 
 {% if resumed %}
 <p class="notice" role="status">Run resumed. <span class="mono">{{ resumed.event_id }}</span> is resolved;
@@ -14,24 +16,35 @@
   <span class="mono">{{ resumed.waiting }}</span>{% endif %}.</p>
 {% endif %}
 
-<section aria-labelledby="open-h">
-  <h2 id="open-h" class="section-h">Open</h2>
+<section aria-labelledby="open-h" class="inbox">
+  <h2 id="open-h" class="sr">Open</h2>
   {% if not q.open %}
-  <p class="empty">No open reviews. Every day in the checkpoint store has finished or been decided.</p>
-  {% endif %}
-  <ol class="queue">
-    {% for item in q.open %}
-    {% set e = item.event %}{% set ev = item.evidence %}{% set fid = e.event_id %}
-    <li class="q-item" id="{{ fid }}">
+  <p class="empty boxed card-pad">No open reviews. Every day in the checkpoint store has finished or been decided.</p>
+  {% else %}
+  <nav class="cases boxed" aria-label="Open reviews">
+    <ol>
+      {% for item in q.open %}{% set e = item.event %}
+      <li><a href="{{ url_for('index', case=e.event_id) }}" {% if selected and e.event_id == selected.event.event_id %}aria-current="true"{% endif %}>
+        <span class="case-top"><span class="sev {{ 'sev-block' if e.blocking else '' }}">{{ 'Blocking' if e.blocking else 'Open' }}</span>
+          <span class="meta num">{{ e.as_of }}</span></span>
+        <span class="case-title">{{ e.condition | replace('_', ' ') | lower | capitalize }} · <span class="mono">{{ e.subject }}</span></span>
+        <span class="meta case-reason">{{ e.reason }}</span>
+      </a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% set item = selected %}{% set e = item.event %}{% set ev = item.evidence %}{% set fid = e.event_id %}
+  <article class="q-item" id="{{ fid }}" aria-label="Selected review">
       <div class="q-head">
         <h3 class="q-title">{{ e.condition | replace('_', ' ') | lower | capitalize }} · <span class="mono">{{ e.subject }}</span></h3>
-        <p class="meta"><span class="mono">{{ fid }}</span> · {{ e.as_of }} · run {{ e.run_id }} · raised by {{ e.raised_by }} ·
-          {% if e.blocking %}<strong>blocks the day</strong>{% else %}does not block{% endif %}</p>
+        <p class="meta">{% if e.blocking %}<span class="sev sev-block">blocks the day</span>{% else %}<span class="sev">does not block</span>{% endif %}
+          · <span class="mono">{{ fid }}</span> · {{ e.as_of }} · run <span class="mono">{{ e.run_id }}</span> · raised by {{ e.raised_by }}</p>
       </div>
-      <p class="reason">{{ e.reason }}</p>
+      <div class="q-body"><p class="reason">{{ e.reason }}</p></div>
 
-      <details class="evidence" {% if loop.first %}open{% endif %}>
+      <details class="evidence" open>
         <summary>Evidence</summary>
+        <div class="evidence-body">
         {% if ev.details %}
         <dl class="kv">
           {% for k, v in ev.details.items() %}<dt>{{ k | replace('_', ' ') }}</dt><dd>{{ v }}</dd>{% endfor %}
@@ -39,7 +52,7 @@
         {% endif %}
         {% if ev.claims %}
         <h4>Numbers for {{ ev.supplier }} on {{ e.as_of }}</h4>
-        <table class="grid">
+        <table class="grid boxed">
           <thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead>
           <tbody>
           {% for r in ev.claims %}<tr><td class="mono">{{ r.claim_id.split('-')[-1] | replace('_', ' ') }}</td><td>{{ claim(r) }}</td></tr>{% endfor %}
@@ -51,9 +64,10 @@
         <ul class="events">{% for x in ev.events %}{{ event_row(x, ev.status) }}{% endfor %}</ul>
         {% endif %}
         {% if not ev.details and not ev.claims and not ev.events %}<p class="empty">No further evidence was recorded.</p>{% endif %}
+        </div>
       </details>
 
-      <form class="resolve" method="post" action="{{ url_for('resolve_event') }}#{{ fid }}">
+      <form class="resolve" method="post" action="{{ url_for('resolve_event', case=fid) }}">
         <input type="hidden" name="csrf" value="{{ csrf }}">
         <input type="hidden" name="event_id" value="{{ fid }}">
         <input type="hidden" name="thread_id" value="{{ item.thread_id }}">
@@ -92,9 +106,8 @@
         </div>
         <button type="submit" class="primary">Resolve</button>
       </form>
-    </li>
-    {% endfor %}
-  </ol>
+  </article>
+  {% endif %}
 </section>
 
 <section aria-labelledby="done-h">
@@ -102,7 +115,7 @@
   {% if not q.resolved %}
   <p class="empty">No decisions yet in this checkpoint store.</p>
   {% else %}
-  <div class="scroll">
+  <div class="scroll boxed">
   <table class="grid">
     <caption class="sr">Resolved reviews, newest first</caption>
     <thead><tr><th scope="col">Event</th><th scope="col">Day</th><th scope="col">Condition</th><th scope="col">Subject</th>
