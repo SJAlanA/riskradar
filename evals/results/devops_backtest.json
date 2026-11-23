@@ -1,28 +1,28 @@
 {
   "eval": "devops_backtest",
-  "git_commit": "903cff5b467ecfd92cb1aec6578d059c12966fee",
-  "timestamp": "2026-11-20T20:46:09+00:00",
+  "git_commit": "56f9a76a7e3435c74ef95d5b60e0aba191bd3239",
+  "timestamp": "2026-11-23T23:36:01+00:00",
   "mode": "offline",
   "seed": 7,
   "replay_window": [
     "2026-07-15",
     "2026-09-12"
   ],
-  "model_version": "gbm-58a21678",
+  "model_version": "gbm-6c1d029c",
   "model_card": {
     "validation_metrics": {
       "model": {
-        "auc": 0.5859,
-        "brier": 0.1021,
-        "precision": 0.0233,
-        "recall": 0.0109,
-        "threshold": 0.526254
+        "auc": 0.5854,
+        "brier": 0.1201,
+        "precision": 0.1705,
+        "recall": 0.0978,
+        "threshold": 0.420891
       },
       "baseline": {
-        "auc": 0.5639,
-        "brier": 0.1009,
+        "auc": 0.5855,
+        "brier": 0.1172,
         "precision": 0.1712,
-        "recall": 0.1038,
+        "recall": 0.0844,
         "threshold": 0.583333
       }
     },
@@ -35,22 +35,22 @@
   },
   "backtest": {
     "model": {
-      "auc": 0.6914,
-      "brier": 0.1897,
-      "precision": 0.633,
-      "recall": 0.2204,
-      "threshold": 0.526254,
+      "auc": 0.7829,
+      "brier": 0.118,
+      "precision": 0.632,
+      "recall": 0.3873,
+      "threshold": 0.420891,
       "supplier_days": 1200,
-      "positives": 313,
-      "false_alarms": 40,
-      "false_alarms_per_100": 3.33,
+      "positives": 204,
+      "false_alarms": 46,
+      "false_alarms_per_100": 3.83,
       "flagged_14_28": 2,
       "disruptions": [
         {
           "disruption_id": "D1",
           "supplier_id": "S04",
           "kind": "weather",
-          "hit_date": "2026-08-12",
+          "hit_date": "2026-08-05",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
@@ -60,71 +60,71 @@
           "disruption_id": "D2",
           "supplier_id": "S05",
           "kind": "weather",
-          "hit_date": "2026-08-18",
-          "first_flag": null,
-          "lead_days": null,
+          "hit_date": "2026-07-16",
+          "first_flag": "2026-07-15",
+          "lead_days": 1,
           "flagged_14_28": false,
-          "early_window_observable": true
+          "early_window_observable": false
         },
         {
           "disruption_id": "D3",
           "supplier_id": "S15",
           "kind": "export_control",
-          "hit_date": "2026-08-24",
-          "first_flag": "2026-08-02",
-          "lead_days": 22,
-          "flagged_14_28": true,
-          "early_window_observable": true
+          "hit_date": "2026-07-15",
+          "first_flag": null,
+          "lead_days": null,
+          "flagged_14_28": false,
+          "early_window_observable": false
         },
         {
           "disruption_id": "D4",
           "supplier_id": "S10",
           "kind": "tariff",
-          "hit_date": "2026-08-30",
-          "first_flag": null,
-          "lead_days": null,
-          "flagged_14_28": false,
+          "hit_date": "2026-08-21",
+          "first_flag": "2026-07-18",
+          "lead_days": 34,
+          "flagged_14_28": true,
           "early_window_observable": true
         },
         {
           "disruption_id": "D5",
           "supplier_id": "S08",
           "kind": "logistics",
-          "hit_date": "2026-09-05",
+          "hit_date": "2026-07-16",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
-          "early_window_observable": true
+          "early_window_observable": false
         },
         {
           "disruption_id": "D6",
           "supplier_id": "S11",
           "kind": "operational",
           "hit_date": "2026-08-14",
-          "first_flag": "2026-07-16",
-          "lead_days": 29,
+          "first_flag": "2026-07-21",
+          "lead_days": 24,
           "flagged_14_28": true,
           "early_window_observable": true
         }
       ]
     },
     "baseline": {
-      "auc": 0.6024,
-      "brier": 0.2139,
-      "precision": 0.0,
-      "recall": 0.0,
+      "auc": 0.6716,
+      "brier": 0.1368,
+      "precision": 0.4211,
+      "recall": 0.0392,
       "threshold": 0.583333,
       "supplier_days": 1200,
-      "positives": 313,
-      "false_alarms": 9,
-      "false_alarms_per_100": 0.75,
+      "positives": 204,
+      "false_alarms": 11,
+      "false_alarms_per_100": 0.92,
       "flagged_14_28": 0,
       "disruptions": [
         {
           "disruption_id": "D1",
           "supplier_id": "S04",
           "kind": "weather",
-          "hit_date": "2026-08-12",
+          "hit_date": "2026-08-05",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
@@ -134,27 +134,27 @@
           "disruption_id": "D2",
           "supplier_id": "S05",
           "kind": "weather",
-          "hit_date": "2026-08-18",
+          "hit_date": "2026-07-16",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
-          "early_window_observable": true
+          "early_window_observable": false
         },
         {
           "disruption_id": "D3",
           "supplier_id": "S15",
           "kind": "export_control",
-          "hit_date": "2026-08-24",
+          "hit_date": "2026-07-15",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
-          "early_window_observable": true
+          "early_window_observable": false
         },
         {
           "disruption_id": "D4",
           "supplier_id": "S10",
           "kind": "tariff",
-          "hit_date": "2026-08-30",
+          "hit_date": "2026-08-21",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
@@ -164,11 +164,11 @@
           "disruption_id": "D5",
           "supplier_id": "S08",
           "kind": "logistics",
-          "hit_date": "2026-09-05",
+          "hit_date": "2026-07-16",
           "first_flag": null,
           "lead_days": null,
           "flagged_14_28": false,
-          "early_window_observable": true
+          "early_window_observable": false
         },
         {
           "disruption_id": "D6",
@@ -186,40 +186,44 @@
   "calibration": {
     "model": {
       "mean_predicted": [
-        0.0033,
-        0.0089,
-        0.0184,
-        0.0317,
-        0.0546,
-        0.1116,
-        0.2514,
-        0.6383
+        0.0002,
+        0.0009,
+        0.0023,
+        0.0054,
+        0.0117,
+        0.0284,
+        0.1396,
+        0.6681
       ],
       "observed_rate": [
-        0.2067,
-        0.0933,
-        0.16,
-        0.1667,
-        0.1867,
-        0.2533,
-        0.4702,
-        0.5503
+        0.0728,
+        0.0537,
+        0.1067,
+        0.0263,
+        0.1133,
+        0.0541,
+        0.32,
+        0.6133
       ]
     },
     "baseline": {
       "mean_predicted": [
         0.0,
-        0.0765,
-        0.1316,
-        0.1965,
-        0.3484
+        0.0766,
+        0.0867,
+        0.1525,
+        0.2029,
+        0.2837,
+        0.4336
       ],
       "observed_rate": [
-        0.2661,
-        0.0293,
-        0.3388,
-        0.3609,
-        0.4464
+        0.1004,
+        0.0113,
+        0.2644,
+        0.264,
+        0.2128,
+        0.1339,
+        0.451
       ]
     }
   },
@@ -228,20 +232,20 @@
       "East Asia": {
         "model": {
           "supplier_days": 420,
-          "false_alarm_rate": 0.0,
-          "recall": 0.3835
+          "false_alarm_rate": 0.0058,
+          "recall": 0.7397
         },
         "baseline": {
           "supplier_days": 420,
-          "false_alarm_rate": 0.0314,
-          "recall": 0.0
+          "false_alarm_rate": 0.0317,
+          "recall": 0.1096
         }
       },
       "Europe": {
         "model": {
           "supplier_days": 180,
-          "false_alarm_rate": 0.2266,
-          "recall": 0.3269
+          "false_alarm_rate": 0.25,
+          "recall": 0.3462
         },
         "baseline": {
           "supplier_days": 180,
@@ -252,8 +256,8 @@
       "North America": {
         "model": {
           "supplier_days": 300,
-          "false_alarm_rate": 0.0,
-          "recall": 0.0104
+          "false_alarm_rate": 0.0216,
+          "recall": 0.0294
         },
         "baseline": {
           "supplier_days": 300,
@@ -264,8 +268,8 @@
       "South and Southeast Asia": {
         "model": {
           "supplier_days": 300,
-          "false_alarm_rate": 0.041,
-          "recall": 0.0
+          "false_alarm_rate": 0.0242,
+          "recall": 0.4545
         },
         "baseline": {
           "supplier_days": 300,
@@ -278,20 +282,20 @@
       "multi-source": {
         "model": {
           "supplier_days": 900,
-          "false_alarm_rate": 0.0442,
-          "recall": 0.2703
+          "false_alarm_rate": 0.0576,
+          "recall": 0.4641
         },
         "baseline": {
           "supplier_days": 900,
-          "false_alarm_rate": 0.0133,
-          "recall": 0.0
+          "false_alarm_rate": 0.0147,
+          "recall": 0.0523
         }
       },
       "single-source": {
         "model": {
           "supplier_days": 300,
-          "false_alarm_rate": 0.0478,
-          "recall": 0.0989
+          "false_alarm_rate": 0.012,
+          "recall": 0.1569
         },
         "baseline": {
           "supplier_days": 300,
@@ -303,12 +307,12 @@
   },
   "ablation": {
     "full": {
-      "auc": 0.6914,
+      "auc": 0.7829,
       "unobserved_in_training": []
     },
     "no_weather": {
-      "auc": 0.6692,
-      "delta_auc": -0.0222,
+      "auc": 0.8016,
+      "delta_auc": 0.0187,
       "dropped": [
         "weather_max_gust_7d",
         "weather_precip_7d"
@@ -316,8 +320,8 @@
       "unobserved_in_training": []
     },
     "no_news": {
-      "auc": 0.6914,
-      "delta_auc": 0.0,
+      "auc": 0.7824,
+      "delta_auc": -0.0005,
       "dropped": [
         "news_country_30d",
         "news_country_7d"
@@ -325,8 +329,8 @@
       "unobserved_in_training": []
     },
     "no_weather_no_news": {
-      "auc": 0.6692,
-      "delta_auc": -0.0222,
+      "auc": 0.7843,
+      "delta_auc": 0.0014,
       "dropped": [
         "news_country_30d",
         "news_country_7d",
@@ -337,8 +341,8 @@
     }
   },
   "latency": {
-    "mean_ms_per_day": 96.3,
-    "p95_ms_per_day": 115.6,
-    "train_seconds": 9.8
+    "mean_ms_per_day": 296.6,
+    "p95_ms_per_day": 369.7,
+    "train_seconds": 15.2
   }
 }
