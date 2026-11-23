@@ -13,7 +13,7 @@ Every teammate used **Claude Code** (Anthropic) as a coding partner, one session
 | MLOps/DevOps, Prediction (Shruti) | First drafts of the generator, features, training, backtest, agent, tests, CI/Docker and notes | Steered every step; diagnosed the inverted validation AUC with Claude | Random placement of past disruptions and a wrong leakage-test assertion had to be fixed |
 | Guardrails & ethics, Review (Alan) | First drafts of guardrails, HITL, the Review agent, prompts, tests, golden data, scenarios, the evaluation harness, policy, test plan, ethics and docs | _from Alan's notes: to be completed_ | Writing the red-team set before tuning gave an honest baseline; 14 golden news cases are synthetic until the news archive lands; labels must be done by people |
 | Agent memory, Briefing & Q&A (Iris) | _pending_ | | |
-| Task division, Orchestrator (Ishitha) | _pending_ | | |
+| Task division, Orchestrator (Ishitha) | First drafts of the graph (`src/graph.py`), the Orchestrator agent and its routing rules, `run.py` (CLI and `--demo`), the dashboard and its design notes, `tests/conftest.py`, the routing, graph, HITL-resume, loop-guard, error, CLI and dashboard tests, the orchestration eval, the stubs for other areas, the PRD, the ideation record and the area's docs | Chose to work on branches with PRs, approved each phase before it started and each push; reviewed the dashboard screenshots before its PR; chose the quiet-day threshold of 0.15 (0 of 60 replay days were quiet at 0.05, 5 of 60 at 0.15), pending approval from Shruti and Juee | The routing table tests caught a floating-point boundary bug (0.25 - 0.20 < 0.05); running the graph found a SQLite checkpointer deadlock and re-runs stacking onto a finished day; the quiet-day rule never fired until both the threshold and the memory stub's event registry were fixed; the eval crashed in CI because an earlier eval left an environment variable set; one iteration-log draft claimed a failure that was only foreseen in design and had to be corrected |
 
 ## 2. AI used at run time
 
@@ -33,6 +33,8 @@ Prices used for cost reporting are in `data/company/config.json` (`llm_prices_pe
 | `src/prompts/review_question_classifier.md` | v1 | Alan | label a Q&A question | can only add a refusal |
 | `src/prompts/review_critic.md` | v1 | Alan | advisory second read of a brief or answer | no: advisory notes only |
 | `src/prompts/briefing_*.md`, `src/prompts/qa_*.md` | | Iris | _pending_ | |
+
+The Orchestrator, the graph, the CLI and the dashboard make no model calls: routing is deterministic rules over the state (`src/agents/orchestrator.py`).
 
 Non-AI components that make every number: the deterministic `risk_tools` MCP server (`src/tools/`) and a scikit-learn gradient-boosting model with a trailing-rate baseline (`src/ml/`, `models/MODEL_CARD.md`).
 
