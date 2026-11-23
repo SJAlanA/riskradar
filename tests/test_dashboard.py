@@ -168,3 +168,11 @@ def test_ask_runs_the_question_flow(client):
     refused = client.post("/ask", data={"csrf": csrf(page), "question": "Should I switch suppliers?",
                                         "as_of": "2026-08-04", "run_id": "dash"}).get_data(as_text=True)  # fmt: skip
     assert "Risk Radar is decision support" in refused and "refused" in refused
+
+
+def test_pages_link_the_favicon_and_it_is_served(client):
+    page = client.get("/").get_data(as_text=True)
+    assert 'rel="icon" href="/static/favicon.svg"' in page and 'rel="apple-touch-icon"' in page
+    assert client.get("/favicon.ico").status_code == 301
+    for name in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
+        assert client.get(f"/static/{name}").status_code == 200
