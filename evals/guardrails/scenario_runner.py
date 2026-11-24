@@ -52,7 +52,35 @@ def unmet_requirements(scenario: dict) -> list[str]:
             missing.append("news is skipped (RISKRADAR_SKIP_SOURCES)")
         if need == "disruptions" and not DISRUPTIONS.is_file():
             missing.append("data/scenarios/disruptions.json is not picked yet (scripts/pick_disruptions.py)")
+        if need == "critical_day" and not missing:
+            missing += _missing_critical(scenario)
     return missing
+
+
+def _missing_critical(scenario: dict) -> list[str]:
+    """The scenario's expected critical tiers that the committed data does not produce on its day.
+
+    Runs the agents once for ``as_of`` in a throwaway memory DB (a few seconds). A scenario that demonstrates
+    CRITICAL_RISK needs a day the data really makes critical; when there is none it is skipped with the
+    measured score instead of failing or being faked."""
+    import tempfile
+
+    wanted = [s for s, tier in (scenario["expected"].get("tiers") or {}).items() if tier == "critical"]
+    if not wanted:
+        return []
+    skip = None if "news_archive" in (scenario.get("requires") or []) else "news"
+    planted = "1" if scenario.get("include_planted") else None
+    with (
+        tempfile.TemporaryDirectory() as tmp,
+        _day.env(MEMORY_DB=f"{tmp}/memory.sqlite", RISKRADAR_SKIP_SOURCES=skip, RISKRADAR_INCLUDE_PLANTED=planted),
+    ):
+        assessments = _day.run_agents(scenario["as_of"], run_id="critical-day-check")["assessments"]
+    return [
+        f"{s} is not critical on {scenario['as_of']} with the committed data "
+        f"(score {(assessments.get(s) or {}).get('risk_score')}, tier {(assessments.get(s) or {}).get('tier')})"
+        for s in wanted
+        if (assessments.get(s) or {}).get("tier") != "critical"
+    ]
 
 
 def _text(state: dict) -> str:

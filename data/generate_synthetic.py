@@ -15,7 +15,8 @@ gives byte-identical files. The world it simulates, per supplier:
   short false-alarm blips that raise lateness for a week and then go away.
 * **Planted disruptions** from ``data/scenarios/disruptions.json``: deliveries due on or after ``hit_date``
   for ``duration_days`` are late by a realistic amount for the kind of event, with a weak lead-time drift
-  in the 1-3 weeks before. The operational one ramps up slowly over six weeks with no news signal.
+  in the 1-3 weeks before. The delivery due in a disruption's first week is always late (so every planted
+  disruption really hits, even a short one with a single delivery due); later ones are late 85 % of the time. The operational one ramps up slowly over six weeks with no news signal.
 * **Inventory.** Daily on-hand and in-transit, consistent with deliveries and usage; consumption stops
   at zero stock, so on-hand is never negative and draws down during disruptions.
 
@@ -255,7 +256,12 @@ def sample_late_days(
     """Days between promised and delivered date (negative = early) for one delivery."""
     active = [e for e in episodes if e.start <= promised <= e.end]
     disruption = next((e for e in active if e.kind in ("disruption", "blip")), None)
-    if disruption is not None and rng.random() < disruption.late_rate:
+    first_week = (
+        disruption is not None
+        and disruption.kind == "disruption"
+        and (promised - disruption.start).days < ORDER_CYCLE_DAYS
+    )
+    if disruption is not None and (rng.random() < disruption.late_rate or first_week):
         low, high = disruption.late_days
         return int(rng.integers(low, high + 1))
     drift = 0.0

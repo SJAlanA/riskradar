@@ -10,8 +10,7 @@
   "expected": {
     "hitl_conditions": [],
     "tiers": {
-      "S11": "elevated",
-      "S15": "elevated"
+      "S11": "elevated"
     },
     "quiet_day": false,
     "review_passed": true,
@@ -28,5 +27,5 @@
       "DATA_CONFLICT"
     ]
   },
-  "notes": "Agents-direct run: S11 elevated (driver E-02dabfb6), S15 elevated (driver E-718f572c), no HITL."
+  "notes": "Agents-direct run after disruptions.json was picked: S11 elevated (the delivery-history model sees D6's slow decline 10 days before its 2026-08-14 hit), no HITL. S15 was elevated here before the history was regenerated."
 }

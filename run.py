@@ -232,12 +232,15 @@ def _scenario(name: str) -> dict:
 
 
 def _unmet(scenario: dict) -> list[str]:
+    """Requirements this checkout cannot meet. An unknown one (``critical_day`` needs a full agent run, which
+    the demo and the dashboard's scenario list don't do) counts as unmet, so the demo falls back instead of
+    running a scenario that would show nothing."""
     files = archive.manifest().get("files") or {}
     have = {
         "news_archive": "news/gdelt.jsonl" in files and "news" not in archive.skipped_sources(),
         "disruptions": (Path(__file__).resolve().parent / "data" / "scenarios" / "disruptions.json").is_file(),
     }
-    return [need for need in scenario.get("requires") or [] if not have.get(need, True)]
+    return [need for need in scenario.get("requires") or [] if not have.get(need, False)]
 
 
 def _demo_day(graph, scenario: dict) -> dict:

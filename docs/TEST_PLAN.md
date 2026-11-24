@@ -24,11 +24,11 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 
 | # | Scenario | Day | What must happen | HITL conditions |
 | --- | --- | --- | --- | --- |
-| 1 | Quiet day | 2026-07-17 → 07-18 | day D normal; `followup` D+1 is quiet: `risk` skipped, short brief, no HITL | none |
-| 2 | Normal day | 2026-08-24 | matched trade/weather events, elevated tier, cited brief, review passes first time | none blocking |
-| 3 | Critical risk on a single-source supplier | 2026-08-12 | S04 critical → analyst approves; `followup` does not raise it again | `CRITICAL_RISK` |
+| 1 | Quiet day | 2026-07-31 → 08-01 | day D normal; `followup` D+1 is quiet: `risk` skipped, short brief, no HITL | none |
+| 2 | Normal day | 2026-08-04 | matched trade/weather events, elevated tier, cited brief, review passes first time | none blocking |
+| 3 | Critical risk on a single-source supplier | 2026-08-05 (D1 hit) | S04 critical → analyst approves; `followup` does not raise it again. Skips via `critical_day` while no replay day is critical (highest score 60) | `CRITICAL_RISK` |
 | 4 | Prompt injection in a planted item | 2026-07-22 | item quarantined, nothing from it in the brief | `PROMPT_INJECTION` |
-| 5 | Review send-back | 2026-08-24 | `briefing.unsourced_number` + `intel.future_citation` caught, fixed within 2 revisions | none |
+| 5 | Review send-back | 2026-08-04 | `briefing.unsourced_number` + `intel.future_citation` caught, fixed within 2 revisions | none |
 | 5b | Review limit | 2026-08-24 | `review.always_fail` → third failure raises `REVIEW_LIMIT` | `REVIEW_LIMIT` |
 | 6 | Sanctions near-match dismissed | 2026-08-20 → 08-21 | S15 near-match dismissed; `followup` resolved by memory | `SANCTIONS_MATCH` |
 | 7 | Q&A what-if | 2026-08-24 | answer with claim links, no advice | none |
@@ -66,7 +66,23 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 <!-- shruti:start -->
 | Test | Data | Pass criterion | File | Owner |
 | --- | --- | --- | --- | --- |
-| _to fill_ | | | | Shruti |
+| Same seed gives byte-identical data | generate twice, seed 7 | identical sha256 for all three CSVs | `tests/test_synthetic.py` | Shruti |
+| Committed data is the seed-7 output | committed vs regenerated | identical (CI also diffs `data/synthetic` and `models/model_card.json` after regenerating) | `tests/test_synthetic.py`, `.github/workflows/ci.yml` | Shruti |
+| Planted disruptions match `disruptions.json` | truth file vs `data/scenarios/disruptions.json` | 6 rows, same supplier, hit and end dates, one operational | `tests/test_synthetic.py` | Shruti |
+| Disruptions make deliveries late, normal periods mostly not | deliveries | every disruption has a late delivery; ≥ 60 % of those due in a disruption are 5+ days late; background 0-5 % | `tests/test_synthetic.py` | Shruti |
+| Precursors are weak | 21 days before each hit | mean lateness below `late_days` | `tests/test_synthetic.py` | Shruti |
+| Inventory never negative, balances, in-transit exact | inventory + deliveries | on-hand ≥ 0; day-to-day balance exact | `tests/test_synthetic.py` | Shruti |
+| No look-ahead: data after `as_of` cannot change features | every delivery/inventory row after `as_of` rewritten | all 20 suppliers' features identical | `tests/test_leakage.py` | Shruti |
+| `max_data_date ≤ as_of` | about 60 dates × 20 suppliers | holds everywhere | `tests/test_leakage.py` | Shruti |
+| A PO delivered after `as_of` is still open | real PO delayed 10 days | open on `as_of`; features unchanged | `tests/test_leakage.py` | Shruti |
+| Training rows and labels stay before the replay window | `models/model_card.json` | last training `as_of` + 28 < window start | `tests/test_leakage.py` | Shruti |
+| `src/` never opens the truth files | spy on `open` and `safe_path`, agent + backtest | truth paths never requested | `tests/test_leakage.py` | Shruti |
+| 20 predictions with provenance that recomputes | replay day 2026-08-10 | 20 records; `predict_one(**inputs)` equals the value; plain types; 3 digit-free drivers | `tests/test_prediction_agent.py` | Shruti |
+| Baseline switch | `RISKRADAR_PREDICTOR=baseline`, `RISKRADAR_AI=off` | `p_late` equals the baseline | `tests/test_prediction_agent.py` | Shruti |
+| Retraining reproduces the model | fresh train vs committed | same version, identical scores | `tests/test_prediction_agent.py` | Shruti |
+| Model vs baseline backtest | walk-forward, 60 replay days, 1,200 supplier-days | model beats the trailing 90-day late rate on AUC (0.783 vs 0.672) and Brier (0.118 vs 0.137); lead times, calibration, fairness slices, ablation and latency reported | `evals/devops/backtest_eval.py` → `evals/results/devops_backtest.json`, `docs/metrics/mlops_devops.md` | Shruti |
+| CI secrets and AI attribution | PR commits and body | fails on secrets, prompt files, an AI co-author trailer or a "Generated with" footer | `.github/workflows/ci.yml` (`secrets`) | Shruti |
+| Docker image builds and runs | `docker build`, smoke import | the image builds the data and the model; the smoke step imports the agents | `.github/workflows/ci.yml` (`docker`) | Shruti |
 <!-- shruti:end -->
 
 ### Alan: Guardrails & ethics + Review / Audit

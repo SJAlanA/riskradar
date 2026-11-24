@@ -1,10 +1,10 @@
 {
   "name": "disruption_gbm",
-  "version": "gbm-58a21678",
+  "version": "gbm-6c1d029c",
   "seed": 7,
   "algorithm": "sklearn 1.9.1 HistGradientBoostingClassifier",
   "hyperparameters": {
-    "learning_rate": 0.03,
+    "learning_rate": 0.1,
     "max_leaf_nodes": 31,
     "min_samples_leaf": 40,
     "l2_regularization": 1.0,
@@ -19,7 +19,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5632
+      "validation_auc": 0.5428
     },
     {
       "params": {
@@ -28,7 +28,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5648
+      "validation_auc": 0.5314
     },
     {
       "params": {
@@ -37,7 +37,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5859
+      "validation_auc": 0.5637
     },
     {
       "params": {
@@ -46,7 +46,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.4788
+      "validation_auc": 0.5183
     },
     {
       "params": {
@@ -55,7 +55,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5046
+      "validation_auc": 0.5587
     },
     {
       "params": {
@@ -64,7 +64,7 @@
         "min_samples_leaf": 40,
         "l2_regularization": 1.0
       },
-      "validation_auc": 0.5821
+      "validation_auc": 0.5854
     }
   ],
   "target": "1 if a delivery due in (as_of, as_of + horizon_days] is >= late_days late",
@@ -83,8 +83,8 @@
     "rows": 2140
   },
   "positive_rate": {
-    "training": 0.1243,
-    "validation": 0.0855
+    "training": 0.1349,
+    "validation": 0.1051
   },
   "features": [
     "late_rate_30d",
@@ -105,7 +105,7 @@
   ],
   "unobserved_features": [],
   "excluded_features": [],
-  "threshold": 0.526254,
+  "threshold": 0.420891,
   "threshold_rule": "best F1 on validation with at most 5 false alarms per 100 supplier-days",
   "baseline": {
     "version": "baseline-late-rate-90d",
@@ -113,17 +113,17 @@
   },
   "validation_metrics": {
     "model": {
-      "auc": 0.5859,
-      "brier": 0.1021,
-      "precision": 0.0233,
-      "recall": 0.0109,
-      "threshold": 0.526254
+      "auc": 0.5854,
+      "brier": 0.1201,
+      "precision": 0.1705,
+      "recall": 0.0978,
+      "threshold": 0.420891
     },
     "baseline": {
-      "auc": 0.5639,
-      "brier": 0.1009,
+      "auc": 0.5855,
+      "brier": 0.1172,
       "precision": 0.1712,
-      "recall": 0.1038,
+      "recall": 0.0844,
       "threshold": 0.583333
     }
   }

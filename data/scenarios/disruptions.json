@@ -1,0 +1,68 @@
+[
+  {
+    "disruption_id": "D1",
+    "supplier_id": "S04",
+    "kind": "weather",
+    "duration_days": 12,
+    "cause_item_id": "GDELT-2ae6914f40",
+    "cause_url": "https://bocanewsnow.com/2026/07/15/national-hurricane-center-watching-two-systems-gulf-of-mexico-and-atlantic/",
+    "event_date": "2026-07-15",
+    "hit_date": "2026-08-05",
+    "note": "National Hurricane Center Watching Two Systems, Gulf of Mexico And Atlantic (picked by terms [['hurricane', 'tropical storm'], ['houston', 'texas', 'gulf coast', 'gulf of mexico']])"
+  },
+  {
+    "disruption_id": "D2",
+    "supplier_id": "S05",
+    "kind": "weather",
+    "duration_days": 10,
+    "cause_item_id": "GDELT-17a78a1e0b",
+    "cause_url": "https://wtvbam.com/2026/06/25/heavy-rains-from-nearby-typhoon-pound-taiwan-200-to-be-evacuated-on-east-coast/",
+    "event_date": "2026-06-25",
+    "hit_date": "2026-07-16",
+    "note": "Heavy rains from nearby typhoon pound Taiwan, 200 to be evacuated on east coast (picked by terms [['typhoon'], ['taiwan', 'kaohsiung']])"
+  },
+  {
+    "disruption_id": "D3",
+    "supplier_id": "S15",
+    "kind": "export_control",
+    "duration_days": 21,
+    "cause_item_id": "GDELT-f554a3cb6f",
+    "cause_url": "https://www.scmp.com/economy/china-economy/article/3358238/china-offers-rewards-reporting-rare-earth-export-control-violations",
+    "event_date": "2026-06-24",
+    "hit_date": "2026-07-15",
+    "note": "China offers rewards for reporting rare earth export control violations (picked by terms [['export control', 'export ban', 'export restriction', 'entity list'], ['china', 'chinese'], ['rare earth', 'rare-earth', 'magnet']])"
+  },
+  {
+    "disruption_id": "D4",
+    "supplier_id": "S10",
+    "kind": "tariff",
+    "duration_days": 14,
+    "cause_item_id": "GDELT-adf07f2c74",
+    "cause_url": "https://www.theglobeandmail.com/business/article-algoma-steel-doubles-down-on-canada-as-us-tariffs-constrain-shipments/",
+    "event_date": "2026-07-31",
+    "hit_date": "2026-08-21",
+    "note": "Algoma Steel doubles down on Canada as U.S. tariffs constrain shipments (picked by terms [['tariff', 'duty', 'duties', 'antidumping', 'section 232'], ['canada', 'canadian'], ['steel']])"
+  },
+  {
+    "disruption_id": "D5",
+    "supplier_id": "S08",
+    "kind": "logistics",
+    "duration_days": 10,
+    "cause_item_id": "GDELT-df041b055e",
+    "cause_url": "https://indianexpress.com/article/weather/rain-monsoon-mumbai-maharashtra-southwest-thunderstorm-imd-india-10756302/",
+    "event_date": "2026-06-25",
+    "hit_date": "2026-07-16",
+    "note": "Monsoon Update: Heavy Rainfall Likely in Mumbai, Tamil Nadu and North India (picked by terms [['flood', 'flooding', 'monsoon', 'port strike', 'cyclone'], ['chennai', 'tamil nadu']])"
+  },
+  {
+    "disruption_id": "D6",
+    "supplier_id": "S11",
+    "kind": "operational",
+    "duration_days": 20,
+    "cause_item_id": null,
+    "cause_url": null,
+    "event_date": "2026-07-24",
+    "hit_date": "2026-08-14",
+    "note": "Gradual decline at S11 with no news signal: only the delivery-history model can see it coming."
+  }
+]

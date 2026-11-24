@@ -91,7 +91,16 @@ _Parth to fill: 1-2 user stories, a success metric, open decisions._
 <!-- shruti:start -->
 **Agent and focus area.** Prediction agent (gradient-boosting model vs baseline, backtest); synthetic data, Docker, CI/CD.
 
-_Shruti to fill: 1-2 user stories, a success metric, open decisions._
+**User stories.**
+- As an analyst, I see each supplier's chance of a late delivery in the next four weeks, with the three things that drive it, and I can click through to the model version and inputs that produced the number.
+- As the team, we rebuild the data, the model and every metric from one seed with one command (`make reproduce`), and CI fails if anything committed no longer matches.
+
+**Success metric.** The model beats the trailing 90-day late-rate baseline on the 60 replay days: AUC 0.783 vs 0.672, Brier 0.118 vs 0.137, recall 0.39 vs 0.04 at under 4 false alarms per 100 supplier-days. It flags 2 of the 6 planted disruptions 14-28 days early (D4 and the operational D6); the charter target of 4 of 6 is for the whole system, not the model alone.
+
+**Open decisions.**
+- Quiet-day threshold: Ishitha raised `quiet_day.max_p_late_change` from 0.05 to 0.15 (PR #11). Confirm 0.15, or a smoothed `p_late` instead.
+- Disruption dates: `scripts/pick_disruptions.py` takes the earliest matching archive item, so D2, D3 and D5 hit on the first two days of the replay and no in-window warning is possible for them. Keep it (and report it), or re-pick with Parth.
+- Fairness: European suppliers get a 25 % false-alarm rate vs at most 2.4 % elsewhere (suspected seasonal confound). Add a season feature and re-check the slice.
 <!-- shruti:end -->
 
 ### Alan: Review / Audit + guardrails & ethics
