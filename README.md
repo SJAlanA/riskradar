@@ -24,7 +24,34 @@ python run.py --demo            # scripted demo, under 3 minutes
 make dashboard                  # http://localhost:8000
 ```
 
-Or on a clean machine with Docker: `docker compose up` runs the full replay once and serves the dashboard on http://localhost:8000.
+### With Docker (nothing else to install)
+
+Needs Docker Desktop (or Docker Engine with the Compose plugin). From a fresh clone:
+
+```bash
+git clone https://github.com/SJAlanA/riskradar.git && cd riskradar
+docker compose up --build
+```
+
+- **Build** (about 6 minutes the first time, image about 1.1 GB): installs the pinned requirements, generates the synthetic history and trains the model (seed 7) inside the image.
+- **`replay` service**: runs all 60 replay days once, offline, and exits with `replay replay: 60 days, 0 escalated` (about 9 minutes on a laptop). Each day logs a line such as `2026-08-14 complete: flagged S11=elevated; ...`. Cases for a human wait in the review queue.
+- **`dashboard` service**: open http://localhost:8000 as soon as it starts. Days appear as the replay writes them; refresh to see more.
+
+Run any command from the table below inside the same containers, sharing the replay's results:
+
+```bash
+docker compose run --rm replay python run.py --demo                                  # scripted demo, about 15 s
+docker compose run --rm replay python run.py --scenario demo/scenarios/scenario_6.json
+docker compose run --rm replay python run.py --pending                               # open review cases
+docker compose run --rm replay python run.py --qa "What if S04 is delayed 3 weeks?" --as-of 2026-08-20
+docker compose run --rm replay python run.py --backtest
+```
+
+After `--demo`, the dashboard is already running: go to http://localhost:8000, open the review queue and resolve the case it names.
+
+- **Online mode (optional):** `cp .env.example .env`, set `ANTHROPIC_API_KEY`, keep `RISKRADAR_OFFLINE=0`, then `docker compose up`. Without a key everything stays offline.
+- **Stop:** `Ctrl+C`, or `docker compose down`. **Start again from scratch** (clears the replay results and the review queue): `docker compose down -v`.
+- Port 8000 busy? Stop whatever uses it, or change the left side of `"8000:8000"` in `docker-compose.yml`.
 
 ## Using it
 
