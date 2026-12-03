@@ -5,10 +5,15 @@ Discovers ``evals/<short>/*_eval.py``. Each eval exposes ``run(mode, quick) -> d
 accepts, and one without ``run`` has its ``main()`` called. One failing eval is recorded and never stops
 the others. ``--quick`` is what CI runs: slow evals (the 60-day replay) keep their last full result.
 
-    python -m evals.run_all [--quick] [--mode offline|replay|online] [--only guardrails,devops]
+    python -m evals.run_all [--quick] [--mode offline|replay|online] [--only guardrails,devops] [--jobs 4]
 
 ``--mode offline`` forces ``RISKRADAR_OFFLINE=1``; ``replay`` sets ``RISKRADAR_LLM_CACHE=replay`` (online
 results from the committed cache, no key needed); ``online`` uses the key in the environment.
+
+Each eval's changes to ``os.environ`` are undone after it runs, so one eval's settings never leak into
+the next. ``--jobs N`` (Shruti, for ``make reproduce``) runs each area in its own process, up to N at a time, then the
+evals in ``RUN_LAST`` (they read other evals' results or saved replays), then writes ``docs/metrics.md``
+once. The default ``--jobs 1`` runs everything in one process in discovery order, as before.
 """
 
 from __future__ import annotations
@@ -18,9 +23,12 @@ import importlib.util
 import inspect
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -31,6 +39,9 @@ METRICS_MD = ROOT / "docs" / "metrics.md"
 START, END = "<!-- run_all:start -->", "<!-- run_all:end -->"
 SKIP_DIRS = {"results", "labelling", "traces", "__pycache__"}
 META = {"eval", "git_commit", "timestamp", "mode", "seed"}
+#: With ``--jobs``, these run after every other eval: bias_eval reads the backtest's fairness slices and
+#: replay_audit_eval audits the newest saved replay.
+RUN_LAST = ("guardrails/bias_eval.py", "guardrails/replay_audit_eval.py")
 
 
 def discover(only: set[str] | None = None) -> list[Path]:
@@ -71,25 +82,95 @@ def _call(module, mode: str, quick: bool):
     return run(**kwargs)
 
 
-def run_all(mode: str = "offline", quick: bool = False, only: set[str] | None = None) -> list[dict]:
+def _set_mode(mode: str) -> None:
     if mode == "offline":
         os.environ["RISKRADAR_OFFLINE"] = "1"
     elif mode == "replay":
         os.environ["RISKRADAR_LLM_CACHE"] = "replay"
     os.environ.setdefault("RISK_TOOLS_INPROCESS", "1")
+
+
+def run_all(
+    mode: str = "offline",
+    quick: bool = False,
+    only: set[str] | None = None,
+    jobs: int = 1,
+    paths: list[Path] | None = None,
+    write_metrics: bool = True,
+) -> list[dict]:
+    _set_mode(mode)
+    found = paths if paths is not None else discover(only)
+    if jobs > 1 and paths is None:
+        summary = _run_parallel(found, mode, quick, jobs)
+    else:
+        summary = _run_paths(found, mode, quick)
+    if write_metrics:
+        write_metrics_md(summary, mode, quick)
+    return summary
+
+
+def _run_parallel(found: list[Path], mode: str, quick: bool, jobs: int) -> list[dict]:
+    """One child process per area (its evals in order), then ``RUN_LAST`` here; summary in discovery order."""
+    last = [p for p in found if p.relative_to(EVALS).as_posix() in RUN_LAST]
+    groups: dict[str, list[Path]] = {}
+    for path in found:
+        if path not in last:
+            groups.setdefault(path.parent.name, []).append(path)
+
+    def child(area: str, paths: list[Path]) -> list[dict]:
+        print(f"{area}: {len(paths)} evals started in their own process", flush=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "summary.json"
+            cmd = [sys.executable, "-m", "evals.run_all", "--mode", mode, "--summary-json", str(out),
+                   "--paths", ",".join(p.relative_to(ROOT).as_posix() for p in paths)]  # fmt: skip
+            proc = subprocess.run(
+                cmd + (["--quick"] if quick else []), check=False, cwd=ROOT, capture_output=True, text=True
+            )
+            print(proc.stdout + proc.stderr, end="", flush=True)
+            if out.is_file():
+                return json.loads(out.read_text(encoding="utf-8"))
+            status = f"error: {area} process exited {proc.returncode} without a summary"
+            return [{"eval": p.relative_to(ROOT).as_posix(), "status": status, "seconds": 0.0} for p in paths]
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        done = [row for rows in pool.map(lambda kv: child(*kv), groups.items()) for row in rows]
+    done += _run_paths(last, mode, quick)
+    order = {p.relative_to(ROOT).as_posix(): i for i, p in enumerate(found)}
+    return sorted(done, key=lambda s: order.get(s["eval"], len(order)))
+
+
+def _restore(saved_env: dict[str, str]) -> None:
+    """Undo an eval's changes to the environment, so it cannot leak into the evals after it.
+
+    The comms evals point ``RISKRADAR_INVENTORY_CSV`` at a fixture and leave it set; without this, every
+    later eval in the same process scored suppliers on the fixture inventory (DATA_CONFLICT on every
+    scenario day). The persistent risk_tools server read its environment at start, so it is stopped too.
+    """
+    if dict(os.environ) == saved_env:
+        return
+    os.environ.clear()
+    os.environ.update(saved_env)
+    client = sys.modules.get("src.tools.risk_client")
+    if client is not None and hasattr(client, "shutdown"):
+        client.shutdown()
+
+
+def _run_paths(found: list[Path], mode: str, quick: bool) -> list[dict]:
     summary = []
-    for path in discover(only):
+    for path in found:
         rel = path.relative_to(ROOT).as_posix()
         started = time.perf_counter()
+        saved_env = dict(os.environ)
         try:
             out = _call(_load(path), mode, quick)
             status = (out or {}).get("status", "ok") if isinstance(out, dict) else "ok"
         except Exception as exc:  # noqa: BLE001 - one broken eval must not stop the others
             status = f"error: {type(exc).__name__}: {exc}"
             traceback.print_exc()
+        finally:
+            _restore(saved_env)
         summary.append({"eval": rel, "status": status, "seconds": round(time.perf_counter() - started, 1)})
         print(f"{rel:<48} {status[:70]:<70} {summary[-1]['seconds']:>7}s", flush=True)
-    write_metrics_md(summary, mode, quick)
     return summary
 
 
@@ -174,9 +255,16 @@ def main() -> None:
     parser.add_argument("--quick", action="store_true", help="fast evals only (CI); slow ones keep their last result")
     parser.add_argument("--mode", default="offline", choices=["offline", "replay", "online"])
     parser.add_argument("--only", help="comma-separated short area names, e.g. guardrails,devops")
+    parser.add_argument("--jobs", type=int, default=1, help="run areas in up to N parallel processes")
+    parser.add_argument("--paths", help=argparse.SUPPRESS)  # child process of --jobs: these eval files only
+    parser.add_argument("--summary-json", help=argparse.SUPPRESS)  # child: write the summary here, not metrics.md
     args = parser.parse_args()
     only = {a.strip() for a in args.only.split(",")} if args.only else None
-    summary = run_all(args.mode, args.quick, only)
+    paths = [ROOT / p for p in args.paths.split(",")] if args.paths else None
+    summary = run_all(args.mode, args.quick, only, args.jobs, paths, write_metrics=not args.summary_json)
+    if args.summary_json:
+        Path(args.summary_json).write_text(json.dumps(summary), encoding="utf-8")
+        sys.exit(0)
     errors = [s for s in summary if s["status"].startswith("error")]
     print(f"\n{len(summary)} evals, {len(errors)} errors; tables in {METRICS_MD.relative_to(ROOT)}")
     sys.exit(1 if errors else 0)
