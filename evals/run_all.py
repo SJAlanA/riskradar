@@ -12,8 +12,7 @@ results from the committed cache, no key needed); ``online`` uses the key in the
 
 Each eval's changes to ``os.environ`` are undone after it runs, so one eval's settings never leak into
 the next. ``--jobs N`` (Shruti, for ``make reproduce``) runs each area in its own process, up to N at a time, then the
-evals in ``RUN_LAST`` (they read other evals' results or saved replays), then writes ``docs/metrics.md``
-once. The default ``--jobs 1`` runs everything in one process in discovery order, as before.
+evals in ``RUN_LAST`` (they read other areas' results), then writes ``docs/metrics.md`` once. The default ``--jobs 1`` runs everything in one process in discovery order, as before.
 """
 
 from __future__ import annotations
@@ -39,9 +38,10 @@ METRICS_MD = ROOT / "docs" / "metrics.md"
 START, END = "<!-- run_all:start -->", "<!-- run_all:end -->"
 SKIP_DIRS = {"results", "labelling", "traces", "__pycache__"}
 META = {"eval", "git_commit", "timestamp", "mode", "seed"}
-#: With ``--jobs``, these run after every other eval: bias_eval reads the backtest's fairness slices and
-#: replay_audit_eval audits the newest saved replay.
-RUN_LAST = ("guardrails/bias_eval.py", "guardrails/replay_audit_eval.py")
+#: With ``--jobs``, these run after every other eval: bias_eval reads the backtest's and the early-warning
+#: eval's results. (replay_audit_eval stays in its area: it audits the newest saved replay, which is one of
+#: early_warning_eval's 60-day replays, as in a serial run.)
+RUN_LAST = ("guardrails/bias_eval.py",)
 
 
 def discover(only: set[str] | None = None) -> list[Path]:
