@@ -39,6 +39,7 @@ def create_app(graph=None) -> Flask:
         fmt=format_value,
         claim_for=data.claim_for,
         run_label=data.run_label,
+        unmet_text=data.unmet_text,
     )
 
     def g():

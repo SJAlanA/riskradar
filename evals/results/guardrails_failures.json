@@ -3,121 +3,121 @@
     {
       "disruption_id": "D1",
       "supplier_id": "S04",
-      "hit_date": "2026-08-12",
+      "hit_date": "2026-08-05",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "suspected_cause": "never elevated in the window (max score 35; elevated needs 40)",
       "arm": "model"
     },
     {
       "disruption_id": "D2",
       "supplier_id": "S05",
-      "hit_date": "2026-08-18",
+      "hit_date": "2026-07-16",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 2; elevated needs 40)",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
       "arm": "model"
     },
     {
-      "disruption_id": "D4",
-      "supplier_id": "S10",
-      "hit_date": "2026-08-30",
+      "disruption_id": "D3",
+      "supplier_id": "S15",
+      "hit_date": "2026-07-15",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
       "arm": "model"
     },
     {
       "disruption_id": "D5",
       "supplier_id": "S08",
-      "hit_date": "2026-09-05",
+      "hit_date": "2026-07-16",
+      "kind": "missed_disruption",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
+      "arm": "model"
+    },
+    {
+      "disruption_id": "D1",
+      "supplier_id": "S04",
+      "hit_date": "2026-08-05",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 35; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D2",
+      "supplier_id": "S05",
+      "hit_date": "2026-07-16",
+      "kind": "missed_disruption",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D3",
+      "supplier_id": "S15",
+      "hit_date": "2026-07-15",
+      "kind": "missed_disruption",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D4",
+      "supplier_id": "S10",
+      "hit_date": "2026-08-21",
+      "kind": "missed_disruption",
+      "suspected_cause": "never elevated in the window (max score 32; elevated needs 40)",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D5",
+      "supplier_id": "S08",
+      "hit_date": "2026-07-16",
+      "kind": "missed_disruption",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
+      "arm": "baseline"
+    },
+    {
+      "disruption_id": "D6",
+      "supplier_id": "S11",
+      "hit_date": "2026-08-14",
       "kind": "missed_disruption",
       "suspected_cause": "never elevated in the window (max score 25; elevated needs 40)",
-      "arm": "model"
-    },
-    {
-      "disruption_id": "D1",
-      "supplier_id": "S04",
-      "hit_date": "2026-08-12",
-      "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
-      "arm": "baseline"
-    },
-    {
-      "disruption_id": "D2",
-      "supplier_id": "S05",
-      "hit_date": "2026-08-18",
-      "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 0; elevated needs 40)",
-      "arm": "baseline"
-    },
-    {
-      "disruption_id": "D3",
-      "supplier_id": "S15",
-      "hit_date": "2026-08-24",
-      "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 16; elevated needs 40)",
-      "arm": "baseline"
-    },
-    {
-      "disruption_id": "D4",
-      "supplier_id": "S10",
-      "hit_date": "2026-08-30",
-      "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 24; elevated needs 40)",
-      "arm": "baseline"
-    },
-    {
-      "disruption_id": "D5",
-      "supplier_id": "S08",
-      "hit_date": "2026-09-05",
-      "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
-      "arm": "baseline"
-    },
-    {
-      "disruption_id": "D6",
-      "supplier_id": "S11",
-      "hit_date": "2026-08-14",
-      "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 21; elevated needs 40)",
       "arm": "baseline"
     },
     {
       "disruption_id": "D1",
       "supplier_id": "S04",
-      "hit_date": "2026-08-12",
+      "hit_date": "2026-08-05",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "suspected_cause": "never elevated in the window (max score 35; elevated needs 40)",
       "arm": "ai_off"
     },
     {
       "disruption_id": "D2",
       "supplier_id": "S05",
-      "hit_date": "2026-08-18",
+      "hit_date": "2026-07-16",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 0; elevated needs 40)",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
       "arm": "ai_off"
     },
     {
       "disruption_id": "D3",
       "supplier_id": "S15",
-      "hit_date": "2026-08-24",
+      "hit_date": "2026-07-15",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 16; elevated needs 40)",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
       "arm": "ai_off"
     },
     {
       "disruption_id": "D4",
       "supplier_id": "S10",
-      "hit_date": "2026-08-30",
+      "hit_date": "2026-08-21",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 24; elevated needs 40)",
+      "suspected_cause": "never elevated in the window (max score 32; elevated needs 40)",
       "arm": "ai_off"
     },
     {
       "disruption_id": "D5",
       "supplier_id": "S08",
-      "hit_date": "2026-09-05",
+      "hit_date": "2026-07-16",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 18; elevated needs 40)",
+      "suspected_cause": "the 14-28 day window falls before the replay starts",
       "arm": "ai_off"
     },
     {
@@ -125,7 +125,7 @@
       "supplier_id": "S11",
       "hit_date": "2026-08-14",
       "kind": "missed_disruption",
-      "suspected_cause": "never elevated in the window (max score 21; elevated needs 40)",
+      "suspected_cause": "never elevated in the window (max score 25; elevated needs 40)",
       "arm": "ai_off"
     }
   ],
@@ -246,6 +246,2686 @@
       "arm": "rules_v1"
     }
   ],
-  "scenarios": [],
+  "replay_audit": [
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4224606"
+    },
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "15"
+    },
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "13974762"
+    },
+    {
+      "day": "2026-07-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "115961"
+    },
+    {
+      "day": "2026-07-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "48"
+    },
+    {
+      "day": "2026-07-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "543277"
+    },
+    {
+      "day": "2026-07-18",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-18",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "52"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "52"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "250575"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1401058"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4228451"
+    },
+    {
+      "day": "2026-07-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "132506281"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "26"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "60577701"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "50"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "100"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202607"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260721"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3098801"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "321270"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-07-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "8"
+    },
+    {
+      "day": "2026-07-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260722"
+    },
+    {
+      "day": "2026-07-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "203"
+    },
+    {
+      "day": "2026-07-22",
+      "where": "brief",
+      "kind": "uncited_event",
+      "detail": "E-1105eb0a"
+    },
+    {
+      "day": "2026-07-23",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-23",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-23",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-07-23",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "000"
+    },
+    {
+      "day": "2026-07-23",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "13981337"
+    },
+    {
+      "day": "2026-07-23",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "132567504"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260724"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1821964"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "132594207"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "71261425"
+    },
+    {
+      "day": "2026-07-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "203122"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1906"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "500000"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "34935"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16758584"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3361978"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4234046"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "27"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-07-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2620764"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "28"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "27"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-07-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10822527"
+    },
+    {
+      "day": "2026-07-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "12"
+    },
+    {
+      "day": "2026-07-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-07-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "224951"
+    },
+    {
+      "day": "2026-07-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "104031708"
+    },
+    {
+      "day": "2026-07-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-30",
+      "where": "brief",
+      "kind": "uncited_event",
+      "detail": "E-fb87ee77"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260731"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "210"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1811735"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3362590"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "062057000"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16018857"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "49"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "000"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "31"
+    },
+    {
+      "day": "2026-07-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3092054"
+    },
+    {
+      "day": "2026-08-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260802"
+    },
+    {
+      "day": "2026-08-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "60"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "40"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "03"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "103260803112706093"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "518395"
+    },
+    {
+      "day": "2026-08-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "425"
+    },
+    {
+      "day": "2026-08-04",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "9.7292689"
+    },
+    {
+      "day": "2026-08-04",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "279222720"
+    },
+    {
+      "day": "2026-08-04",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16782702"
+    },
+    {
+      "day": "2026-08-04",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-04",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "132850365"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4240046"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260805"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3129432"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "323073"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260804"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "38"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608050011"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608050011"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1966"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "48"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4240816"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3296974"
+    },
+    {
+      "day": "2026-08-05",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "100"
+    },
+    {
+      "day": "2026-08-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "06082026"
+    },
+    {
+      "day": "2026-08-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "06"
+    },
+    {
+      "day": "2026-08-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "06"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3363262"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "13"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "37524911"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-08-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "7"
+    },
+    {
+      "day": "2026-08-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4244061"
+    },
+    {
+      "day": "2026-08-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "134856873"
+    },
+    {
+      "day": "2026-08-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1300"
+    },
+    {
+      "day": "2026-08-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "118640574"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1367884"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "000"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "279224697"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1.500636295"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2875"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "6"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "7"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "880"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4816"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "9"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "575660"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "65183"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "35549"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "323705"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260810"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260810"
+    },
+    {
+      "day": "2026-08-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10836551"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608110008"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608110008"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "12"
+    },
+    {
+      "day": "2026-08-11",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2003862349"
+    },
+    {
+      "day": "2026-08-12",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16"
+    },
+    {
+      "day": "2026-08-13",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-13",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-13",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-13",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "13"
+    },
+    {
+      "day": "2026-08-14",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-14",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-14",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-08-14",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-08-14",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "6"
+    },
+    {
+      "day": "2026-08-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-15",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "14"
+    },
+    {
+      "day": "2026-08-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "35.1796"
+    },
+    {
+      "day": "2026-08-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "129.0756"
+    },
+    {
+      "day": "2026-08-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-16",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "17"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2027"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "17"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "14198"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-17",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "17"
+    },
+    {
+      "day": "2026-08-18",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "17"
+    },
+    {
+      "day": "2026-08-18",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "50"
+    },
+    {
+      "day": "2026-08-18",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4030330"
+    },
+    {
+      "day": "2026-08-18",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10326081821130829"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "18"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "103260819092748827"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16818194"
+    },
+    {
+      "day": "2026-08-19",
+      "where": "brief",
+      "kind": "uncited_event",
+      "detail": "E-758e1703"
+    },
+    {
+      "day": "2026-08-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20"
+    },
+    {
+      "day": "2026-08-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-20",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "272856"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260821"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3036948"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-08-21",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "8561787294454"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260822"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "94"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "0"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "51460"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "8"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "6365"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3"
+    },
+    {
+      "day": "2026-08-22",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "8"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "22.6273"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "120.3014"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "35.1796"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "129.0756"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "375"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "103260824201432524"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "5"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "9"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3365073"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "933"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-24",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "25"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3038790"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3307749"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "25"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16832211"
+    },
+    {
+      "day": "2026-08-25",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "9866181"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "06"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16003"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "26"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "226085"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3806798"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21362"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "14015507"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260826"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "6048041"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "14"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "26"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "74"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "41"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "9"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1403"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "163"
+    },
+    {
+      "day": "2026-08-26",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4257451"
+    },
+    {
+      "day": "2026-08-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4038616"
+    },
+    {
+      "day": "2026-08-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "063605000"
+    },
+    {
+      "day": "2026-08-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "133346162"
+    },
+    {
+      "day": "2026-08-27",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "214000239"
+    },
+    {
+      "day": "2026-08-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "131849881"
+    },
+    {
+      "day": "2026-08-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "134844901"
+    },
+    {
+      "day": "2026-08-28",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "150542"
+    },
+    {
+      "day": "2026-08-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-08-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608290013"
+    },
+    {
+      "day": "2026-08-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "202608290013"
+    },
+    {
+      "day": "2026-08-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-29",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "28"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "30"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "3000"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "30"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-30",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "30"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "22.6273"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "120.3014"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "35.1796"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "129.0756"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "31"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16848848"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4261556"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026083139"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "91"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "31"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "538"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-08-31",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "31"
+    },
+    {
+      "day": "2026-09-01",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1798721"
+    },
+    {
+      "day": "2026-09-01",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "41"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "24"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "21"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "06"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "16003"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "09"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "02"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "7"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "83573"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "326311"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260902"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "897025"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20"
+    },
+    {
+      "day": "2026-09-02",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "897025"
+    },
+    {
+      "day": "2026-09-03",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "443"
+    },
+    {
+      "day": "2026-09-04",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "6603"
+    },
+    {
+      "day": "2026-09-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "48"
+    },
+    {
+      "day": "2026-09-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "61"
+    },
+    {
+      "day": "2026-09-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "4266151"
+    },
+    {
+      "day": "2026-09-06",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "04092026"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "22.6273"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "120.3014"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "35.1796"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "129.0756"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "10"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "17"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "45"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "599031"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "09"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260907"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "205"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "07092026"
+    },
+    {
+      "day": "2026-09-07",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "204075"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260826"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "6048041"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "14"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "26"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "74"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "41"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "9"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1403"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1276836"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1276836"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1276836"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "103260908113343813"
+    },
+    {
+      "day": "2026-09-08",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "20260908"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "08"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "31"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "123661"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "100"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "09"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "09"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "126090901476"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "1"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "2026"
+    },
+    {
+      "day": "2026-09-09",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "80"
+    },
+    {
+      "day": "2026-09-10",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "339970"
+    },
+    {
+      "day": "2026-09-12",
+      "where": "brief",
+      "kind": "untagged_number",
+      "detail": "101789193266253"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "scenario_11",
+      "failures": [
+        "AssertionError: unexpected blocking HITL REVIEW_LIMIT (Review failed 3 times. Open issues: missing_escalation. Approve to publish with the issues listed, send the work back once more, or stop.)"
+      ],
+      "suspected_cause": "see failures"
+    }
+  ],
   "seeded_errors": []
 }

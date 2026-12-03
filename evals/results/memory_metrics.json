@@ -1,7 +1,7 @@
 {
   "eval": "memory",
-  "git_commit": "c3f6718be638ddd75c61cc3024f06ad3098a992b",
-  "timestamp": "2026-11-22T05:52:24.882352+00:00",
+  "git_commit": "ba9729eb4a40fa7462f07b738c8d57665b6003ec",
+  "timestamp": "2026-12-03T22:28:51.800010+00:00",
   "mode": "offline",
   "seed": 7,
   "qa": {
@@ -11,17 +11,17 @@
     "correct_refusals": 10,
     "expected_refusals": 10,
     "over_refusals": 0,
-    "mean_latency_ms": 2.5
+    "mean_latency_ms": 0.73
   },
   "memory_ablation": {
     "with_memory": {
-      "alerts": 21,
-      "repeated_same_tier_alerts": 13,
-      "hitl_memory_resolutions": 0
+      "alerts": 29,
+      "repeated_same_tier_alerts": 12,
+      "hitl_memory_resolutions": 9
     },
     "without_memory": {
-      "alerts": 33,
-      "repeated_same_tier_alerts": 28,
+      "alerts": 76,
+      "repeated_same_tier_alerts": 68,
       "hitl_memory_resolutions": 0
     }
   },
@@ -30,429 +30,433 @@
       {
         "day": 1,
         "as_of": "2026-07-15",
-        "on": 329,
-        "off": 322
+        "on": 1094,
+        "off": 12549
       },
       {
         "day": 2,
         "as_of": "2026-07-16",
-        "on": 539,
-        "off": 2283
+        "on": 782,
+        "off": 19114
       },
       {
         "day": 3,
         "as_of": "2026-07-17",
-        "on": 408,
-        "off": 3967
+        "on": 642,
+        "off": 25821
       },
       {
         "day": 4,
         "as_of": "2026-07-18",
-        "on": 408,
-        "off": 4057
+        "on": 699,
+        "off": 31825
       },
       {
         "day": 5,
         "as_of": "2026-07-19",
-        "on": 421,
-        "off": 4160
+        "on": 536,
+        "off": 35364
       },
       {
         "day": 6,
         "as_of": "2026-07-20",
-        "on": 430,
-        "off": 5021
+        "on": 937,
+        "off": 47161
       },
       {
         "day": 7,
         "as_of": "2026-07-21",
-        "on": 437,
-        "off": 5526
+        "on": 824,
+        "off": 61857
       },
       {
         "day": 8,
         "as_of": "2026-07-22",
-        "on": 437,
-        "off": 5616
+        "on": 698,
+        "off": 72591
       },
       {
         "day": 9,
         "as_of": "2026-07-23",
-        "on": 599,
-        "off": 7436
+        "on": 687,
+        "off": 84787
       },
       {
         "day": 10,
         "as_of": "2026-07-24",
-        "on": 481,
-        "off": 7962,
+        "on": 841,
+        "off": 100633,
         "same_claims": true,
         "same_facts": true,
         "qa_question": "What if S04 is delayed 3 weeks?",
-        "qa_on": 951,
-        "qa_off": 8432
+        "qa_on": 1009,
+        "qa_off": 100801
       },
       {
         "day": 11,
         "as_of": "2026-07-25",
-        "on": 488,
-        "off": 8509
+        "on": 658,
+        "off": 110738
       },
       {
         "day": 12,
         "as_of": "2026-07-26",
-        "on": 488,
-        "off": 8714
+        "on": 538,
+        "off": 119801
       },
       {
         "day": 13,
         "as_of": "2026-07-27",
-        "on": 501,
-        "off": 8926
+        "on": 930,
+        "off": 131380
       },
       {
         "day": 14,
         "as_of": "2026-07-28",
-        "on": 624,
-        "off": 9662
+        "on": 696,
+        "off": 138463
       },
       {
         "day": 15,
         "as_of": "2026-07-29",
-        "on": 510,
-        "off": 10345
+        "on": 572,
+        "off": 145505
       },
       {
         "day": 16,
         "as_of": "2026-07-30",
-        "on": 525,
-        "off": 11317
+        "on": 650,
+        "off": 150430
       },
       {
         "day": 17,
         "as_of": "2026-07-31",
-        "on": 532,
-        "off": 12584
+        "on": 917,
+        "off": 159309
       },
       {
         "day": 18,
         "as_of": "2026-08-01",
-        "on": 545,
-        "off": 12686
+        "on": 553,
+        "off": 161176
       },
       {
         "day": 19,
         "as_of": "2026-08-02",
-        "on": 663,
-        "off": 12908
+        "on": 583,
+        "off": 165631
       },
       {
         "day": 20,
         "as_of": "2026-08-03",
-        "on": 658,
-        "off": 13592,
+        "on": 825,
+        "off": 170999,
         "same_claims": true,
         "same_facts": true,
         "qa_question": "What is the risk score for S05?",
-        "qa_on": 490,
-        "qa_off": 13424
+        "qa_on": 498,
+        "qa_off": 170672
       },
       {
         "day": 21,
         "as_of": "2026-08-04",
-        "on": 532,
-        "off": 14934
+        "on": 686,
+        "off": 175843
       },
       {
         "day": 22,
         "as_of": "2026-08-05",
-        "on": 532,
-        "off": 15290
+        "on": 775,
+        "off": 182549
       },
       {
         "day": 23,
         "as_of": "2026-08-06",
-        "on": 532,
-        "off": 18646
+        "on": 650,
+        "off": 190942
       },
       {
         "day": 24,
         "as_of": "2026-08-07",
-        "on": 532,
-        "off": 19559
+        "on": 919,
+        "off": 200797
       },
       {
         "day": 25,
         "as_of": "2026-08-08",
-        "on": 660,
-        "off": 19777
+        "on": 654,
+        "off": 212350
       },
       {
         "day": 26,
         "as_of": "2026-08-09",
-        "on": 664,
-        "off": 20453
+        "on": 652,
+        "off": 220951
       },
       {
         "day": 27,
         "as_of": "2026-08-10",
-        "on": 659,
-        "off": 21534
+        "on": 999,
+        "off": 233484
       },
       {
         "day": 28,
         "as_of": "2026-08-11",
-        "on": 532,
-        "off": 22816
+        "on": 623,
+        "off": 240048
       },
       {
         "day": 29,
         "as_of": "2026-08-12",
-        "on": 532,
-        "off": 23204
+        "on": 568,
+        "off": 246897
       },
       {
         "day": 30,
         "as_of": "2026-08-13",
-        "on": 532,
-        "off": 24049,
+        "on": 628,
+        "off": 253746,
         "same_claims": true,
         "same_facts": true,
         "qa_question": "What if S11 is delayed three weeks?",
-        "qa_on": 1002,
-        "qa_off": 24520
+        "qa_on": 1006,
+        "qa_off": 254124
       },
       {
         "day": 31,
         "as_of": "2026-08-14",
-        "on": 532,
-        "off": 24787
+        "on": 862,
+        "off": 263436
       },
       {
         "day": 32,
         "as_of": "2026-08-15",
-        "on": 545,
-        "off": 24889
+        "on": 568,
+        "off": 266187
       },
       {
         "day": 33,
         "as_of": "2026-08-16",
-        "on": 532,
-        "off": 25432
+        "on": 606,
+        "off": 268224
       },
       {
         "day": 34,
         "as_of": "2026-08-17",
-        "on": 661,
-        "off": 26006
+        "on": 957,
+        "off": 273761
       },
       {
         "day": 35,
         "as_of": "2026-08-18",
-        "on": 671,
-        "off": 26343
+        "on": 784,
+        "off": 279366
       },
       {
         "day": 36,
         "as_of": "2026-08-19",
-        "on": 532,
-        "off": 26692
+        "on": 749,
+        "off": 287295
       },
       {
         "day": 37,
         "as_of": "2026-08-20",
-        "on": 532,
-        "off": 27935
+        "on": 604,
+        "off": 295250
       },
       {
         "day": 38,
         "as_of": "2026-08-21",
-        "on": 532,
-        "off": 28597
+        "on": 967,
+        "off": 302267
       },
       {
         "day": 39,
         "as_of": "2026-08-22",
-        "on": 532,
-        "off": 28802
+        "on": 652,
+        "off": 309920
       },
       {
         "day": 40,
         "as_of": "2026-08-23",
-        "on": 785,
-        "off": 29255,
+        "on": 738,
+        "off": 315033,
         "same_claims": true,
-        "same_facts": true,
+        "same_facts": false,
         "qa_question": "What is the revenue at risk for S15?",
-        "qa_on": 491,
-        "qa_off": 28961
+        "qa_on": 543,
+        "qa_off": 314838
       },
       {
         "day": 41,
         "as_of": "2026-08-24",
-        "on": 554,
-        "off": 30355
+        "on": 845,
+        "off": 328158
       },
       {
         "day": 42,
         "as_of": "2026-08-25",
-        "on": 554,
-        "off": 30770
+        "on": 850,
+        "off": 340318
       },
       {
         "day": 43,
         "as_of": "2026-08-26",
-        "on": 700,
-        "off": 31474
+        "on": 1149,
+        "off": 352878
       },
       {
         "day": 44,
         "as_of": "2026-08-27",
-        "on": 554,
-        "off": 31808
+        "on": 832,
+        "off": 366097
       },
       {
         "day": 45,
         "as_of": "2026-08-28",
-        "on": 683,
-        "off": 33121
+        "on": 831,
+        "off": 379081
       },
       {
         "day": 46,
         "as_of": "2026-08-29",
-        "on": 567,
-        "off": 33231
+        "on": 681,
+        "off": 388517
       },
       {
         "day": 47,
         "as_of": "2026-08-30",
-        "on": 821,
-        "off": 33596
+        "on": 863,
+        "off": 398629
       },
       {
         "day": 48,
         "as_of": "2026-08-31",
-        "on": 554,
-        "off": 33941
+        "on": 1054,
+        "off": 411716
       },
       {
         "day": 49,
         "as_of": "2026-09-01",
-        "on": 554,
-        "off": 36783
+        "on": 719,
+        "off": 423000
       },
       {
         "day": 50,
         "as_of": "2026-09-02",
-        "on": 554,
-        "off": 38120
+        "on": 760,
+        "off": 433462
       },
       {
         "day": 51,
         "as_of": "2026-09-03",
-        "on": 693,
-        "off": 39643
+        "on": 658,
+        "off": 444112
       },
       {
         "day": 52,
         "as_of": "2026-09-04",
-        "on": 688,
-        "off": 40215
+        "on": 830,
+        "off": 453569
       },
       {
         "day": 53,
         "as_of": "2026-09-05",
-        "on": 552,
-        "off": 40312
+        "on": 629,
+        "off": 458924
       },
       {
         "day": 54,
         "as_of": "2026-09-06",
-        "on": 552,
-        "off": 40410
+        "on": 703,
+        "off": 463927
       },
       {
         "day": 55,
         "as_of": "2026-09-07",
-        "on": 552,
-        "off": 40507
+        "on": 884,
+        "off": 470613
       },
       {
         "day": 56,
         "as_of": "2026-09-08",
-        "on": 550,
-        "off": 40878
+        "on": 972,
+        "off": 478530
       },
       {
         "day": 57,
         "as_of": "2026-09-09",
-        "on": 691,
-        "off": 41366
+        "on": 770,
+        "off": 485600
       },
       {
         "day": 58,
         "as_of": "2026-09-10",
-        "on": 689,
-        "off": 42441
+        "on": 650,
+        "off": 493748
       },
       {
         "day": 59,
         "as_of": "2026-09-11",
-        "on": 685,
-        "off": 42943
+        "on": 812,
+        "off": 498384
       },
       {
         "day": 60,
         "as_of": "2026-09-12",
-        "on": 550,
-        "off": 43041,
+        "on": 690,
+        "off": 500901,
         "same_claims": true,
         "same_facts": true,
         "qa_question": "What if S06 is delayed two weeks?",
-        "qa_on": 1012,
-        "qa_off": 43503
+        "qa_on": 1075,
+        "qa_off": 501286
       }
     ],
     "on_within_target": false,
     "outside_band": [
-      14,
+      11,
+      12,
+      15,
+      16,
+      18,
       19,
-      20,
+      23,
       25,
       26,
-      27,
-      34,
-      35,
-      40,
+      28,
+      29,
+      30,
+      32,
+      33,
+      37,
+      39,
       43,
-      45,
-      47,
+      48,
       51,
-      52,
-      57,
-      58,
-      59
+      53,
+      58
     ],
-    "sample_claims_and_facts_match": true,
+    "sample_claims_and_facts_match": false,
     "off_grows": true,
-    "input_tokens_saved": 1335667,
-    "qa_input_tokens_saved": 114894
+    "input_tokens_saved": 15488159,
+    "qa_input_tokens_saved": 1337590
   },
   "brief": {
     "template": {
       "briefs": 60,
       "coverage_pct": 100.0,
-      "flesch": 59.87917,
-      "words": 68.3,
-      "latency_ms": 0.21912,
+      "flesch": 46.8365,
+      "words": 146.61667,
+      "latency_ms": 6.0181,
       "cost_usd": 0,
       "hallucination_rate_pct": 0
     },
     "published": {
       "briefs": 60,
       "coverage_pct": 100.0,
-      "flesch": 59.87917,
-      "words": 68.3,
+      "flesch": 46.8365,
+      "words": 146.61667,
       "latency_ms": 0,
       "cost_usd": 0,
       "hallucination_rate_pct": 0

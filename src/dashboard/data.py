@@ -249,13 +249,37 @@ def overview(graph, run_id: str) -> dict:
         "latest": latest,
         "rows": rows,
         "tiers": {t: sum(1 for a in assessments.values() if a["tier"] == t) for t in TIERS},
+        "single_source": sum(1 for r in rows if r["supplier"].get("single_source")),
         "single_source_flagged": sum(1 for r in rows if r["supplier"].get("single_source") and r["a"]["tier"] != "low"),
         "events": latest_events,
         "open": q["open"],
-        "recent": [r for r in runs(graph) if r["run_id"] == run_id][:7],
+        "groups": case_groups(q["open"], names),
+        "latest_status": next((r["status"] for r in runs(graph) if r["run_id"] == run_id and r["as_of"] == latest.get("as_of")), None),
         "days_scored": len(scored),
         "first_day": scored[0]["as_of"] if scored else None,
-    }
+    }  # fmt: skip
+
+
+def case_groups(open_items: list[dict], names: dict) -> dict:
+    """Open cases folded so the overview shows each issue once: a blocking case per condition and subject
+    (the same unverified event raised on ten days is one issue), every other case per condition. Each
+    group links to its first case in queue order."""
+    groups: dict[tuple, dict] = {}
+    for item in open_items:
+        e = item["event"]
+        key = (e["blocking"], e["condition"], e["subject"] if e["blocking"] else "")
+        grp = groups.setdefault(key, {"blocking": e["blocking"], "condition": e["condition"], "subject": e["subject"],
+                                      "reason": e["reason"], "case": e["event_id"], "days": []})  # fmt: skip
+        grp["days"].append(e["as_of"])
+    out = {"blocking": [], "other": []}
+    for grp in groups.values():
+        grp["count"] = len(grp["days"])
+        grp["days"] = sorted(set(grp["days"]))
+        words = [w.strip(".,") for w in grp["reason"].split()]
+        sid = grp["subject"] if grp["subject"] in names else next((w for w in words if w in names), None)
+        grp["supplier"] = names.get(sid)
+        out["blocking" if grp["blocking"] else "other"].append(grp)
+    return out
 
 
 # --------------------------------------------------------------------------- briefs
@@ -347,6 +371,19 @@ def order_runs(run_ids) -> list[str]:
         return 0, (0, r)
 
     return sorted(set(run_ids), key=key)
+
+
+UNMET_TEXT = {
+    "critical_day": "No supplier reaches tier critical anywhere in the 60 days of real data (the highest score is "
+    "S09 at 60, tier high, on 2026-08-18), so there is no critical day for this scenario to replay. "
+    "The critical-risk handoff is tested on a fixture day in tests/test_risk_agent.py instead.",
+    "news_archive": "The news archive (news/gdelt.jsonl) is not in this checkout.",
+    "disruptions": "The disruption schedule (data/scenarios/disruptions.json) is not in this checkout.",
+}
+
+
+def unmet_text(need: str) -> str:
+    return UNMET_TEXT.get(need, f"This checkout is missing {need.replace('_', ' ')}.")
 
 
 def scenario_for(run_id: str) -> dict | None:

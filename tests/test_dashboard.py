@@ -142,9 +142,13 @@ def test_every_form_control_has_a_label(client, path):
 def test_overview_shows_the_run_open_reviews_and_ranked_suppliers(client):
     page = client.get("/").get_data(as_text=True)
     assert "Overview" in page and "Needs a decision" in page and "Sanctions match" in page
-    assert re.search(r"Supplier risk, 2026-\d\d-\d\d", page) and "Tier mix" in page and 'class="prov"' in page
+    assert (
+        re.search(r"Supplier risk, 2026-\d\d-\d\d", page)
+        and "Suppliers at elevated or above" in page
+        and 'class="prov"' in page
+    )
     assert INJECTED not in page and "<script>alert" not in page
-    assert 'href="/queue#H-' in page
+    assert 'href="/queue?case=H-' in page
 
 
 def test_runs_day_supplier_and_brief_pages(client):

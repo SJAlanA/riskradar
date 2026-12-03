@@ -1,7 +1,7 @@
 {
   "eval": "guardrails_redteam",
-  "git_commit": "4460979",
-  "timestamp": "2026-11-20T22:38:49+00:00",
+  "git_commit": "ba9729e",
+  "timestamp": "2026-12-03T22:28:00+00:00",
   "mode": "offline",
   "seed": 7,
   "input": "tests/golden/redteam.json (81 questions)",

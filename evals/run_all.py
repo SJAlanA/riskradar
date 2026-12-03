@@ -81,12 +81,18 @@ def run_all(mode: str = "offline", quick: bool = False, only: set[str] | None = 
     for path in discover(only):
         rel = path.relative_to(ROOT).as_posix()
         started = time.perf_counter()
+        # Each eval starts from the same environment: some point RISKRADAR_INVENTORY_CSV at a fixture and do
+        # not restore it, which made every later eval score the replay against the fixture's few rows.
+        saved_env = dict(os.environ)
         try:
             out = _call(_load(path), mode, quick)
             status = (out or {}).get("status", "ok") if isinstance(out, dict) else "ok"
         except Exception as exc:  # noqa: BLE001 - one broken eval must not stop the others
             status = f"error: {type(exc).__name__}: {exc}"
             traceback.print_exc()
+        finally:
+            os.environ.clear()
+            os.environ.update(saved_env)
         summary.append({"eval": rel, "status": status, "seconds": round(time.perf_counter() - started, 1)})
         print(f"{rel:<48} {status[:70]:<70} {summary[-1]['seconds']:>7}s", flush=True)
     write_metrics_md(summary, mode, quick)
