@@ -326,12 +326,12 @@
      "from_agent": "intelligence",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "4 events (4 count toward risk), 4 supplier matches",
+     "reason": "16 events (16 count toward risk), 9 supplier matches",
      "payload": {
-      "events": 4,
-      "counting": 4,
-      "matches": 4,
-      "new": 4,
+      "events": 16,
+      "counting": 16,
+      "matches": 9,
+      "new": 16,
       "hitl": []
      }
     },
@@ -392,7 +392,7 @@
      "from_agent": "briefing",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "brief written",
+     "reason": "Daily brief drafted",
      "payload": {}
     },
     {
@@ -451,37 +451,37 @@
     {
      "node": "prediction",
      "as_of": "2026-08-04",
-     "ms": 241,
+     "ms": 477,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2,
+     "ms": 0,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 224,
+     "ms": 27,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2400,
+     "ms": 1371,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2431,
+     "ms": 1395,
      "ok": true
     },
     {
      "node": "intel_aggregate",
      "as_of": "2026-08-04",
-     "ms": 1,
+     "ms": 10,
      "ok": true
     },
     {
@@ -511,7 +511,7 @@
     {
      "node": "briefing",
      "as_of": "2026-08-04",
-     "ms": 0,
+     "ms": 1,
      "ok": true
     },
     {
@@ -523,7 +523,7 @@
     {
      "node": "review",
      "as_of": "2026-08-04",
-     "ms": 9,
+     "ms": 5,
      "ok": true
     },
     {
@@ -535,7 +535,7 @@
     {
      "node": "finalize",
      "as_of": "2026-08-04",
-     "ms": 5,
+     "ms": 18,
      "ok": true
     }
    ],

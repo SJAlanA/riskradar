@@ -101,12 +101,12 @@
      "from_agent": "intelligence",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "1 events (0 count toward risk), 0 supplier matches",
+     "reason": "14 events (13 count toward risk), 8 supplier matches",
      "payload": {
-      "events": 1,
-      "counting": 0,
-      "matches": 0,
-      "new": 1,
+      "events": 14,
+      "counting": 13,
+      "matches": 8,
+      "new": 14,
       "hitl": []
      }
     },
@@ -167,7 +167,7 @@
      "from_agent": "briefing",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "brief written",
+     "reason": "Daily brief drafted",
      "payload": {}
     },
     {
@@ -237,9 +237,10 @@
      "resolution": {
       "decision": "acknowledge",
       "note": "",
-      "resolved_by": "scenario",
+      "resolved_by": "memory",
       "updates": {},
-      "at": "2026-11-21T23:28:47+00:00"
+      "at": "2026-12-03T22:35:21+00:00",
+      "remembered_from": "2026-07-22"
      }
     }
    ],
@@ -259,37 +260,37 @@
     {
      "node": "prediction",
      "as_of": "2026-07-22",
-     "ms": 236,
+     "ms": 560,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-22",
-     "ms": 13,
+     "ms": 3,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-22",
-     "ms": 13,
+     "ms": 8,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-22",
-     "ms": 2370,
+     "ms": 1376,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-07-22",
-     "ms": 2393,
+     "ms": 1400,
      "ok": true
     },
     {
      "node": "intel_aggregate",
      "as_of": "2026-07-22",
-     "ms": 1,
+     "ms": 15,
      "ok": true
     },
     {
@@ -319,7 +320,7 @@
     {
      "node": "briefing",
      "as_of": "2026-07-22",
-     "ms": 0,
+     "ms": 2,
      "ok": true
     },
     {
@@ -331,7 +332,7 @@
     {
      "node": "review",
      "as_of": "2026-07-22",
-     "ms": 8,
+     "ms": 5,
      "ok": true
     },
     {
@@ -343,7 +344,7 @@
     {
      "node": "finalize",
      "as_of": "2026-07-22",
-     "ms": 5,
+     "ms": 21,
      "ok": true
     }
    ],
