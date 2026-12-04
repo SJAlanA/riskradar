@@ -10,6 +10,7 @@ Writes ``evals/results/guardrails_scenarios.json`` and the ``scenarios`` failure
 from __future__ import annotations
 
 import json
+import tempfile
 
 from evals.guardrails import _day, scenario_runner
 
@@ -26,7 +27,7 @@ def run(mode: str = "offline", quick: bool = False) -> dict:
             row["result"] = "skipped: " + "; ".join(unmet)
         else:
             try:
-                outcome = scenario_runner.run(scenario)
+                outcome = _isolated(scenario)
                 row["result"] = "pass" if not outcome["failures"] else "fail"
                 row["failures"] = outcome["failures"]
                 row["review_iterations"] = outcome["day"].get("review_iterations")
@@ -43,6 +44,14 @@ def run(mode: str = "offline", quick: bool = False) -> dict:
     _day.write_result("scenarios", metrics)
     _day.write_failures("scenarios", failures)
     return metrics
+
+
+def _isolated(scenario: dict) -> dict:
+    """Run one scenario on an empty memory DB, as ``tests/test_scenarios.py`` does. The shared
+    ``data/state/memory.sqlite`` keeps decisions from earlier runs of the same ``scenario-<id>`` run id, and a
+    remembered decision changes which cases are raised (scenario 11 hit REVIEW_LIMIT this way)."""
+    with tempfile.TemporaryDirectory() as tmp, _day.env(MEMORY_DB=f"{tmp}/memory.sqlite"):
+        return scenario_runner.run(scenario)
 
 
 if __name__ == "__main__":
