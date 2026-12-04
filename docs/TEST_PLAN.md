@@ -13,7 +13,7 @@ pytest                                    # offline, no API key; slow tests excl
 pytest -m slow                            # the 60-day early-warning evaluation (about 10 minutes offline)
 python -m evals.run_all --quick           # every eval in quick mode (what CI runs)
 python -m evals.run_all --mode offline    # every eval in full; writes evals/results/ and the tables in docs/metrics.md
-python -m evals.run_all --mode replay     # online results served from the recorded LLM cache (no key needed)
+python -m evals.run_all --mode online     # real Claude calls; needs ANTHROPIC_API_KEY in .env (make metrics-online)
 ```
 
 `tests/conftest.py` (Ishitha) gives every test a temporary memory DB, checkpoint DB and `outputs/` and sets `RISKRADAR_OFFLINE=1`. Golden and labelled data live in `tests/golden/`; scenario files in `demo/scenarios/`.
@@ -76,7 +76,7 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 | LLM output must be quoted | classifier fields with fabricated quotes | the field is dropped; the event keeps only quoted fields | `tests/test_intelligence.py` | Parth |
 | Truth files are unreachable from `src/` | `safe_path` on the evaluation-only files, escapes, symlinks | `AccessDenied` | `tests/test_security.py` | Parth |
 | Secrets never leak | outputs, logs, `.env.example`, the repo | no keys; `.env.example` lists every contract variable with placeholders | `tests/test_security.py` | Parth |
-| Classifier: LLM vs rules (eval) | `tests/golden/labelled_items.json` | precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90 (needs the 150 labels) | `evals/security/classifier_eval.py` | Parth |
+| Classifier: LLM vs rules (eval) | `tests/golden/labelled_items.json` | precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90 (not run: the team did not hand-label the 150-item set within the project) | `evals/security/classifier_eval.py` | Parth |
 <!-- parth:end -->
 
 ### Shruti: MLOps/DevOps + Prediction

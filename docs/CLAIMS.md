@@ -26,8 +26,8 @@ Every claim the report may make, with the test or eval that proves it and the me
 | Planned claim | What was measured | Why |
 | --- | --- | --- |
 | "Flags 4 of 6 disruptions 2-4 weeks early" | 2 of 6 | three disruptions hit in the first two days of the replay, so no in-window warning is possible; D1 never reached elevated (`guardrails_failures.json`) |
-| "The LLM classifier beats the rules by X F1" | not measured | the 150-item labelled set has no labels, and there is no recorded online cache (`security_classifier.json`, n = 0) |
-| "LLM briefs are better than template briefs" | not measured online | no recorded cache; offline briefs are the template (`memory_metrics.json`, `raw_model` 0 briefs) |
+| "The LLM classifier beats the rules by X F1" | not measured | the team did not hand-label the 150-item set within the project (`security_classifier.json`, n = 0); the LLM arm also needs an API key |
+| "LLM briefs are better than template briefs" | not measured online | the committed results are offline, so briefs are the template (`memory_metrics.json`, `raw_model` 0 briefs); run `make metrics-online` with a key |
 | "The context strategy keeps tokens within ±20 % of day 10" | 21 of days 11-60 outside the band | daily fact sheets still vary; tokens do stay far below full recall (15.5 M input tokens saved) |
 | "`make reproduce` runs in under 15 minutes" | 22.5 minutes with `--jobs 4` on a laptop also doing other work (14.3 minutes measured earlier on the same laptop) | the backtest, memory and early-warning evals are each 10-16 minutes and run in parallel |
-| "Online run-to-run agreement" | not measured | needs a key or the recorded cache |
+| "Online run-to-run agreement" | not measured | needs an API key; not run for the committed results |

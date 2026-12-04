@@ -14,7 +14,7 @@ Selective recall limits the rolling headlines, analyst decisions and open-event 
 
 ## Why AI here
 
-The model can organize the daily fact sheet and interpret conversational delay requests through the shared LLM gateway. The offline template and parser give a reproducible comparator. The recorded offline run tests provenance and task success. Model drafting quality requires a configured model key or recorded cache. See [agent memory metrics](../metrics/agent_memory.md).
+The model can organize the daily fact sheet and interpret conversational delay requests through the shared LLM gateway. The offline template and parser give a reproducible comparator. The recorded offline run tests provenance and task success. Model drafting quality is measured only when the evals run with an API key. See [agent memory metrics](../metrics/agent_memory.md).
 
 ## Likely questions
 

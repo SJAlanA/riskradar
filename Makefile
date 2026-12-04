@@ -49,7 +49,8 @@ metrics: train  ## Run every eval offline and compile docs/metrics.md
 reproduce: train  ## Fresh clone -> data -> model -> all evals -> docs/metrics.md, offline
 	$(PYTHON) -m evals.run_all --mode offline --jobs $(JOBS)
 
-reproduce-online: train  ## Same, with LLM calls served from the recorded cache data/llm_cache/ (no API key needed)
+reproduce-online: train  ## Replay a cache you recorded with RISKRADAR_LLM_CACHE=record (none is committed)
+	@ls data/llm_cache/*.json >/dev/null 2>&1 || { echo "No recorded cache in data/llm_cache/. Record one first: RISKRADAR_LLM_CACHE=record make metrics-online (needs your key)."; exit 1; }
 	RISKRADAR_OFFLINE=0 RISKRADAR_LLM_CACHE=replay $(PYTHON) -m evals.run_all --mode replay --jobs $(JOBS)
 
 metrics-online: train  ## Every eval with real Claude calls; needs ANTHROPIC_API_KEY in .env (costs money)

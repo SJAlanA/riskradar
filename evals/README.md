@@ -5,7 +5,7 @@ Every eval writes `evals/results/<short>_<name>.json` (with `git_commit`, `times
 ```bash
 python -m evals.run_all --mode offline     # everything, full; regenerates the tables in docs/metrics.md
 python -m evals.run_all --quick            # what CI runs (evals-quick job); slow evals keep their last full result
-python -m evals.run_all --mode replay      # online results from the committed LLM cache, no key needed
+python -m evals.run_all --mode online      # real Claude calls with your key (make metrics-online); --mode replay serves a cache you recorded
 python -m evals.run_all --only guardrails  # one area
 python -m evals.run_all --jobs 4          # areas in parallel processes (what make reproduce uses)
 python -m evals.guardrails.seeded_errors_eval   # any single eval
@@ -29,7 +29,7 @@ Commit results from a full run (`--mode offline`, or `replay`), not from `--quic
 
 ## Labelling (`evals/labelling/`)
 
-`queue.json` lists 150 real Federal Register items, 25 per teammate (seed 7; half of them items the rules call relevant). Label your block with `python -m evals.labelling.label_items --who <name>`; labels go to `tests/golden/labelled_items.json`, which Parth's classifier eval reads.
+`queue.json` lists 150 real Federal Register items, 25 per teammate (seed 7; half of them items the rules call relevant). Label your block with `python -m evals.labelling.label_items --who <name>`; labels go to `tests/golden/labelled_items.json`, which Parth's classifier eval reads. The team did not label the set within the project, so the file is empty and the classifier eval reports n = 0; the tool is kept so the comparison can be run later.
 
 ## Other areas
 

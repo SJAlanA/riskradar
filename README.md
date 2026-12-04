@@ -80,6 +80,12 @@ Every number still comes from the deterministic tools.
 3. **Check it is really online.** Open `outputs/<run_id>/<day>/audit.json`. In `token_log`, each call should have `"fallback_reason": null` and a non-zero `cost_usd`. `"fallback_reason": "offline"` means the key was not picked up.
 4. **Cost.** Without the prefilter, classification would cost about $0.07 a day; the prefilter brings it to about $0.045 (`evals/results/security_prefilter.json`, estimated at listed prices). Briefs and answers add to that. The real per-call cost is in `token_log`, and prices are in `data/company/config.json`.
 
+5. **Optional: record once, replay free.** No API cache is committed: online results come from whoever runs with their own key. To rerun your online results without paying again, record them once and replay them:
+   ```bash
+   RISKRADAR_LLM_CACHE=record make metrics-online   # real calls, saved to data/llm_cache/
+   make reproduce-online                            # same results from the cache, no key or network
+   ```
+
 Without a key, any call that would go to a model falls back to rules and records why. Nothing fails.
 
 ## Using it
@@ -165,7 +171,7 @@ All settings are environment variables, listed with comments in [`.env.example`]
 | `RISKRADAR_OFFLINE` | `0` | `1` forces offline even with a key |
 | `RISKRADAR_PREDICTOR` | `model` | `model` or `baseline` |
 | `RISKRADAR_AI` | `on` | `off` is the rules-only system |
-| `RISKRADAR_LLM_CACHE` | `off` | `record` or `replay` online calls without a key |
+| `RISKRADAR_LLM_CACHE` | `off` | `record` saves online calls to `data/llm_cache/`; `replay` serves them later without a key |
 | `CHECKPOINT_DB`, `MEMORY_DB` | `data/state/*.sqlite` | Where paused days and memory are stored |
 
 ## Repository layout

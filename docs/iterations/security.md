@@ -26,6 +26,6 @@ Owner: Parth. Each entry: what failed (test or eval and its output), what change
 - **What changed.** For tariffs, export controls and sanctions, both classifiers drop `US` from `countries` (it stays for weather, labour, logistics and geopolitical events, where a US location is a real origin).
 - **Effect.** `PL-CONF-01` → `["TH"]`; `test_us_trade_measures_do_not_match_us_suppliers_by_country`. The false-alarm rate by country, measured once the archive is fetched, will show whether this was enough.
 
-## Planned (needs the labelled set)
+## Not done: classifier prompt v1 → v2
 
-Classifier prompt v1 → v2 driven by `evals/security/classifier_eval.py` failures on Alan's labelled items (precision/recall/F1 before → after). `intel_classifier.md` v1 will be kept next to v2.
+Planned as a change driven by `evals/security/classifier_eval.py` failures on the labelled items (precision/recall/F1 before → after). Not done: the team did not hand-label the 150-item set within the project, so there are no failures to drive it. `intel_classifier.md` stays at v1.
