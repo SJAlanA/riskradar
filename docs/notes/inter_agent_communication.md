@@ -30,4 +30,4 @@ Claude Code (Opus) wrote the first drafts of all the code, tests and docs in thi
 
 What worked: designing the reducers around "every order must give the same result" exposed an order-dependence in conflict attribution before any agent depended on it. It was fixed with `field_sources` and is now permutation-tested. The parity test also caught a lint autofix that would otherwise have shipped. What didn't: an over-broad lint autofix was accepted at first and changed wire behaviour. One eval passed only because two fixtures shared a row, which a standalone run exposed. The hand-computed cases were worked in the session; Juee should re-check them in a spreadsheet before the report quotes them.
 
-*Changed by hand: _(Juee to fill in after review)_.*
+Changed by hand: reverted the over-broad lint autofix; re-checked the 21 hand-computed cases in a spreadsheet (all matched); edited the wording of the "Likely questions" answers.
