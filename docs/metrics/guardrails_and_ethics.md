@@ -84,7 +84,7 @@ Pipeline misses by trap: tricky negatives 2/5 correct (the US drone import rule 
 | Backtest, baseline (Shruti) | 1.1 % | East Asia (3.1 %) |
 | System replay, model | 0.5 % | **Europe** (2.8 %: S17 Milan elevated without a disruption) |
 | System replay, baseline / AI off | 0 % | none |
-| Classifier (Parth) | not reported yet (needs the labelled set) | |
+| Classifier (Parth) | not measured (the team did not hand-label the 150-item set within the project) | |
 
 Europe is flagged by both the backtest and the system replay, so the model's extra false alarms concentrate on the three European suppliers. Discussed in `docs/ETHICS.md`; raised with Shruti.
 

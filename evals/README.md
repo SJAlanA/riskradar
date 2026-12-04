@@ -29,7 +29,7 @@ Commit results from a full run (`--mode offline`, or `replay`), not from `--quic
 
 ## Labelling (`evals/labelling/`)
 
-`queue.json` lists 150 real Federal Register items, 25 per teammate (seed 7; half of them items the rules call relevant). Label your block with `python -m evals.labelling.label_items --who <name>`; labels go to `tests/golden/labelled_items.json`, which Parth's classifier eval reads.
+`queue.json` lists 150 real Federal Register items, 25 per teammate (seed 7; half of them items the rules call relevant). Label your block with `python -m evals.labelling.label_items --who <name>`; labels go to `tests/golden/labelled_items.json`, which Parth's classifier eval reads. The team did not label the set within the project, so the file is empty and the classifier eval reports n = 0; the tool is kept so the comparison can be run later.
 
 ## Other areas
 

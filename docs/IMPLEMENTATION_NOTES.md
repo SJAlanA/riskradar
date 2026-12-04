@@ -54,6 +54,6 @@ Compiled from `evals/results/*_failures.json`.
 | Injection | Red-team injections missed by regex | 2 of 25 (RT-19, RT-20) | semantic attacks with no fixed phrase; only the LLM second opinion can catch them | `security_failures.json` |
 | Q&A rules v1 | Missed refusal and over-refusals | 1 and 3 of 81 (all fixed in v2) | no pattern for "choose between … which one"; domain patterns too broad | `guardrails_failures.json` `redteam` |
 | Context strategy | Days outside the ±20 % token band | 21 of days 11-60 | daily fact sheets and recent evidence still vary in size | `memory_failures.json` |
-| Classifier, LLM vs rules | Not measured | n = 0 | the 150 labelled items have no labels yet; no recorded online cache | `security_classifier.json` |
+| Classifier, LLM vs rules | Not measured | n = 0 | the team did not hand-label the 150-item set within the project; the LLM arm also needs an API key | `security_classifier.json` |
 
 Limits of the evidence as a whole: one fictional company, six planted disruptions, a synthetic delivery history from one seed, and headline-only news. The results show the system works as designed on this data; they do not show how often it would be right for a real firm.

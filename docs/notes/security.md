@@ -14,7 +14,7 @@
 
 ## Why AI here
 
-The rules classifier is the measured baseline. Once Alan's labelled set and the archive are in, `evals/security/classifier_eval.py` compares it with the LLM on precision, recall, category, country and supplier matching (`docs/metrics/security.md`). It still has no result: none of the 150 items in the labelled set has been labelled yet. The case for the LLM is paraphrase: headlines name products and places in endless ways ("Vietnamese-made", "Guangdong factories") that keyword lists miss. The safeguards (verbatim quotes, the same validators, rules fallback) make it no less traceable than the rules. Injection defence shows the same split: regex layers catch 92 % at 0 % false positives, and only a model can catch the semantic attacks.
+The rules classifier is the measured baseline. `evals/security/classifier_eval.py` compares it with the LLM on precision, recall, category, country and supplier matching against a hand-labelled set. It has no result: the team did not hand-label the 150-item set within the project. The planted items and Alan's 34 golden match cases are the evidence that does exist. The case for the LLM is paraphrase: headlines name products and places in endless ways ("Vietnamese-made", "Guangdong factories") that keyword lists miss. The safeguards (verbatim quotes, the same validators, rules fallback) make it no less traceable than the rules. Injection defence shows the same split: regex layers catch 92 % at 0 % false positives, and only a model can catch the semantic attacks.
 
 ## Likely questions
 

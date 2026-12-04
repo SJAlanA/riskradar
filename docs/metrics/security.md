@@ -16,7 +16,7 @@ Differential test: a day run with and without the injection items gives identica
 
 ## Classifier: LLM vs rules (rubric 1)
 
-Not measured yet: `tests/golden/labelled_items.json` (150 real archive items) is merged, but none of the items has been labelled, so both arms score on n = 0. The LLM arm also needs an API key. Targets: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90. The eval reports rules and LLM arms, plus agreement over 3 online runs on 30 items. On the 11 planted text items the rules classifier gets every category, country, HS code, rate and effective date right, but that set was written by hand to test behaviours, not to measure accuracy.
+Not measured: the team did not hand-label the 150-item set within the project (`tests/golden/labelled_items.json` is empty), so both arms score on n = 0. The LLM arm also needs an API key. Targets: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90. The eval reports rules and LLM arms, plus agreement over 3 online runs on 30 items. On the 11 planted text items the rules classifier gets every category, country, HS code, rate and effective date right, but that set was written by hand to test behaviours, not to measure accuracy.
 
 ## Cost and latency per replay day
 
