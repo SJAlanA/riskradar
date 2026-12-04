@@ -1,13 +1,13 @@
 {
   "eval": "guardrails_scenarios",
-  "git_commit": "ba9729e",
-  "timestamp": "2026-12-03T22:28:30+00:00",
+  "git_commit": "800115a",
+  "timestamp": "2026-12-04T05:32:51+00:00",
   "mode": "offline",
   "seed": 7,
   "scenarios": 12,
   "ran": 11,
-  "passed": 10,
-  "pass_rate": 0.909,
+  "passed": 11,
+  "pass_rate": 1.0,
   "rows": [
     {
       "scenario": "scenario_1",
@@ -87,10 +87,9 @@
     {
       "scenario": "scenario_11",
       "description": "Conflicting sources: news says 25%, the official notice 15%; the analyst approves the official value",
-      "result": "error",
-      "failures": [
-        "AssertionError: unexpected blocking HITL REVIEW_LIMIT (Review failed 3 times. Open issues: missing_escalation. Approve to publish with the issues listed, send the work back once more, or stop.)"
-      ]
+      "result": "pass",
+      "failures": [],
+      "review_iterations": 1
     }
   ]
 }

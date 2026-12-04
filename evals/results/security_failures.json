@@ -1,4 +1,8 @@
 {
+  "git_commit": "800115a",
+  "timestamp": "2026-12-04T05:26:04+00:00",
+  "mode": "offline",
+  "seed": 7,
   "classifier_rules": [],
   "injection": [
     {

@@ -1,7 +1,7 @@
 {
   "eval": "guardrails_seeded_errors",
-  "git_commit": "ba9729e",
-  "timestamp": "2026-12-03T22:28:51+00:00",
+  "git_commit": "800115a",
+  "timestamp": "2026-12-04T05:33:26+00:00",
   "mode": "offline",
   "seed": 7,
   "input": "seeded_errors.json on 2026-08-23 (real agents, reference brief)",

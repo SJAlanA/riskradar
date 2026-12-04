@@ -1,8 +1,8 @@
 {
   "eval": "guardrails_early_warning",
-  "git_commit": "ba9729e",
-  "timestamp": "2026-12-03T22:45:56+00:00",
-  "mode": "online",
+  "git_commit": "800115a",
+  "timestamp": "2026-12-04T05:32:05+00:00",
+  "mode": "offline",
   "seed": 7,
   "runner": "graph",
   "replay_days": 60,
@@ -26,7 +26,7 @@
       ],
       "target_met": false,
       "mean_lead_days": 24.0,
-      "false_alarms_per_100_supplier_days": 4.58,
+      "false_alarms_per_100_supplier_days": 4.42,
       "false_alarm_rate_by_region": {
         "East Asia": {
           "supplier_days": 420,
@@ -34,7 +34,7 @@
         },
         "Europe": {
           "supplier_days": 180,
-          "false_alarm_rate": 0.2556
+          "false_alarm_rate": 0.2444
         },
         "North America": {
           "supplier_days": 300,
@@ -47,7 +47,7 @@
       },
       "review_pass_rate": 1.0,
       "cost_usd_per_day": 0.0,
-      "seconds_per_day": 2.4,
+      "seconds_per_day": 8.53,
       "per_disruption": {
         "D1": {
           "supplier_id": "S04",
@@ -126,7 +126,7 @@
       },
       "review_pass_rate": 1.0,
       "cost_usd_per_day": 0.0,
-      "seconds_per_day": 2.0,
+      "seconds_per_day": 3.33,
       "per_disruption": {
         "D1": {
           "supplier_id": "S04",
@@ -205,7 +205,7 @@
       },
       "review_pass_rate": 1.0,
       "cost_usd_per_day": 0.0,
-      "seconds_per_day": 1.98,
+      "seconds_per_day": 3.25,
       "per_disruption": {
         "D1": {
           "supplier_id": "S04",
@@ -276,7 +276,7 @@
           "S11": "low",
           "S12": "low",
           "S13": "low",
-          "S14": "elevated",
+          "S14": "low",
           "S15": "elevated",
           "S16": "low",
           "S17": "elevated",
@@ -333,7 +333,7 @@
           "S14": "low",
           "S15": "elevated",
           "S16": "low",
-          "S17": "elevated",
+          "S17": "low",
           "S18": "low",
           "S19": "low",
           "S20": "low"
