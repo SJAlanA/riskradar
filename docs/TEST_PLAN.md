@@ -115,7 +115,7 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 | HITL: every condition raised, every decision type, rejections, memory reuse, stable ids | inline | as asserted | `tests/test_hitl.py` | Alan |
 | Review: each seeded error caught and routed, clean day passes, no mutation, `REVIEW_LIMIT` on pass 3, quiet day, Q&A mode, advisory critic | `evals/guardrails/clean_day_state.json` + `evals/guardrails/seeded_errors.json` | 22/22 caught and routed, clean passes | `tests/test_review.py` | Alan |
 | No external actions in `src/` | source tree | no network or mail imports | `tests/test_review.py` | Alan |
-| Scenarios 1-11 through `build_graph` | `demo/scenarios/*.json` | `expected` and `followup` hold (skips with a reason until `src/graph.py` merges) | `tests/test_scenarios.py` | Alan |
+| Scenarios 1-11 through `build_graph` | `demo/scenarios/*.json` | `expected` and `followup` hold (a scenario whose `requires` is unmet skips with the reason) | `tests/test_scenarios.py` | Alan |
 | Golden data is well formed | `tests/golden/*.json` | schema checks | `tests/test_scenarios.py` | Alan |
 | Early warning (slow) | 60-day replay, `disruption_truth.csv` | model flags ≥ 4 of 6 at 14-28 days; model vs baseline vs AI off reported | `tests/test_early_warning.py` (`-m slow`) | Alan |
 <!-- alan:end -->

@@ -10,7 +10,7 @@
 
 **HITL decisions are remembered by evidence, not by day.** The `evidence_key` (for example `sanctions:S15:PL-SDN-01`) means a dismissed near-match is not asked again, which addresses alert fatigue. Only approve, dismiss and acknowledge are reused; override, send-back and stop are day-specific. Override, dismiss and stop need a note, and an override becomes an analyst provenance record, so a human change is as traceable as a computed one.
 
-**Evaluation is honest about its runner.** Until the graph is merged, evals run the real agents in graph order and every result says `"runner": "agents-direct"`. The reference brief used for Review tests is labelled as a stand-in for Iris's Briefing agent.
+**Evaluation is honest about its runner.** Every result records its runner: `"graph"` (the compiled graph, used for all final results) or `"agents-direct"` (the real agents in graph order, used before the graph was merged). The reference brief used for Review tests is labelled as a stand-in for Iris's Briefing agent.
 
 **Failure modes.** Advice phrased outside the patterns ("the obvious move is…") passes offline; the critic and new red-team cases are the mitigation. The red-team numbers are optimistic because v2 was fixed on the same set. `untagged_numbers` is strict by contract, so a numbered markdown list in a brief fails review. Scenario 1 needed the quiet-day threshold raised from 0.05 to 0.15 before it could pass. Scenario 3 is skipped with its measured score: on the committed data no supplier reaches critical on its day, and the runner reports that instead of faking it.
 

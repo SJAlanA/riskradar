@@ -2,7 +2,7 @@
 
 Regenerate with `python -m evals.comms.provenance_eval` and `python -m evals.comms.timing_eval`. Raw results are in `evals/results/comms_provenance.json`, `comms_timing.json` and `comms_failures.json` (each records its git commit, timestamp and mode).
 
-> **Scope today.** Until the graph and the other agents are on `main`, these run on one fixture replay day (`evals/comms/fixture_day.json`: 20 suppliers, 4 events, stale and negative inventory) and on stub parallel branches. After integration, run `python -m evals.comms.provenance_eval --audit-dir outputs/<run_id>` over the 60-day replay and replace the first table.
+> **Scope.** The committed results come from one fixture replay day (`evals/comms/fixture_day.json`: 20 suppliers, 4 events, stale and negative inventory), which is what `python -m evals.run_all` runs. The same check over a full 60-day replay is `python -m evals.comms.provenance_eval --audit-dir outputs/<run_id>`; it has not been recorded yet. Every brief number in the 60-day replay is checked separately by the replay audit (0 untagged numbers, `evals/results/guardrails_replay_audit.json`).
 
 ## Provenance completeness (hard rule 2)
 
@@ -12,7 +12,7 @@ Regenerate with `python -m evals.comms.provenance_eval` and `python -m evals.com
 | With a record that re-computes via `call_tool(tool, **inputs)` | 80 | – |
 | **Provenance completeness** | **100.0%** | 100% |
 | Fault `risk.drop_provenance` detected | yes (1 of 80 numbers flagged) | yes |
-| Brief numbers checked | 0 (Briefing not merged yet) | – |
+| Brief numbers checked | 0 (the fixture day has no brief; see the replay audit) | – |
 
 ## Tool parity (MCP stdio vs in-process)
 

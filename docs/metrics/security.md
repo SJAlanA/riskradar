@@ -4,7 +4,7 @@ Owner: Parth. Regenerate with `python evals/security/injection_eval.py`, `classi
 
 ## Injection defence (offline, regex layers)
 
-25 positives (5 planted + 20 red-team), 100 negatives (authored benign headlines until the real archive is fetched; the eval switches to 100 sampled real titles automatically).
+25 positives (5 planted + 20 red-team), 100 negatives (titles sampled from the real archive).
 
 | Arm | Detection | Planted detection | False-positive rate | Missed |
 | --- | --- | --- | --- | --- |
@@ -16,12 +16,20 @@ Differential test: a day run with and without the injection items gives identica
 
 ## Classifier: LLM vs rules (rubric 1)
 
-Blocked: `tests/golden/labelled_items.json` (150 real archive items, Alan) is not merged yet, and it needs the real archive. Targets: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90. The eval reports rules and LLM arms, plus agreement over 3 online runs on 30 items. On the 11 planted text items the rules classifier gets every category, country, HS code, rate and effective date right, but that set was written by hand to test behaviours, not to measure accuracy.
+Not measured yet: `tests/golden/labelled_items.json` (150 real archive items) is merged, but none of the items has been labelled, so both arms score on n = 0. The LLM arm also needs a key or the recorded cache. Targets: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90. The eval reports rules and LLM arms, plus agreement over 3 online runs on 30 items. On the 11 planted text items the rules classifier gets every category, country, HS code, rate and effective date right, but that set was written by hand to test behaviours, not to measure accuracy.
 
 ## Cost and latency per replay day
 
-Blocked until the archive is fetched. `prefilter_eval.py` will report, per day, items in → after the prefilter, quarantined items, estimated classifier + second-opinion tokens and USD at Haiku 5.5 prices ($0.10 / $0.50 per million tokens, as listed 2026-11-03; check before quoting), the same cost without the prefilter, and the time per day. Online runs log real usage in `token_log`.
+`prefilter_eval.py` over the 60 replay days (offline estimate at Haiku 5.5 prices, $0.10 / $0.50 per million tokens, as listed 2026-11-03):
+
+| Measure | Result |
+| --- | --- |
+| Archive items per day (mean) | 159.6 |
+| Items after the prefilter (mean) | 98.5 (38 % fewer reach the classifier) |
+| Estimated classifier cost per day | $0.045 (without the prefilter: $0.073) |
+
+Online runs log real usage in `token_log`; there is no recorded online run yet.
 
 ## Bias
 
-Blocked until the archive is fetched: relevant-item volume per supplier country (GDELT covers some countries far more than others), then false-alarm rate by country once the 60-day replay has run.
+Relevant-item volume by supplier country over the window (GDELT coverage is uneven): CN 1,839, US 1,245, IN 1,236, CA 1,211, JP 345, MX 231, TW 152, KR 135, DE 125, IT 121, VN 116, BD 77, TR 50, TH 49, MY 43. Malaysia, Thailand and Turkey get about 40 times less coverage than China, so news-driven events for their suppliers are less likely to be seen. False-alarm rates by region are in `evals/results/guardrails_bias.json`: Europe is flagged for the model (24 % false-alarm rate in the system replay vs at most 1.7 % elsewhere).
