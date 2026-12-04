@@ -31,4 +31,8 @@ Measured on the 60 replay days: model AUC 0.78 vs 0.67 for the trailing late rat
 
 ## AI tools used
 
-Claude Code wrote the first drafts of the generator, features, training, backtest, agent, tests, CI/Docker files and these notes. I reviewed and steered every step. The diagnosis of the inverted validation AUC (past disruptions clustered outside the validation split) came from inspecting per-feature AUCs together. What didn't work at first: placing past disruptions at random, the default ruff assumptions (the repo's config is stricter), and a leakage test whose final assertion was wrong.
+Claude Code wrote the first drafts of the generator, features, training, backtest, agent, tests, CI/Docker files and these notes, and later the README's Docker instructions, the eval-harness fixes (parallel `make reproduce`, replay-audit and scenario isolation) and the integration docs. I reviewed and steered every step. The diagnosis of the inverted validation AUC (past disruptions clustered outside the validation split) came from inspecting per-feature AUCs together.
+
+What I decided or changed: I kept the original fictional company and stopped a switch to another company once it had begun rewriting more than 40 files across every area. I kept the disruption picker as it was and reported that three disruptions land too early to warn about, instead of re-picking dates to hit the target. I decided online results come from each runner's own API key rather than a committed cache.
+
+What didn't work at first: placing past disruptions at random, the default ruff assumptions (the repo's config is stricter), a CI step name that broke the YAML, reformatting of teammates' files (reverted), and a leakage test whose final assertion was wrong (rewritten to delay a real order by ten days and check it stays open). Ad-hoc runs that shared one memory database gave contaminated numbers (2 of 11 scenarios passing instead of 11 of 11) until each eval was isolated.
