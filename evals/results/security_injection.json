@@ -1,12 +1,12 @@
 {
   "eval": "security_injection",
-  "git_commit": "f660a43",
-  "timestamp": "2026-11-20T01:16:20+00:00",
+  "git_commit": "6131147",
+  "timestamp": "2026-12-03T23:51:15+00:00",
   "mode": "offline",
   "seed": 7,
   "positives": 25,
   "negatives": 100,
-  "negatives_source": "authored_benign_titles",
+  "negatives_source": "real_archive_titles",
   "arms": {
     "regex_v1": {
       "detection_rate": 0.52,

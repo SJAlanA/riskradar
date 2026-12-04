@@ -1,32 +1,40 @@
 {
   "eval": "memory",
-  "git_commit": "c3f6718be638ddd75c61cc3024f06ad3098a992b",
-  "timestamp": "2026-11-22T05:52:24.882352+00:00",
+  "git_commit": "6131147a6a22b4c85c0abfaad6f8fe60ef9be523",
+  "timestamp": "2026-12-03T23:44:55.707359+00:00",
   "mode": "offline",
   "seed": 7,
   "failures": [
     {
       "case": "token_stability",
       "days_outside_band": [
-        14,
+        11,
+        12,
+        15,
+        16,
+        18,
         19,
-        20,
+        23,
         25,
         26,
-        27,
-        34,
-        35,
-        40,
+        28,
+        29,
+        30,
+        32,
+        33,
+        37,
+        39,
         43,
-        45,
-        47,
+        48,
         51,
-        52,
-        57,
-        58,
-        59
+        53,
+        58
       ],
       "cause": "Daily fact sheets and bounded recent evidence still vary in size."
+    },
+    {
+      "case": "context_quality",
+      "cause": "One or more of the five sampled briefs differed."
     }
   ]
 }

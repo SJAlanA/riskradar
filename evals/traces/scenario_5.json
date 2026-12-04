@@ -396,7 +396,7 @@
      "from_agent": "briefing",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "brief written",
+     "reason": "Daily brief drafted",
      "payload": {}
     },
     {
@@ -429,15 +429,29 @@
      "from_agent": "review",
      "to_agent": "risk",
      "kind": "send_back",
-     "reason": "review found 3 issue(s): look_ahead",
+     "reason": "review found 2 issue(s): look_ahead",
      "payload": {
       "issue_codes": [
        "look_ahead"
       ],
       "targets": [
-       "C-2026-08-04-S11-revenue_at_risk",
        "C-2026-08-04-S11-risk_score",
        "C-2026-08-04-S11-risk_tier"
+      ],
+      "updates": {}
+     }
+    },
+    {
+     "from_agent": "review",
+     "to_agent": "briefing",
+     "kind": "send_back",
+     "reason": "review found 1 issue(s): unsourced_number",
+     "payload": {
+      "issue_codes": [
+       "unsourced_number"
+      ],
+      "targets": [
+       "briefing"
       ],
       "updates": {}
      }
@@ -446,18 +460,19 @@
      "from_agent": "orchestrator",
      "to_agent": "orchestrator",
      "kind": "info",
-     "reason": "review sent intelligence back (look_ahead); re-run the fork",
+     "reason": "review sent intelligence back (look_ahead, unsourced_number); re-run the fork",
      "payload": {
       "step": "fork",
       "next": [
        "intel_dispatch",
        "prediction"
       ],
-      "seen": 14,
+      "seen": 15,
       "send_back": {
        "agent": "intelligence",
        "codes": [
-        "look_ahead"
+        "look_ahead",
+        "unsourced_number"
        ],
        "hash": "dc81dfaa6f25",
        "from": [
@@ -579,7 +594,7 @@
      "payload": {
       "step": "risk",
       "next": "risk",
-      "seen": 20
+      "seen": 21
      }
     },
     {
@@ -621,14 +636,14 @@
      "payload": {
       "step": "briefing",
       "next": "briefing",
-      "seen": 22
+      "seen": 23
      }
     },
     {
      "from_agent": "briefing",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "brief written",
+     "reason": "Daily brief drafted",
      "payload": {}
     },
     {
@@ -639,7 +654,7 @@
      "payload": {
       "step": "review",
       "next": "review",
-      "seen": 24
+      "seen": 25
      }
     },
     {
@@ -659,7 +674,7 @@
      "payload": {
       "step": "finalize",
       "next": "finalize",
-      "seen": 26
+      "seen": 27
      }
     },
     {
@@ -687,31 +702,31 @@
     {
      "node": "prediction",
      "as_of": "2026-08-04",
-     "ms": 236,
+     "ms": 2829,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2,
+     "ms": 0,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 170,
+     "ms": 128,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2422,
+     "ms": 2764,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2450,
+     "ms": 2789,
      "ok": true
     },
     {
@@ -735,7 +750,7 @@
     {
      "node": "risk",
      "as_of": "2026-08-04",
-     "ms": 8,
+     "ms": 17,
      "ok": true
     },
     {
@@ -747,7 +762,7 @@
     {
      "node": "briefing",
      "as_of": "2026-08-04",
-     "ms": 0,
+     "ms": 2,
      "ok": true
     },
     {
@@ -759,7 +774,7 @@
     {
      "node": "review",
      "as_of": "2026-08-04",
-     "ms": 9,
+     "ms": 8,
      "ok": true
     },
     {
@@ -777,13 +792,13 @@
     {
      "node": "prediction",
      "as_of": "2026-08-04",
-     "ms": 326,
+     "ms": 2308,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2,
+     "ms": 0,
      "ok": true
     },
     {
@@ -795,19 +810,19 @@
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2349,
+     "ms": 2285,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2377,
+     "ms": 2320,
      "ok": true
     },
     {
      "node": "intel_aggregate",
      "as_of": "2026-08-04",
-     "ms": 1,
+     "ms": 2,
      "ok": true
     },
     {
@@ -825,7 +840,7 @@
     {
      "node": "risk",
      "as_of": "2026-08-04",
-     "ms": 9,
+     "ms": 14,
      "ok": true
     },
     {
@@ -849,7 +864,7 @@
     {
      "node": "review",
      "as_of": "2026-08-04",
-     "ms": 9,
+     "ms": 8,
      "ok": true
     },
     {
@@ -861,7 +876,7 @@
     {
      "node": "finalize",
      "as_of": "2026-08-04",
-     "ms": 6,
+     "ms": 25,
      "ok": true
     }
    ],

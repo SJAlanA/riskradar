@@ -392,7 +392,7 @@
      "from_agent": "briefing",
      "to_agent": "orchestrator",
      "kind": "handoff",
-     "reason": "brief written",
+     "reason": "Daily brief drafted",
      "payload": {}
     },
     {
@@ -451,37 +451,37 @@
     {
      "node": "prediction",
      "as_of": "2026-08-04",
-     "ms": 241,
+     "ms": 3214,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2,
+     "ms": 0,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 224,
+     "ms": 94,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2400,
+     "ms": 2362,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 2431,
+     "ms": 2392,
      "ok": true
     },
     {
      "node": "intel_aggregate",
      "as_of": "2026-08-04",
-     "ms": 1,
+     "ms": 2,
      "ok": true
     },
     {
@@ -499,7 +499,7 @@
     {
      "node": "risk",
      "as_of": "2026-08-04",
-     "ms": 8,
+     "ms": 14,
      "ok": true
     },
     {
@@ -511,7 +511,7 @@
     {
      "node": "briefing",
      "as_of": "2026-08-04",
-     "ms": 0,
+     "ms": 1,
      "ok": true
     },
     {
@@ -523,7 +523,7 @@
     {
      "node": "review",
      "as_of": "2026-08-04",
-     "ms": 9,
+     "ms": 8,
      "ok": true
     },
     {
@@ -535,7 +535,7 @@
     {
      "node": "finalize",
      "as_of": "2026-08-04",
-     "ms": 5,
+     "ms": 23,
      "ok": true
     }
    ],

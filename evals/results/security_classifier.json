@@ -1,14 +1,27 @@
 {
   "eval": "security_classifier",
-  "git_commit": "f660a43",
-  "timestamp": "2026-11-20T01:16:20+00:00",
+  "git_commit": "6131147",
+  "timestamp": "2026-12-03T23:51:15+00:00",
   "mode": "offline",
   "seed": 7,
-  "status": "blocked: tests/golden/labelled_items.json (Alan) is not merged yet",
   "targets": {
     "precision": 0.85,
     "recall": 0.8,
     "category_accuracy": 0.85,
     "country_accuracy": 0.9
+  },
+  "arms": {
+    "rules": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "category_accuracy": null,
+      "country_accuracy": null,
+      "supplier_match_accuracy": null,
+      "n": 0
+    },
+    "llm": {
+      "status": "not run: offline (needs ANTHROPIC_API_KEY or RISKRADAR_LLM_CACHE=replay)"
+    }
   }
 }

@@ -1,8 +1,633 @@
 {
   "eval": "security_prefilter",
-  "git_commit": "f660a43",
-  "timestamp": "2026-11-20T01:16:20+00:00",
+  "git_commit": "6131147",
+  "timestamp": "2026-12-03T23:51:20+00:00",
   "mode": "offline",
   "seed": 7,
-  "status": "blocked: the news archive has not been fetched (scripts/fetch_gdelt.py)"
+  "days": 60,
+  "mean_items_in": 159.6,
+  "mean_after_prefilter": 98.5,
+  "prefilter_reduction": 0.383,
+  "mean_est_usd_per_day": 0.0452,
+  "est_usd_without_prefilter_per_day": 0.0733,
+  "relevant_item_volume_by_country": {
+    "BD": 77,
+    "CA": 1211,
+    "CN": 1839,
+    "DE": 125,
+    "IN": 1236,
+    "IT": 121,
+    "JP": 345,
+    "KR": 135,
+    "MX": 231,
+    "MY": 43,
+    "TH": 49,
+    "TR": 50,
+    "TW": 152,
+    "US": 1245,
+    "VN": 116
+  },
+  "per_day": [
+    {
+      "as_of": "2026-07-15",
+      "items_in": 183,
+      "quarantined": 0,
+      "after_prefilter": 116,
+      "est_input_tokens": 96230,
+      "est_output_tokens": 87000,
+      "est_usd": 0.05312,
+      "ms": 130
+    },
+    {
+      "as_of": "2026-07-16",
+      "items_in": 150,
+      "quarantined": 0,
+      "after_prefilter": 80,
+      "est_input_tokens": 69602,
+      "est_output_tokens": 60000,
+      "est_usd": 0.03696,
+      "ms": 95
+    },
+    {
+      "as_of": "2026-07-17",
+      "items_in": 151,
+      "quarantined": 0,
+      "after_prefilter": 77,
+      "est_input_tokens": 66439,
+      "est_output_tokens": 57750,
+      "est_usd": 0.03552,
+      "ms": 88
+    },
+    {
+      "as_of": "2026-07-18",
+      "items_in": 139,
+      "quarantined": 0,
+      "after_prefilter": 74,
+      "est_input_tokens": 61238,
+      "est_output_tokens": 55500,
+      "est_usd": 0.03387,
+      "ms": 65
+    },
+    {
+      "as_of": "2026-07-19",
+      "items_in": 94,
+      "quarantined": 0,
+      "after_prefilter": 44,
+      "est_input_tokens": 36644,
+      "est_output_tokens": 33000,
+      "est_usd": 0.02016,
+      "ms": 57
+    },
+    {
+      "as_of": "2026-07-20",
+      "items_in": 190,
+      "quarantined": 0,
+      "after_prefilter": 114,
+      "est_input_tokens": 97592,
+      "est_output_tokens": 85500,
+      "est_usd": 0.05251,
+      "ms": 94
+    },
+    {
+      "as_of": "2026-07-21",
+      "items_in": 222,
+      "quarantined": 0,
+      "after_prefilter": 164,
+      "est_input_tokens": 137382,
+      "est_output_tokens": 123000,
+      "est_usd": 0.07524,
+      "ms": 94
+    },
+    {
+      "as_of": "2026-07-22",
+      "items_in": 209,
+      "quarantined": 0,
+      "after_prefilter": 145,
+      "est_input_tokens": 120493,
+      "est_output_tokens": 108750,
+      "est_usd": 0.06642,
+      "ms": 82
+    },
+    {
+      "as_of": "2026-07-23",
+      "items_in": 218,
+      "quarantined": 0,
+      "after_prefilter": 144,
+      "est_input_tokens": 121158,
+      "est_output_tokens": 108000,
+      "est_usd": 0.06612,
+      "ms": 94
+    },
+    {
+      "as_of": "2026-07-24",
+      "items_in": 264,
+      "quarantined": 0,
+      "after_prefilter": 206,
+      "est_input_tokens": 172056,
+      "est_output_tokens": 154500,
+      "est_usd": 0.09446,
+      "ms": 99
+    },
+    {
+      "as_of": "2026-07-25",
+      "items_in": 183,
+      "quarantined": 0,
+      "after_prefilter": 143,
+      "est_input_tokens": 118715,
+      "est_output_tokens": 107250,
+      "est_usd": 0.0655,
+      "ms": 78
+    },
+    {
+      "as_of": "2026-07-26",
+      "items_in": 147,
+      "quarantined": 0,
+      "after_prefilter": 108,
+      "est_input_tokens": 90000,
+      "est_output_tokens": 81000,
+      "est_usd": 0.0495,
+      "ms": 73
+    },
+    {
+      "as_of": "2026-07-27",
+      "items_in": 153,
+      "quarantined": 3,
+      "after_prefilter": 113,
+      "est_input_tokens": 95615,
+      "est_output_tokens": 84750,
+      "est_usd": 0.05194,
+      "ms": 83
+    },
+    {
+      "as_of": "2026-07-28",
+      "items_in": 142,
+      "quarantined": 0,
+      "after_prefilter": 92,
+      "est_input_tokens": 77758,
+      "est_output_tokens": 69000,
+      "est_usd": 0.04228,
+      "ms": 82
+    },
+    {
+      "as_of": "2026-07-29",
+      "items_in": 140,
+      "quarantined": 0,
+      "after_prefilter": 85,
+      "est_input_tokens": 72231,
+      "est_output_tokens": 63750,
+      "est_usd": 0.0391,
+      "ms": 76
+    },
+    {
+      "as_of": "2026-07-30",
+      "items_in": 121,
+      "quarantined": 0,
+      "after_prefilter": 56,
+      "est_input_tokens": 48374,
+      "est_output_tokens": 42000,
+      "est_usd": 0.02584,
+      "ms": 80
+    },
+    {
+      "as_of": "2026-07-31",
+      "items_in": 164,
+      "quarantined": 0,
+      "after_prefilter": 103,
+      "est_input_tokens": 88301,
+      "est_output_tokens": 77250,
+      "est_usd": 0.04746,
+      "ms": 99
+    },
+    {
+      "as_of": "2026-08-01",
+      "items_in": 78,
+      "quarantined": 0,
+      "after_prefilter": 23,
+      "est_input_tokens": 19117,
+      "est_output_tokens": 17250,
+      "est_usd": 0.01054,
+      "ms": 56
+    },
+    {
+      "as_of": "2026-08-02",
+      "items_in": 116,
+      "quarantined": 0,
+      "after_prefilter": 57,
+      "est_input_tokens": 47505,
+      "est_output_tokens": 42750,
+      "est_usd": 0.02613,
+      "ms": 66
+    },
+    {
+      "as_of": "2026-08-03",
+      "items_in": 128,
+      "quarantined": 0,
+      "after_prefilter": 59,
+      "est_input_tokens": 50093,
+      "est_output_tokens": 44250,
+      "est_usd": 0.02713,
+      "ms": 77
+    },
+    {
+      "as_of": "2026-08-04",
+      "items_in": 121,
+      "quarantined": 0,
+      "after_prefilter": 59,
+      "est_input_tokens": 51595,
+      "est_output_tokens": 44250,
+      "est_usd": 0.02728,
+      "ms": 85
+    },
+    {
+      "as_of": "2026-08-05",
+      "items_in": 136,
+      "quarantined": 0,
+      "after_prefilter": 80,
+      "est_input_tokens": 67052,
+      "est_output_tokens": 60000,
+      "est_usd": 0.03671,
+      "ms": 71
+    },
+    {
+      "as_of": "2026-08-06",
+      "items_in": 171,
+      "quarantined": 0,
+      "after_prefilter": 97,
+      "est_input_tokens": 87349,
+      "est_output_tokens": 72750,
+      "est_usd": 0.04511,
+      "ms": 113
+    },
+    {
+      "as_of": "2026-08-07",
+      "items_in": 181,
+      "quarantined": 0,
+      "after_prefilter": 124,
+      "est_input_tokens": 104106,
+      "est_output_tokens": 93000,
+      "est_usd": 0.05691,
+      "ms": 86
+    },
+    {
+      "as_of": "2026-08-08",
+      "items_in": 207,
+      "quarantined": 0,
+      "after_prefilter": 146,
+      "est_input_tokens": 120964,
+      "est_output_tokens": 109500,
+      "est_usd": 0.06685,
+      "ms": 82
+    },
+    {
+      "as_of": "2026-08-09",
+      "items_in": 192,
+      "quarantined": 0,
+      "after_prefilter": 128,
+      "est_input_tokens": 105804,
+      "est_output_tokens": 96000,
+      "est_usd": 0.05858,
+      "ms": 79
+    },
+    {
+      "as_of": "2026-08-10",
+      "items_in": 175,
+      "quarantined": 0,
+      "after_prefilter": 118,
+      "est_input_tokens": 99124,
+      "est_output_tokens": 88500,
+      "est_usd": 0.05416,
+      "ms": 86
+    },
+    {
+      "as_of": "2026-08-11",
+      "items_in": 156,
+      "quarantined": 0,
+      "after_prefilter": 79,
+      "est_input_tokens": 66725,
+      "est_output_tokens": 59250,
+      "est_usd": 0.0363,
+      "ms": 87
+    },
+    {
+      "as_of": "2026-08-12",
+      "items_in": 168,
+      "quarantined": 0,
+      "after_prefilter": 105,
+      "est_input_tokens": 88145,
+      "est_output_tokens": 78750,
+      "est_usd": 0.04819,
+      "ms": 85
+    },
+    {
+      "as_of": "2026-08-13",
+      "items_in": 150,
+      "quarantined": 0,
+      "after_prefilter": 92,
+      "est_input_tokens": 76750,
+      "est_output_tokens": 69000,
+      "est_usd": 0.04217,
+      "ms": 79
+    },
+    {
+      "as_of": "2026-08-14",
+      "items_in": 182,
+      "quarantined": 0,
+      "after_prefilter": 118,
+      "est_input_tokens": 99210,
+      "est_output_tokens": 88500,
+      "est_usd": 0.05417,
+      "ms": 105
+    },
+    {
+      "as_of": "2026-08-15",
+      "items_in": 87,
+      "quarantined": 0,
+      "after_prefilter": 36,
+      "est_input_tokens": 29866,
+      "est_output_tokens": 27000,
+      "est_usd": 0.01649,
+      "ms": 61
+    },
+    {
+      "as_of": "2026-08-16",
+      "items_in": 79,
+      "quarantined": 5,
+      "after_prefilter": 31,
+      "est_input_tokens": 25719,
+      "est_output_tokens": 23250,
+      "est_usd": 0.0142,
+      "ms": 58
+    },
+    {
+      "as_of": "2026-08-17",
+      "items_in": 129,
+      "quarantined": 0,
+      "after_prefilter": 59,
+      "est_input_tokens": 49069,
+      "est_output_tokens": 44250,
+      "est_usd": 0.02703,
+      "ms": 67
+    },
+    {
+      "as_of": "2026-08-18",
+      "items_in": 126,
+      "quarantined": 0,
+      "after_prefilter": 66,
+      "est_input_tokens": 55128,
+      "est_output_tokens": 49500,
+      "est_usd": 0.03026,
+      "ms": 70
+    },
+    {
+      "as_of": "2026-08-19",
+      "items_in": 150,
+      "quarantined": 0,
+      "after_prefilter": 87,
+      "est_input_tokens": 74843,
+      "est_output_tokens": 65250,
+      "est_usd": 0.04011,
+      "ms": 83
+    },
+    {
+      "as_of": "2026-08-20",
+      "items_in": 143,
+      "quarantined": 0,
+      "after_prefilter": 84,
+      "est_input_tokens": 70840,
+      "est_output_tokens": 63000,
+      "est_usd": 0.03858,
+      "ms": 80
+    },
+    {
+      "as_of": "2026-08-21",
+      "items_in": 145,
+      "quarantined": 0,
+      "after_prefilter": 82,
+      "est_input_tokens": 68362,
+      "est_output_tokens": 61500,
+      "est_usd": 0.03759,
+      "ms": 71
+    },
+    {
+      "as_of": "2026-08-22",
+      "items_in": 160,
+      "quarantined": 0,
+      "after_prefilter": 96,
+      "est_input_tokens": 79712,
+      "est_output_tokens": 72000,
+      "est_usd": 0.04397,
+      "ms": 72
+    },
+    {
+      "as_of": "2026-08-23",
+      "items_in": 133,
+      "quarantined": 0,
+      "after_prefilter": 73,
+      "est_input_tokens": 60259,
+      "est_output_tokens": 54750,
+      "est_usd": 0.0334,
+      "ms": 65
+    },
+    {
+      "as_of": "2026-08-24",
+      "items_in": 199,
+      "quarantined": 0,
+      "after_prefilter": 140,
+      "est_input_tokens": 117032,
+      "est_output_tokens": 105000,
+      "est_usd": 0.0642,
+      "ms": 86
+    },
+    {
+      "as_of": "2026-08-25",
+      "items_in": 209,
+      "quarantined": 0,
+      "after_prefilter": 147,
+      "est_input_tokens": 122577,
+      "est_output_tokens": 110250,
+      "est_usd": 0.06738,
+      "ms": 91
+    },
+    {
+      "as_of": "2026-08-26",
+      "items_in": 207,
+      "quarantined": 0,
+      "after_prefilter": 146,
+      "est_input_tokens": 121686,
+      "est_output_tokens": 109500,
+      "est_usd": 0.06692,
+      "ms": 93
+    },
+    {
+      "as_of": "2026-08-27",
+      "items_in": 235,
+      "quarantined": 0,
+      "after_prefilter": 173,
+      "est_input_tokens": 143831,
+      "est_output_tokens": 129750,
+      "est_usd": 0.07926,
+      "ms": 103
+    },
+    {
+      "as_of": "2026-08-28",
+      "items_in": 213,
+      "quarantined": 0,
+      "after_prefilter": 147,
+      "est_input_tokens": 124413,
+      "est_output_tokens": 110250,
+      "est_usd": 0.06757,
+      "ms": 117
+    },
+    {
+      "as_of": "2026-08-29",
+      "items_in": 166,
+      "quarantined": 0,
+      "after_prefilter": 110,
+      "est_input_tokens": 92084,
+      "est_output_tokens": 82500,
+      "est_usd": 0.05046,
+      "ms": 83
+    },
+    {
+      "as_of": "2026-08-30",
+      "items_in": 178,
+      "quarantined": 0,
+      "after_prefilter": 121,
+      "est_input_tokens": 100663,
+      "est_output_tokens": 90750,
+      "est_usd": 0.05544,
+      "ms": 83
+    },
+    {
+      "as_of": "2026-08-31",
+      "items_in": 206,
+      "quarantined": 0,
+      "after_prefilter": 136,
+      "est_input_tokens": 113992,
+      "est_output_tokens": 102000,
+      "est_usd": 0.0624,
+      "ms": 96
+    },
+    {
+      "as_of": "2026-09-01",
+      "items_in": 179,
+      "quarantined": 0,
+      "after_prefilter": 114,
+      "est_input_tokens": 98956,
+      "est_output_tokens": 85500,
+      "est_usd": 0.05265,
+      "ms": 101
+    },
+    {
+      "as_of": "2026-09-02",
+      "items_in": 192,
+      "quarantined": 0,
+      "after_prefilter": 126,
+      "est_input_tokens": 106882,
+      "est_output_tokens": 94500,
+      "est_usd": 0.05794,
+      "ms": 99
+    },
+    {
+      "as_of": "2026-09-03",
+      "items_in": 191,
+      "quarantined": 0,
+      "after_prefilter": 123,
+      "est_input_tokens": 105443,
+      "est_output_tokens": 92250,
+      "est_usd": 0.05667,
+      "ms": 102
+    },
+    {
+      "as_of": "2026-09-04",
+      "items_in": 181,
+      "quarantined": 0,
+      "after_prefilter": 120,
+      "est_input_tokens": 100474,
+      "est_output_tokens": 90000,
+      "est_usd": 0.05505,
+      "ms": 91
+    },
+    {
+      "as_of": "2026-09-05",
+      "items_in": 133,
+      "quarantined": 0,
+      "after_prefilter": 70,
+      "est_input_tokens": 58344,
+      "est_output_tokens": 52500,
+      "est_usd": 0.03208,
+      "ms": 72
+    },
+    {
+      "as_of": "2026-09-06",
+      "items_in": 118,
+      "quarantined": 0,
+      "after_prefilter": 62,
+      "est_input_tokens": 51568,
+      "est_output_tokens": 46500,
+      "est_usd": 0.02841,
+      "ms": 67
+    },
+    {
+      "as_of": "2026-09-07",
+      "items_in": 127,
+      "quarantined": 0,
+      "after_prefilter": 66,
+      "est_input_tokens": 54780,
+      "est_output_tokens": 49500,
+      "est_usd": 0.03023,
+      "ms": 70
+    },
+    {
+      "as_of": "2026-09-08",
+      "items_in": 152,
+      "quarantined": 0,
+      "after_prefilter": 84,
+      "est_input_tokens": 70686,
+      "est_output_tokens": 63000,
+      "est_usd": 0.03857,
+      "ms": 80
+    },
+    {
+      "as_of": "2026-09-09",
+      "items_in": 138,
+      "quarantined": 0,
+      "after_prefilter": 86,
+      "est_input_tokens": 72424,
+      "est_output_tokens": 64500,
+      "est_usd": 0.03949,
+      "ms": 77
+    },
+    {
+      "as_of": "2026-09-10",
+      "items_in": 168,
+      "quarantined": 0,
+      "after_prefilter": 100,
+      "est_input_tokens": 84000,
+      "est_output_tokens": 75000,
+      "est_usd": 0.0459,
+      "ms": 83
+    },
+    {
+      "as_of": "2026-09-11",
+      "items_in": 108,
+      "quarantined": 0,
+      "after_prefilter": 45,
+      "est_input_tokens": 38081,
+      "est_output_tokens": 33750,
+      "est_usd": 0.02068,
+      "ms": 75
+    },
+    {
+      "as_of": "2026-09-12",
+      "items_in": 93,
+      "quarantined": 0,
+      "after_prefilter": 33,
+      "est_input_tokens": 27539,
+      "est_output_tokens": 24750,
+      "est_usd": 0.01513,
+      "ms": 67
+    }
+  ],
+  "note": "token counts are estimates (4 characters per token); online runs log real usage in token_log"
 }
