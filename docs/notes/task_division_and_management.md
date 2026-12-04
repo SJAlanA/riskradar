@@ -31,4 +31,6 @@ The Orchestrator is deliberately not AI. Its comparison is the rubric's "simpler
 
 Claude Code (Opus) wrote the first drafts of the graph, orchestrator, CLI, stubs, tests and these docs, following the team contract and Ishitha's prompt.
 
-_Ishitha to complete: what you changed by hand, what worked and what didn't._
+Changed by hand: I worked on branches with PRs and approved each phase and push; reviewed the dashboard screenshots (light and dark, desktop and phone) before its PR; chose the quiet-day threshold of 0.15 after measuring 0 of 60 quiet days at 0.05; found the loop-guard versus `REVIEW_LIMIT` conflict by tracing scenario 5b by hand; pinned the real inventory in my eval after another eval broke CI; reviewed and approved Juee's Risk & Impact PR (#3).
+
+What worked: the routing-table tests caught a floating-point boundary bug (0.25 - 0.20 < 0.05), and running the real graph found a SQLite checkpointer deadlock that the in-memory checkpointer used by the other tests never showed. What didn't: the quiet-day rule never fired until both the threshold and the memory stub's event registry were fixed, and one iteration-log draft claimed a failure that had only been foreseen in design and had to be corrected.
