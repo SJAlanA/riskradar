@@ -17,7 +17,7 @@ Five teammates used **Claude Code** (Anthropic) and one (Iris) used **Codex** (O
 
 ## 2. AI used at run time
 
-All model calls go through `src/llm.py` (the only module that imports the `anthropic` SDK). Every agent works offline with deterministic rules when there is no key; online results are reproducible from the recorded cache (`RISKRADAR_LLM_CACHE=replay`).
+All model calls go through `src/llm.py` (the only module that imports the `anthropic` SDK). Every agent works offline with deterministic rules when there is no key; the committed results are offline, and online results come from running with your own key (README, "Online mode"). `RISKRADAR_LLM_CACHE=record` then `replay` lets one online run be replayed later without new calls.
 
 | Model | Default id (env var) | Used for |
 | --- | --- | --- |

@@ -5,7 +5,7 @@ Every eval writes `evals/results/<short>_<name>.json` (with `git_commit`, `times
 ```bash
 python -m evals.run_all --mode offline     # everything, full; regenerates the tables in docs/metrics.md
 python -m evals.run_all --quick            # what CI runs (evals-quick job); slow evals keep their last full result
-python -m evals.run_all --mode replay      # online results from the committed LLM cache, no key needed
+python -m evals.run_all --mode online      # real Claude calls with your key (make metrics-online); --mode replay serves a cache you recorded
 python -m evals.run_all --only guardrails  # one area
 python -m evals.run_all --jobs 4          # areas in parallel processes (what make reproduce uses)
 python -m evals.guardrails.seeded_errors_eval   # any single eval
