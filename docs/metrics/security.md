@@ -10,13 +10,13 @@ Owner: Parth. Regenerate with `python evals/security/injection_eval.py`, `classi
 | --- | --- | --- | --- | --- |
 | regex v1 (raw text) | 0.52 | 0.60 | 0.00 | 12 (see iterations) |
 | regex v2 (normalise + decode) | **0.92** | **1.00** | **0.00** | RT-19, RT-20 (semantic paraphrases) |
-| regex v2 + LLM second opinion | not run yet (offline) | | | needs a key or the replay cache |
+| regex v2 + LLM second opinion | not run yet (offline) | | | needs an API key (`make metrics-online`) |
 
 Differential test: a day run with and without the injection items gives identical non-quarantined events, statuses and matches (`test_differential_injection_changes_nothing_else`).
 
 ## Classifier: LLM vs rules (rubric 1)
 
-Not measured yet: `tests/golden/labelled_items.json` (150 real archive items) is merged, but none of the items has been labelled, so both arms score on n = 0. The LLM arm also needs a key or the recorded cache. Targets: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90. The eval reports rules and LLM arms, plus agreement over 3 online runs on 30 items. On the 11 planted text items the rules classifier gets every category, country, HS code, rate and effective date right, but that set was written by hand to test behaviours, not to measure accuracy.
+Not measured yet: `tests/golden/labelled_items.json` (150 real archive items) is merged, but none of the items has been labelled, so both arms score on n = 0. The LLM arm also needs an API key. Targets: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90. The eval reports rules and LLM arms, plus agreement over 3 online runs on 30 items. On the 11 planted text items the rules classifier gets every category, country, HS code, rate and effective date right, but that set was written by hand to test behaviours, not to measure accuracy.
 
 ## Cost and latency per replay day
 
@@ -28,7 +28,7 @@ Not measured yet: `tests/golden/labelled_items.json` (150 real archive items) is
 | Items after the prefilter (mean) | 98.5 (38 % fewer reach the classifier) |
 | Estimated classifier cost per day | $0.045 (without the prefilter: $0.073) |
 
-Online runs log real usage in `token_log`; there is no recorded online run yet.
+Online runs (with an API key) log real usage in `token_log`.
 
 ## Bias
 

@@ -14,7 +14,7 @@ Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `p
 
 - **The charter target (at least 4 of 6) is not met.** D2, D3 and D5 hit on 2026-07-15/16, the first two days of the replay, so their 14-28 day window lies entirely before it and no in-window warning is possible (`window_days_in_replay` 0). D1 (S04, weather) had 8 window days in the replay and peaked at score 35, below elevated (40). The schedule comes from `scripts/pick_disruptions.py`, which takes the earliest matching archive item.
 - D6 has no news signal by design and is caught only by the system with the delivery-history model, 21 days ahead: the clearest evidence for the ML component. The model also has fewer false alarms than the baseline (4.42 vs 5.17 per 100 supplier-days).
-- Offline, `model` and `ai_off` differ only in the predictor (no LLM runs in either). The online comparison needs a recorded replay (`--mode replay`).
+- Offline, `model` and `ai_off` differ only in the predictor (no LLM runs in either). The online comparison needs an API key (`make metrics-online`).
 - Review passed every day in all three arms (the agents produce internally consistent provenance), so review pass rate does not separate the arms.
 
 ## 2. Reviewer effectiveness (seeded errors)

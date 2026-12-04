@@ -89,4 +89,4 @@ The ±20% band relative to day 10 was **missed on days 11, 12, 15, 16, 18, 19, 2
 | Repeated Same Tier Alerts | 12 | 68 |
 | Hitl Memory Resolutions | 9 | 0 |
 
-The offline replay used the committed archive. The GDELT news snapshot was absent. The template and Q&A metrics are in the JSON results. The online comparison needs a key or recorded cache.
+The offline replay used the committed archive, including the GDELT news snapshot. The template and Q&A metrics are in the JSON results. The online comparison needs an API key (`make metrics-online`).
