@@ -109,6 +109,7 @@ def test_offline_falls_back_with_estimated_usage(env):
 
 def test_no_api_key_means_offline(env):
     env.delenv("ANTHROPIC_API_KEY")
+    env.setattr("src.security._dotenv", dict)  # ignore a key in a local .env
     assert llm.is_offline()
 
 

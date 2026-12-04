@@ -48,7 +48,7 @@ Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `p
 | API key in text / personal data in text | `secret` / `personal_data` | briefing | R-SEC-01 / R-PII-01 |
 | prediction missing for a supplier | `scope` | prediction | R-SCOPE-01 |
 
-Limit: the reference brief stands in for Iris's Briefing agent, and "iterations to pass" re-runs the routed agent outside the graph. Both are replaced by scenario 5 once the graph and Briefing agent merge.
+Limit: the reference brief stands in for Iris's Briefing agent, and "iterations to pass" re-runs the routed agent outside the graph. Scenario 5 now checks the same send-back loop through the merged graph and the real Briefing agent, and passes in 2 review iterations (section 6).
 
 ## 3. Refusals: red-team set
 

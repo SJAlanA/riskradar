@@ -13,4 +13,13 @@ Owner: Parth (Security). `disruptions.json` lists the six disruptions planted in
 | D5 | S08 Chennai, forged shafts | logistics | Monsoon or cyclone flooding, or a port strike, around Chennai; a logistics disruption with a location rather than a trade measure. |
 | D6 | S11 Busan, electric motors | operational | A slow decline with **no news signal** (`cause_item_id: null`), hitting 30 days into the window. Only the delivery-history model can see it coming; it shows what the news side cannot do. |
 
-Picked causes (fill in after running the script): item ids, dates and titles go here, with any manual override and its reason.
+Picked causes, as written by `scripts/pick_disruptions.py` to `disruptions.json` (each picked by keyword terms from the frozen GDELT archive; no manual overrides):
+
+| ID | Supplier | Cause item | Event date | Hit date | Headline |
+| --- | --- | --- | --- | --- | --- |
+| D1 | S04 | [`GDELT-2ae6914f40`](https://bocanewsnow.com/2026/07/15/national-hurricane-center-watching-two-systems-gulf-of-mexico-and-atlantic/) | 2026-07-15 | 2026-08-05 | National Hurricane Center Watching Two Systems, Gulf of Mexico And Atlantic |
+| D2 | S05 | [`GDELT-17a78a1e0b`](https://wtvbam.com/2026/06/25/heavy-rains-from-nearby-typhoon-pound-taiwan-200-to-be-evacuated-on-east-coast/) | 2026-06-25 | 2026-07-16 | Heavy rains from nearby typhoon pound Taiwan, 200 to be evacuated on east coast |
+| D3 | S15 | [`GDELT-f554a3cb6f`](https://www.scmp.com/economy/china-economy/article/3358238/china-offers-rewards-reporting-rare-earth-export-control-violations) | 2026-06-24 | 2026-07-15 | China offers rewards for reporting rare earth export control violations |
+| D4 | S10 | [`GDELT-adf07f2c74`](https://www.theglobeandmail.com/business/article-algoma-steel-doubles-down-on-canada-as-us-tariffs-constrain-shipments/) | 2026-07-31 | 2026-08-21 | Algoma Steel doubles down on Canada as U.S. tariffs constrain shipments |
+| D5 | S08 | [`GDELT-df041b055e`](https://indianexpress.com/article/weather/rain-monsoon-mumbai-maharashtra-southwest-thunderstorm-imd-india-10756302/) | 2026-06-25 | 2026-07-16 | Monsoon Update: Heavy Rainfall Likely in Mumbai, Tamil Nadu and North India |
+| D6 | S11 | — | 2026-07-24 | 2026-08-14 | none: no news signal by design |
