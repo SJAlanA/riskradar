@@ -1,6 +1,6 @@
 <!doctype html>
 {% from "_macros.html" import icon %}
-<html lang="en">
+<html lang="en"{% if theme != 'system' %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,9 @@
         </ul>
       </nav>
       <p class="caveat">Decision support only. The company is fictional; the news, trade and weather archive is real.</p>
+      <nav class="theme" aria-label="Colour theme">
+        {% for mode in themes %}<a href="{{ url_for('set_theme', mode=mode, next=request.full_path) }}"{% if mode == theme %} aria-current="true"{% endif %}>{{ mode | capitalize }}</a>{% endfor %}
+      </nav>
     </aside>
     <main id="main" class="content">
       {% block content %}{% endblock %}
