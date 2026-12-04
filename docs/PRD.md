@@ -1,6 +1,6 @@
 # Product requirements: Risk Radar
 
-Editor: Ishitha. Each owner writes only inside their own marked section (`<!-- <name>:start -->` … `<!-- <name>:end -->`). Contract changes after the Step 1 merge need Juee's and Ishitha's approval and a row in the decision log at the bottom.
+Editor: Ishitha. Each owner writes only inside their own marked section (`<!-- <name>:start -->` … `<!-- <name>:end -->`). Contract changes after the Step 1 merge need Juee's and Ishitha's approval.
 
 ## Problem
 
@@ -148,9 +148,3 @@ Proposed targets, to agree at review; measured values are filled in as the evals
 
 **Open decision.** Align the replay runner with the CLI. The Iris prompt specifies `hitl_mode`, and the current CLI branch passes `resolver` and `on_day`. Agree on the public call before integrating resume.
 <!-- iris:end -->
-
-## Decision log
-
-| Date | Decision | Who agreed |
-| --- | --- | --- |
-| 2026-11-19 | Adopt shared contract final-1 as binding for all six areas; later changes need Juee's and Ishitha's approval plus a row here | _to fill: names of those who agreed_ |

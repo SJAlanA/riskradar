@@ -139,7 +139,7 @@ All rounding is round-half-up (`formulas.round_half_up`, `Decimal`), never Pytho
 1. **Never rename or remove.** Add an optional field, an optional keyword argument or a new tool instead.
 2. Make the change in the owner's file and regenerate the snapshot in the same PR: `UPDATE_CONTRACT_SNAPSHOT=1 pytest tests/test_contract_snapshot.py`. Commit `tests/contract_snapshot.json`.
 3. List it under "Contract additions" in the PR description and post it in the team chat.
-4. A change to `src/state.py`, `src/provenance.py`, `src/messages.py` or `data/company/config.json` needs Juee's and Ishitha's approval plus a row in the decision log at the bottom of `docs/PRD.md`.
+4. A change to `src/state.py`, `src/provenance.py`, `src/messages.py` or `data/company/config.json` needs Juee's and Ishitha's approval.
 5. If a removal really is unavoidable, the snapshot test will fail with the removed item. Get both approvals, update every caller in the same PR, then regenerate the snapshot.
 
 ### Contract additions so far
