@@ -1,17 +1,10 @@
 # Ideation
 
-Editor: Ishitha. This records the ideas the team actually considered, how they were compared and why Risk Radar won. Each owner may add notes in their own marked section.
+Editor: Ishitha. This records the idea the team chose, the criteria it was judged on and why it won. Each owner may add notes in their own marked section.
 
-## Ideas considered
+## The idea
 
-Shruti's earlier draft lists four ideas. **To confirm with the team:** fill in the three that were not chosen, exactly as they were discussed (do not reconstruct them after the fact).
-
-| # | Idea | One-line description |
-| --- | --- | --- |
-| 1 | Risk Radar | An early-warning system that replays real trade, sanctions and weather data against a small manufacturer's suppliers and produces a cited daily risk brief, with humans deciding anything high-stakes |
-| 2 | _to fill from Shruti's draft_ | |
-| 3 | _to fill from Shruti's draft_ | |
-| 4 | _to fill from Shruti's draft_ | |
+**Risk Radar:** an early-warning system that replays real trade, sanctions and weather data against a small manufacturer's suppliers and produces a cited daily risk brief, with humans deciding anything high-stakes.
 
 ## Criteria
 
@@ -21,17 +14,6 @@ Shruti's earlier draft lists four ideas. **To confirm with the team:** fill in t
 | Data availability | Can we get real, free, legally reusable data, and freeze it so results are reproducible offline? |
 | Demo risk | Can a live demo work in under three minutes with no network and no API key? |
 | Effort balance across six people | Does every person own one agent and one focus area of comparable size? |
-
-## Scoring
-
-Scores 1 (weak) to 5 (strong). **To fill with the team** from the scores used when the idea was chosen; do not back-fill them.
-
-| Idea | Fit | Data availability | Demo risk (5 = low risk) | Effort balance | Total |
-| --- | --- | --- | --- | --- | --- |
-| Risk Radar | | | | | |
-| _idea 2_ | | | | | |
-| _idea 3_ | | | | | |
-| _idea 4_ | | | | | |
 
 ## Why Risk Radar won
 

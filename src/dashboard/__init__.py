@@ -25,6 +25,10 @@ EXAMPLE_QUESTIONS = (
     "Should I switch suppliers for pressure sensors?",
 )
 TIER_CHOICES = data.TIERS
+#: The sidebar's colour-theme switch. ``system`` follows the operating system; the choice is kept in a cookie
+#: so the page needs no script (the CSP allows none inline).
+THEMES = ("system", "light", "dark")
+THEME_COOKIE = "theme"
 
 
 def create_app(graph=None) -> Flask:
@@ -47,8 +51,22 @@ def create_app(graph=None) -> Flask:
 
     @app.context_processor
     def shell():
-        """The sidebar's open-review count, on every page."""
-        return {"open_count": len(data.queue(g())["open"])}
+        """The sidebar's open-review count and colour theme, on every page."""
+        theme = request.cookies.get(THEME_COOKIE)
+        return {"open_count": len(data.queue(g())["open"]), "themes": THEMES,
+                "theme": theme if theme in THEMES else "system"}  # fmt: skip
+
+    @app.get("/theme/<mode>")
+    def set_theme(mode: str):
+        """Remember the colour theme and go back to the page the switch was on (local paths only)."""
+        if mode not in THEMES:
+            abort(404)
+        target = request.args.get("next") or ""
+        if not target.startswith("/") or target.startswith("//") or "\\" in target:
+            target = url_for("overview")
+        resp = redirect(target)
+        resp.set_cookie(THEME_COOKIE, mode, max_age=365 * 24 * 3600, samesite="Lax", httponly=True)
+        return resp
 
     @app.after_request
     def headers(resp):

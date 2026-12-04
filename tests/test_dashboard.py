@@ -180,3 +180,24 @@ def test_pages_link_the_favicon_and_it_is_served(client):
     assert client.get("/favicon.ico").status_code == 301
     for name in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png"):
         assert client.get(f"/static/{name}").status_code == 200
+
+
+def test_theme_switch_sets_the_page_theme_and_returns_to_the_page(client):
+    page = client.get("/runs").get_data(as_text=True)
+    assert '<html lang="en">' in page and 'href="/theme/light?next=/runs' in page
+    resp = client.get("/theme/light", query_string={"next": "/runs?run=dash"})
+    assert resp.status_code == 302 and resp.headers["Location"] == "/runs?run=dash"
+    page = client.get("/runs").get_data(as_text=True)
+    assert 'data-theme="light"' in page and re.search(r'href="/theme/light[^"]*" aria-current="true"', page)
+    client.get("/theme/system")
+    assert "data-theme" not in client.get("/").get_data(as_text=True)
+
+
+@pytest.mark.parametrize("target", ["https://evil.example/", "//evil.example/", "/\\evil.example", ""])
+def test_theme_switch_never_redirects_off_the_dashboard(client, target):
+    resp = client.get("/theme/dark", query_string={"next": target})
+    assert resp.status_code == 302 and resp.headers["Location"] == "/"
+
+
+def test_unknown_theme_is_not_found(client):
+    assert client.get("/theme/blue").status_code == 404

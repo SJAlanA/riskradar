@@ -1,7 +1,7 @@
 {
   "eval": "devops_failures",
-  "git_commit": "ba9729eb4a40fa7462f07b738c8d57665b6003ec",
-  "timestamp": "2026-12-03T22:17:28+00:00",
+  "git_commit": "800115aec3be422bfc9f1d0dba1930c66e0291a8",
+  "timestamp": "2026-12-04T05:20:14+00:00",
   "mode": "offline",
   "seed": 7,
   "model_version": "gbm-6c1d029c",

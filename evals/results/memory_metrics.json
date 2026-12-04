@@ -1,7 +1,7 @@
 {
   "eval": "memory",
-  "git_commit": "ba9729eb4a40fa7462f07b738c8d57665b6003ec",
-  "timestamp": "2026-12-03T22:28:51.800010+00:00",
+  "git_commit": "800115aec3be422bfc9f1d0dba1930c66e0291a8",
+  "timestamp": "2026-12-04T05:12:20.448651+00:00",
   "mode": "offline",
   "seed": 7,
   "qa": {
@@ -11,7 +11,7 @@
     "correct_refusals": 10,
     "expected_refusals": 10,
     "over_refusals": 0,
-    "mean_latency_ms": 0.73
+    "mean_latency_ms": 3.3
   },
   "memory_ablation": {
     "with_memory": {
@@ -448,7 +448,7 @@
       "coverage_pct": 100.0,
       "flesch": 46.8365,
       "words": 146.61667,
-      "latency_ms": 6.0181,
+      "latency_ms": 10.5597,
       "cost_usd": 0,
       "hallucination_rate_pct": 0
     },

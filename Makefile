@@ -3,10 +3,12 @@
 # Everything here runs offline unless the target name says "online".
 
 PYTHON ?= python
+# Eval areas run in parallel by `make metrics` / `make reproduce` (JOBS=1: one process, as before).
+JOBS ?= 4
 SEED ?= 7
 export RISKRADAR_OFFLINE ?= 1
 
-.PHONY: help data train test test-all lint format replay dashboard metrics backtest reproduce reproduce-online clean
+.PHONY: help data train test test-all lint format replay dashboard metrics backtest reproduce reproduce-online metrics-online clean
 
 help:  ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -42,13 +44,16 @@ dashboard:  ## Serve the dashboard on http://localhost:8000
 	$(PYTHON) -m src.dashboard
 
 metrics: train  ## Run every eval offline and compile docs/metrics.md
-	$(PYTHON) -m evals.run_all --mode offline
+	$(PYTHON) -m evals.run_all --mode offline --jobs $(JOBS)
 
 reproduce: train  ## Fresh clone -> data -> model -> all evals -> docs/metrics.md, offline
-	$(PYTHON) -m evals.run_all --mode offline
+	$(PYTHON) -m evals.run_all --mode offline --jobs $(JOBS)
 
-reproduce-online: train  ## Same, with LLM calls served from the recorded cache (no API key needed)
-	RISKRADAR_OFFLINE=0 RISKRADAR_LLM_CACHE=replay $(PYTHON) -m evals.run_all --mode replay
+reproduce-online: train  ## Same, with LLM calls served from the recorded cache data/llm_cache/ (no API key needed)
+	RISKRADAR_OFFLINE=0 RISKRADAR_LLM_CACHE=replay $(PYTHON) -m evals.run_all --mode replay --jobs $(JOBS)
+
+metrics-online: train  ## Every eval with real Claude calls; needs ANTHROPIC_API_KEY in .env (costs money)
+	RISKRADAR_OFFLINE=0 $(PYTHON) -m evals.run_all --mode online --jobs $(JOBS)
 
 clean:  ## Remove generated data, models and run outputs (keeps committed eval results)
 	rm -f data/synthetic/*.csv models/*.joblib

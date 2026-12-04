@@ -702,7 +702,7 @@
     {
      "node": "prediction",
      "as_of": "2026-08-04",
-     "ms": 429,
+     "ms": 3744,
      "ok": true
     },
     {
@@ -714,25 +714,25 @@
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 99,
+     "ms": 78,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 1388,
+     "ms": 5296,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 1413,
+     "ms": 5314,
      "ok": true
     },
     {
      "node": "intel_aggregate",
      "as_of": "2026-08-04",
-     "ms": 2,
+     "ms": 5,
      "ok": true
     },
     {
@@ -750,7 +750,7 @@
     {
      "node": "risk",
      "as_of": "2026-08-04",
-     "ms": 8,
+     "ms": 30,
      "ok": true
     },
     {
@@ -762,7 +762,7 @@
     {
      "node": "briefing",
      "as_of": "2026-08-04",
-     "ms": 1,
+     "ms": 3,
      "ok": true
     },
     {
@@ -774,7 +774,7 @@
     {
      "node": "review",
      "as_of": "2026-08-04",
-     "ms": 5,
+     "ms": 18,
      "ok": true
     },
     {
@@ -792,7 +792,7 @@
     {
      "node": "prediction",
      "as_of": "2026-08-04",
-     "ms": 477,
+     "ms": 2837,
      "ok": true
     },
     {
@@ -804,25 +804,25 @@
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 7,
+     "ms": 22,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 1368,
+     "ms": 5005,
      "ok": true
     },
     {
      "node": "intel_one",
      "as_of": "2026-08-04",
-     "ms": 1392,
+     "ms": 5044,
      "ok": true
     },
     {
      "node": "intel_aggregate",
      "as_of": "2026-08-04",
-     "ms": 2,
+     "ms": 5,
      "ok": true
     },
     {
@@ -840,7 +840,7 @@
     {
      "node": "risk",
      "as_of": "2026-08-04",
-     "ms": 8,
+     "ms": 28,
      "ok": true
     },
     {
@@ -852,7 +852,7 @@
     {
      "node": "briefing",
      "as_of": "2026-08-04",
-     "ms": 0,
+     "ms": 2,
      "ok": true
     },
     {
@@ -864,7 +864,7 @@
     {
      "node": "review",
      "as_of": "2026-08-04",
-     "ms": 4,
+     "ms": 18,
      "ok": true
     },
     {
@@ -876,7 +876,7 @@
     {
      "node": "finalize",
      "as_of": "2026-08-04",
-     "ms": 16,
+     "ms": 56,
      "ok": true
     }
    ],

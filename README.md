@@ -49,9 +49,38 @@ docker compose run --rm replay python run.py --backtest
 
 After `--demo`, the dashboard is already running: go to http://localhost:8000, open the review queue and resolve the case it names.
 
-- **Online mode (optional):** `cp .env.example .env`, set `ANTHROPIC_API_KEY`, keep `RISKRADAR_OFFLINE=0`, then `docker compose up`. Without a key everything stays offline.
+- **Online mode (optional):** put your key in `.env` (see [Online mode](#online-mode-your-own-api-key) below), then `docker compose up`. Without a key everything stays offline.
 - **Stop:** `Ctrl+C`, or `docker compose down`. **Start again from scratch** (clears the replay results and the review queue): `docker compose down -v`.
 - Port 8000 busy? Stop whatever uses it, or change the left side of `"8000:8000"` in `docker-compose.yml`.
+
+### Online mode (your own API key)
+
+Everything above runs offline. With an Anthropic API key, the LLM parts run for real instead of their rules fallbacks:
+- news classification and the injection second opinion use Claude Haiku 5.5
+- brief prose, Q&A answers and the review critic use Claude Sonnet 5.5
+
+Every number still comes from the deterministic tools.
+
+1. **Add the key.** The repo ships `.env.example` with an empty placeholder. Copy it and paste your key after the `=`:
+   ```bash
+   cp .env.example .env
+   # in .env:
+   ANTHROPIC_API_KEY=<your key>
+   RISKRADAR_OFFLINE=0
+   ```
+   `.env` is git-ignored and CI rejects it, so the key never gets committed.
+2. **Run.** `run.py` and Docker read `.env` on their own:
+   ```bash
+   python run.py --demo
+   python run.py --day 2026-08-03
+   python run.py --qa "What if S04 is delayed 3 weeks?" --as-of 2026-08-20
+   docker compose up                      # replay and dashboard, online
+   ```
+   `make` targets force offline mode, so pass `RISKRADAR_OFFLINE=0` (for example `make replay RISKRADAR_OFFLINE=0`). To run every eval online, use `make metrics-online`. It writes results marked `"mode": "online"` over the committed offline ones; don't commit those unless the team agrees.
+3. **Check it is really online.** Open `outputs/<run_id>/<day>/audit.json`. In `token_log`, each call should have `"fallback_reason": null` and a non-zero `cost_usd`. `"fallback_reason": "offline"` means the key was not picked up.
+4. **Cost.** Without the prefilter, classification would cost about $0.07 a day; the prefilter brings it to about $0.045 (`evals/results/security_prefilter.json`, estimated at listed prices). Briefs and answers add to that. The real per-call cost is in `token_log`, and prices are in `data/company/config.json`.
+
+Without a key, any call that would go to a model falls back to rules and records why. Nothing fails.
 
 ## Using it
 
@@ -98,7 +127,7 @@ join ─> orchestrator ─> Risk & Impact ─> Briefing (or Q&A) ─> Review ─
 | Briefing / Q&A | The daily brief and answers to questions, with claim markers | LLM prose with a template fallback | Iris |
 | Review / Audit | Checks provenance, advice language, citations and escalations; sends work back | Deterministic checks | Alan |
 
-Each replay day is its own checkpoint thread (`<run_id>:<as_of>`) in SQLite, so a paused day survives restarts and can be resumed from the CLI or the dashboard. Memory keeps decisions and events across days. Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DESIGN.md`](docs/DESIGN.md).
+Each replay day is its own checkpoint thread (`<run_id>:<as_of>`) in SQLite, so a paused day survives restarts and can be resumed from the CLI or the dashboard. Memory keeps decisions and events across days. Diagram: [`docs/graph.png`](docs/graph.png). Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Data
 
@@ -119,6 +148,7 @@ make test          # offline test suite, as CI runs it
 make lint          # ruff check and format
 make metrics       # every eval offline -> docs/metrics.md
 make reproduce     # fresh clone -> data -> model -> all evals, offline
+make metrics-online  # every eval with real Claude calls (needs your key, see Online mode)
 ```
 
 - **Tests** (`tests/`): unit, graph, HITL resume, security and end-to-end scenario tests. Scenarios live in `demo/scenarios/`; a scenario that needs data not in the checkout (for example picked disruptions) skips with the reason.
@@ -166,10 +196,14 @@ run.py         command line
 | --- | --- |
 | [`docs/PRD.md`](docs/PRD.md) | Problem, users and requirements |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Graph, components and routing rules |
+| [`docs/IMPLEMENTATION_NOTES.md`](docs/IMPLEMENTATION_NOTES.md) | Design decisions and known failure cases |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | State, messages and reducers |
 | [`docs/ETHICS.md`](docs/ETHICS.md) | Risks, safeguards and the tests behind them |
 | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Test methodology and results |
 | [`docs/metrics.md`](docs/metrics.md) | Compiled evaluation results |
+| [`docs/CLAIMS.md`](docs/CLAIMS.md) | Every claim, its measured value and the file that proves it |
+| [`docs/ITERATION_LOG.md`](docs/ITERATION_LOG.md) | Every test-driven change, before → after |
+| [`docs/REPORT.md`](docs/REPORT.md) | Report outline with an owner per section |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branches, commits, ownership and PR rules |
 | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) | How AI was used to build the project |
 

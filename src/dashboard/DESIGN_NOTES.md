@@ -11,7 +11,7 @@ Owner: Ishitha. Revised by Alan (Nov 22) after the first build read as generated
 
 **The one thing a template dashboard does not do.** Every number opens its provenance chain inline. A score, a dollar figure or a probability is a disclosure (`<details>`): open it and you see the formula, the tool that computed it, its exact inputs and the dated sources, without leaving the row.
 
-**Palette (six roles, light and dark).** Cool neutral canvas, white surfaces, a slightly darker sidebar, ink near-black, tinted slate for secondary text, and one cobalt accent used only for actions (Resolve, Ask, panel links) and the focus ring. Status is a coloured dot beside its word (sage, amber, orange, red for the tiers; the same dots for run status), identical on every page. The word is always there; colour only reinforces it.
+**Palette (six roles, light and dark).** Cool neutral canvas, white surfaces, a slightly darker sidebar, ink near-black, tinted slate for secondary text, and one cobalt accent used only for actions (Resolve, Ask, panel links) and the focus ring. Status is a coloured dot beside its word (sage, amber, orange, red for the tiers; the same dots for run status), identical on every page. The word is always there; colour only reinforces it. The sidebar's System · Light · Dark switch picks the theme; System follows the operating system, and the choice is kept in a cookie so no script is needed.
 
 **Type.** Geist and Geist Mono, self-hosted in `static/fonts` (SIL OFL, licence beside them) so the dashboard stays fully offline. Mono only for ids (`H-`, `E-`, `S07`), formulas and run names. `tabular-nums` everywhere. 14px base, 20px page titles.
 

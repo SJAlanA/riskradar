@@ -84,13 +84,21 @@ def write_result(name: str, metrics: dict) -> Path:
     return path
 
 
+FAILURE_META = ("git_commit", "timestamp", "mode", "seed")
+
+
 def write_failures(section: str, rows: list[dict]) -> Path:
-    """Replace one section of ``evals/results/guardrails_failures.json`` (each row has a suspected cause)."""
+    """Replace one section of ``evals/results/guardrails_failures.json`` (each row has a suspected cause).
+
+    The file also carries ``git_commit``, ``timestamp``, ``mode`` and ``seed`` of the last write (contract 19.5)."""
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "guardrails_failures.json"
     data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     data[section] = rows
-    path.write_text(json.dumps(dict(sorted(data.items())), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    sections = {k: v for k, v in sorted(data.items()) if k not in FAILURE_META}
+    meta = {"git_commit": git_commit(), "timestamp": datetime.now(UTC).isoformat(timespec="seconds"), "mode": mode(),
+            "seed": SEED}  # fmt: skip
+    path.write_text(json.dumps({**meta, **sections}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
 
 

@@ -10,7 +10,7 @@ LangGraph checkpoints and business memory have separate SQLite files. The replay
 
 Briefs start with a verified fact sheet. Claim markers are formatted from provenance, and every published event quotation is verbatim. The HTML escapes source content, links cited evidence and exposes each calculation in a keyboard-accessible panel. The standard template runs without a key. If a model draft drops or alters verified text, the template takes its place. What-if exposure comes from the risk tool, while the question's delay remains traceable as a separate input. The untrusted-text scan runs before question classification.
 
-Selective recall limits the rolling headlines, analyst decisions and open-event context. Full recall keeps prior briefs and historical events for comparison. The cap bounds the recalled history. Daily facts still vary with the assessments and events, so the actual total is reported in the replay measurements. The committed archive lacks the GDELT news snapshot, which limits how representative the replay is for news-driven decisions.
+Selective recall limits the rolling headlines, analyst decisions and open-event context. Full recall keeps prior briefs and historical events for comparison. The cap bounds the recalled history. Daily facts still vary with the assessments and events, so the actual total is reported in the replay measurements. The replay reads the committed GDELT news archive (2026-06-10 to 2026-09-12); news-driven results still rest on headlines only, not article text.
 
 ## Why AI here
 

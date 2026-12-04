@@ -201,7 +201,9 @@ def run(mode: str = "offline", quick: bool = False, arms: tuple[str, ...] = tupl
             results[arm], missed = score(rows, disruptions, cfg, countries)
             failures += [{**f, "arm": arm} for f in missed]
             daily[arm] = rows
+        mode_used = _day.mode()  # read while the offline switch above is still set
     metrics = {
+        "mode": mode_used,
         "runner": "graph" if _day.graph_available() else "agents-direct",
         "replay_days": len(days),
         "window": [days[0], days[-1]],
