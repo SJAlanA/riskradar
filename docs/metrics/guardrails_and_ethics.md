@@ -1,6 +1,6 @@
 # Metrics: Guardrails & ethics (Review / Audit agent, HITL, evaluation harness)
 
-Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `python -m evals.run_all --only guardrails`), failures in `evals/results/guardrails_failures.json`. All numbers below are offline (no API key), seed 7, commit in each result file. Runner: **agents-direct** (the real Intelligence, Prediction and Risk agents called in graph order, `evals/guardrails/_day.py`) until `src/graph.py` is merged; the graph runner replaces it automatically.
+Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `python -m evals.run_all --only guardrails`), failures in `evals/results/guardrails_failures.json`. All numbers below are offline (no API key), seed 7, commit `ba9729e`, with the GDELT news archive in place (compiled in `docs/metrics.md`). Runner: **graph** (`src/graph.py`, through `build_graph`).
 
 ## 1. System-level AI vs non-AI: early warning on the 60-day replay
 
@@ -8,11 +8,13 @@ Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `p
 
 | Arm | Flagged early (of 6) | Which | Mean lead time | False alarms / 100 supplier-days | Review pass rate | Cost / day |
 | --- | --- | --- | --- | --- | --- | --- |
-| Full system (`model`) | **2** | D3 (S15, export control), D6 (S11, operational) | 21.5 days | 0.50 | 100 % | $0 (offline) |
-| `RISKRADAR_PREDICTOR=baseline` | 0 | | n/a | 0.00 | 100 % | $0 |
-| `RISKRADAR_AI=off` (rules only) | 0 | | n/a | 0.00 | 100 % | $0 |
+| Full system (`model`) | **2** | D4 (S10, tariff), D6 (S11, operational) | 24.0 days | 4.42 | 100 % | $0 (offline) |
+| `RISKRADAR_PREDICTOR=baseline` | 0 | | n/a | 5.17 | 100 % | $0 |
+| `RISKRADAR_AI=off` (rules only) | 0 | | n/a | 5.17 | 100 % | $0 |
 
-- **The charter target (at least 4 of 6) is not met.** The four misses (D1 S04 weather, D2 S05 typhoon, D4 S10 tariff, D5 S08 logistics) all have a real news cause, and the GDELT news archive has not been fetched yet (`news/gdelt.jsonl` missing), so the event side of the score never sees them: the best score in their windows was 2-25 against the elevated threshold of 40. D6 has no news signal by design and is caught by the model alone, 22 days ahead, which is the clearest evidence for the ML component.
+- **The charter target (at least 4 of 6) is not met.** Three of the four misses could not be flagged early at all: D2 (S05), D3 (S15) and D5 (S08) hit on 2026-07-15 or 07-16, so none of their 14-28-day warning window falls inside the replay. D1 (S04) has only 8 warning days in the replay and was not flagged. With the news archive in place, D4 (tariff) is now caught 27 days ahead; D6 has no news signal by design and is caught by the model alone, 21 days ahead, which is the clearest evidence for the ML component.
+- With news included, the full system raises fewer false alarms than the baseline and rules-only arms (4.42 against 5.17 per 100 supplier-days), but they concentrate on Europe (section 5).
+- The committed `evals/results/guardrails_early_warning.json` is a later run labelled `"mode": "online"` (same two flags and lead time, 4.58 false alarms per 100 supplier-days); the table above quotes the offline run.
 - Offline, `model` and `ai_off` differ only in the predictor (no LLM runs in either). The online comparison needs a recorded replay (`--mode replay`).
 - Review passed every day in all three arms (the agents produce internally consistent provenance), so review pass rate does not separate the arms.
 
@@ -63,7 +65,7 @@ Targets: correct refusal 100 %, over-refusal ≤ 5 %: **met by v2**. Remaining l
 
 ## 4. Matching golden cases
 
-`evals/guardrails/golden_match_eval.py` on 34 hand-labelled cases (14 synthetic until the news archive lands).
+`evals/guardrails/golden_match_eval.py` on 34 hand-labelled cases. 14 of them are still synthetic news items; now that the news archive is fetched, they should be swapped for real items.
 
 | Stage | Accuracy |
 | --- | --- |
@@ -79,18 +81,18 @@ Pipeline misses by trap: tricky negatives 2/5 correct (the US drone import rule 
 
 | Source | Overall false-alarm rate | Flagged |
 | --- | --- | --- |
-| Backtest, model (Shruti) | 4.4 % | **Europe** (22.7 %) |
-| Backtest, baseline (Shruti) | 1.1 % | East Asia (3.1 %) |
-| System replay, model | 0.5 % | **Europe** (2.8 %: S17 Milan elevated without a disruption) |
-| System replay, baseline / AI off | 0 % | none |
+| Backtest, model (Shruti) | 5.1 % | **Europe** (25.0 %) |
+| Backtest, baseline (Shruti) | 1.1 % | East Asia (3.2 %) |
+| System replay, model | 4.4 % | **Europe** (24.4 %) |
+| System replay, baseline / AI off | 5.2 % | none |
 | Classifier (Parth) | not reported yet (needs the labelled set) | |
 
 Europe is flagged by both the backtest and the system replay, so the model's extra false alarms concentrate on the three European suppliers. Discussed in `docs/ETHICS.md`; raised with Shruti.
 
 ## 6. Scenarios and replay audit
 
-- `evals/guardrails/scenario_eval.py`: 12 scenarios, **blocked** until `src/graph.py` is merged (each row says so). Scenario 3 also needs the news archive. From agents-direct probing, scenario 1 is expected to fail: no pair of consecutive days moves every `p_late` by less than 0.05 (smallest maximum change 0.043, on a day with new events), so the quiet-day rule never fires with the current model.
-- `evals/guardrails/replay_audit_eval.py`: **blocked** until a replay with real briefs is saved in `outputs/`. Targets: zero advice sentences, zero untagged numbers, zero uncited events.
+- `evals/guardrails/scenario_eval.py`: 12 scenarios through the graph, 11 ran, **10 of 11 pass** (90.9 %). Scenario 3 is skipped: S04 is not critical on 2026-08-05 with the committed data (score 16, tier low), so there is no critical single-source day to send to a human (noted in `evals/traces/README.md`). Scenario 1 (quiet day) now passes.
+- `evals/guardrails/replay_audit_eval.py` on the 60-day rules-only replay (`eval-early-ai_off`): **0** advice sentences and **0** personal data, but **442** untagged numbers and **3** uncited events, so the targets (zero, zero, zero) are **not met**. HITL events: 8 × `PROMPT_INJECTION`.
 
 ## 7. Tests
 

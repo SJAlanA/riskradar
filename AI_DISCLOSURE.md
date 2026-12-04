@@ -1,6 +1,6 @@
 # AI disclosure
 
-Compiled by Alan (Step 5; this version is a working draft and is completed from every owner's `docs/notes/<area>.md` "AI tools used" section before submission). Assignment brief, section 8: document the AI tools used and what worked and what did not.
+Compiled by Alan from every owner's `docs/notes/<area>.md` "AI tools used" section. Assignment brief, section 8: document the AI tools used and what worked and what did not.
 
 ## 1. AI used to build the project
 
@@ -11,7 +11,7 @@ Every teammate used **Claude Code** (Anthropic) as a coding partner, one session
 | Inter-agent communication, Risk & Impact (Juee) | First drafts of all code, tests and docs in the area | _from Juee's notes: to be completed_ | Order-independent reducers exposed a conflict-attribution bug early; an over-broad lint autofix changed wire behaviour before the parity test caught it |
 | Security, Intelligence (Parth) | First draft of the security module, archive loader, fetch scripts, intel package, agent, prompts, tests, evals, docs; proposed quarantine-not-drop, the effective-date sibling rule, the US-importer rule | _from Parth's notes: to be completed_ | Planted items found two real bugs; the fetch scripts could not reach the live APIs from Claude's environment |
 | MLOps/DevOps, Prediction (Shruti) | First drafts of the generator, features, training, backtest, agent, tests, CI/Docker and notes | Steered every step; diagnosed the inverted validation AUC with Claude | Random placement of past disruptions and a wrong leakage-test assertion had to be fixed |
-| Guardrails & ethics, Review (Alan) | First drafts of guardrails, HITL, the Review agent, prompts, tests, golden data, scenarios, the evaluation harness, policy, test plan, ethics and docs | All design choices, analysis and manual testing of the code are mine; I also managed the project's version control on GitHub | Writing the red-team set before tuning gave an honest baseline; 14 golden news cases are synthetic until the news archive lands; labels must be done by people |
+| Guardrails & ethics, Review (Alan) | First drafts of guardrails, HITL, the Review agent, prompts, tests, golden data, scenarios, the evaluation harness, policy, test plan, ethics and docs | All design choices, analysis and manual testing of the code are mine; I also managed the project's version control on GitHub | Writing the red-team set before tuning gave an honest baseline; 14 golden news cases are still synthetic, written before the news archive was fetched; labels must be done by people |
 | Agent memory, Briefing & Q&A (Iris) | _pending_ | | |
 | Task division, Orchestrator (Ishitha) | First drafts of the graph (src/graph.py), the Orchestrator agent and its routing rules, run.py (CLI and --demo), the dashboard and its design notes, the routing, graph, HITL-resume, loop-guard, error, CLI and dashboard tests, the orchestration eval, stubs for other areas, the PRD, the ideation record and the area's docs | Worked on branches with PRs and approved each phase and push; reviewed the dashboard screenshots before its PR; chose the quiet-day threshold of 0.15 (0 of 60 replay days quiet at 0.05, 5 of 60 at 0.15), pending approval from Shruti and Juee; found the loop-guard versus REVIEW_LIMIT conflict by tracing scenario 5b by hand; pinned the real inventory in my eval after another eval broke CI | Routing-table tests caught a floating-point boundary bug (0.25 - 0.20 < 0.05); running the graph found a SQLite checkpointer deadlock; the quiet-day rule never fired until both the threshold and the memory stub's event registry were fixed; one iteration-log draft claimed a failure that was only foreseen in design and had to be corrected |
 
@@ -42,4 +42,4 @@ Non-AI components that make every number: the deterministic `risk_tools` MCP ser
 
 ## 3. Data sources
 
-Real public data, frozen in `data/archive/` (metadata only, see `data/archive/README.md`): US Federal Register, OFAC SDN list and recent actions, Open-Meteo historical weather, GDELT news (to be fetched). Company, suppliers and delivery history are fictional (`data/company/`, `data/synthetic/`). Planted test items are synthetic and labelled `"planted": true`.
+Real public data, frozen in `data/archive/` (metadata only, see `data/archive/README.md`): US Federal Register, OFAC SDN list and recent actions, Open-Meteo historical weather, GDELT news. Company, suppliers and delivery history are fictional (`data/company/`, `data/synthetic/`). Planted test items are synthetic and labelled `"planted": true`.
