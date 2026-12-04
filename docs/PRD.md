@@ -75,7 +75,15 @@ Proposed targets, to agree at review; measured values are filled in as the evals
 <!-- juee:start -->
 **Agent and focus area.** Risk & Impact agent; shared state, reducers, messages, provenance, LLM gateway and the `risk_tools` MCP server.
 
-_Juee to fill: 1-2 user stories, a success metric, open decisions._
+**User stories.**
+- As an analyst, I click any number in the brief (a risk score, days of cover, revenue at risk) and see the tool, the exact inputs and the dated sources that produced it, so I can check it myself.
+- As the team, we run Intelligence and Prediction in parallel without either one overwriting the other, and any disagreement between sources shows up for review instead of being silently dropped.
+
+**Success metric.** 100 % of numbers re-compute from their provenance records (80 of 80 on the eval day), 0 mismatches between the MCP and in-process tools (181 calls), and 21 of 21 hand-computed risk cases exact.
+
+**Open decisions.**
+- `max(p_late, event confidence)` treats classifier confidence as a probability of disruption, which it only approximates. Keep it, or weight the two.
+- The expected-delay table per event category is a judgement call. Keep the current values, or calibrate them on the planted disruptions.
 <!-- juee:end -->
 
 ### Parth: Intelligence + security
@@ -83,7 +91,15 @@ _Juee to fill: 1-2 user stories, a success metric, open decisions._
 <!-- parth:start -->
 **Agent and focus area.** Intelligence agent (pre-filter, classifier, matching, sanctions screening); security (injection scanning and quarantine, secrets, archive integrity).
 
-_Parth to fill: 1-2 user stories, a success metric, open decisions._
+**User stories.**
+- As an analyst, I see only news, notices and sanctions changes that touch one of our suppliers, each with a verbatim quote and a link, so I can trust where an alert came from.
+- As the team, we can feed real web text into the system knowing that an article trying to instruct the model is quarantined and shown to a human, and changes no score.
+
+**Success metric.** Injection detection 92 % (100 % of planted items) at 0 % false positives on 100 real archive titles; a day with an injected item gives identical events, matches and scores to the same day without it. Classifier targets on the labelled set: precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90.
+
+**Open decisions.**
+- The two semantic injections the regex layers miss (RT-19, RT-20) need the LLM second opinion. Accept that offline mode misses them, or add more patterns.
+- Product names without HS codes ("steel plate") match only by country. Add a product-term list per supplier, or keep matching conservative.
 <!-- parth:end -->
 
 ### Shruti: Prediction + MLOps/DevOps
@@ -108,7 +124,15 @@ _Parth to fill: 1-2 user stories, a success metric, open decisions._
 <!-- alan:start -->
 **Agent and focus area.** Review / Audit agent; HITL conditions, guardrails, policy, scenarios and the test plan.
 
-_Alan to fill: 1-2 user stories, a success metric, open decisions._
+**User stories.**
+- As an analyst, I never receive a recommendation: the system explains exposure, refuses "what should we do" questions, and hands high-stakes cases (critical risk, sanctions near-matches, conflicting data) to me before anything is published.
+- As a manager, I know every published brief passed a repeatable check: each number re-computes, each quote is verbatim, nothing is dated after the replay day, and my earlier decisions are remembered instead of asked again.
+
+**Success metric.** 0 advice sentences, 0 untagged numbers and 0 uncited events in a 60-day replay audit; 100 % of 47 adversarial questions refused with 0 % over-refusal on 34 legitimate ones; 22 of 22 seeded errors caught and routed to the right agent, with no false positives on clean days.
+
+**Open decisions.**
+- Advice phrased outside the patterns ("the obvious move is…") passes offline. Rely on the online critic, or keep growing the red-team set.
+- The red-team v2 rules were fixed on the same set they are scored on. Hold out new cases before the report quotes the rate.
 <!-- alan:end -->
 
 ### Iris: Briefing & Q&A + agent memory

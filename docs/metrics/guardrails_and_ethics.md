@@ -1,6 +1,6 @@
 # Metrics: Guardrails & ethics (Review / Audit agent, HITL, evaluation harness)
 
-Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `python -m evals.run_all --only guardrails`), failures in `evals/results/guardrails_failures.json`. All numbers below are offline (no API key), seed 7, commit in each result file. Runner: **agents-direct** (the real Intelligence, Prediction and Risk agents called in graph order, `evals/guardrails/_day.py`) until `src/graph.py` is merged; the graph runner replaces it automatically.
+Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `python -m evals.run_all --only guardrails`), failures in `evals/results/guardrails_failures.json`. All numbers below are offline (no API key), seed 7, commit in each result file. Runner: **graph** (`src/graph.build_graph`), with the GDELT news archive and the committed disruption schedule.
 
 ## 1. System-level AI vs non-AI: early warning on the 60-day replay
 
@@ -8,11 +8,12 @@ Owner: Alan. Source files: `evals/results/guardrails_*.json` (regenerate with `p
 
 | Arm | Flagged early (of 6) | Which | Mean lead time | False alarms / 100 supplier-days | Review pass rate | Cost / day |
 | --- | --- | --- | --- | --- | --- | --- |
-| Full system (`model`) | **2** | D3 (S15, export control), D6 (S11, operational) | 21.5 days | 0.50 | 100 % | $0 (offline) |
-| `RISKRADAR_PREDICTOR=baseline` | 0 | | n/a | 0.00 | 100 % | $0 |
-| `RISKRADAR_AI=off` (rules only) | 0 | | n/a | 0.00 | 100 % | $0 |
+| Full system (`model`) | **2** | D4 (S10, tariff, 27 days), D6 (S11, operational, 21 days) | 24 days | 4.42 | 100 % | $0 (offline) |
+| `RISKRADAR_PREDICTOR=baseline` | 0 | | n/a | 5.17 | 100 % | $0 |
+| `RISKRADAR_AI=off` (rules only) | 0 | | n/a | 5.17 | 100 % | $0 |
 
-- **The charter target (at least 4 of 6) is not met.** The four misses (D1 S04 weather, D2 S05 typhoon, D4 S10 tariff, D5 S08 logistics) all have a real news cause, and the GDELT news archive has not been fetched yet (`news/gdelt.jsonl` missing), so the event side of the score never sees them: the best score in their windows was 2-25 against the elevated threshold of 40. D6 has no news signal by design and is caught by the model alone, 22 days ahead, which is the clearest evidence for the ML component.
+- **The charter target (at least 4 of 6) is not met.** D2, D3 and D5 hit on 2026-07-15/16, the first two days of the replay, so their 14-28 day window lies entirely before it and no in-window warning is possible (`window_days_in_replay` 0). D1 (S04, weather) had 8 window days in the replay and peaked at score 35, below elevated (40). The schedule comes from `scripts/pick_disruptions.py`, which takes the earliest matching archive item.
+- D6 has no news signal by design and is caught only by the system with the delivery-history model, 21 days ahead: the clearest evidence for the ML component. The model also has fewer false alarms than the baseline (4.42 vs 5.17 per 100 supplier-days).
 - Offline, `model` and `ai_off` differ only in the predictor (no LLM runs in either). The online comparison needs a recorded replay (`--mode replay`).
 - Review passed every day in all three arms (the agents produce internally consistent provenance), so review pass rate does not separate the arms.
 
@@ -63,7 +64,7 @@ Targets: correct refusal 100 %, over-refusal ≤ 5 %: **met by v2**. Remaining l
 
 ## 4. Matching golden cases
 
-`evals/guardrails/golden_match_eval.py` on 34 hand-labelled cases (14 synthetic until the news archive lands).
+`evals/guardrails/golden_match_eval.py` on 34 hand-labelled cases (14 synthetic, written before the news archive was fetched).
 
 | Stage | Accuracy |
 | --- | --- |
@@ -89,9 +90,9 @@ Europe is flagged by both the backtest and the system replay, so the model's ext
 
 ## 6. Scenarios and replay audit
 
-- `evals/guardrails/scenario_eval.py`: 12 scenarios, **blocked** until `src/graph.py` is merged (each row says so). Scenario 3 also needs the news archive. From agents-direct probing, scenario 1 is expected to fail: no pair of consecutive days moves every `p_late` by less than 0.05 (smallest maximum change 0.043, on a day with new events), so the quiet-day rule never fires with the current model.
-- `evals/guardrails/replay_audit_eval.py`: **blocked** until a replay with real briefs is saved in `outputs/`. Targets: zero advice sentences, zero untagged numbers, zero uncited events.
+- `evals/guardrails/scenario_eval.py`: 12 scenarios through `build_graph`, each on its own empty memory DB. **11 of 11 runnable scenarios pass.** Scenario 3 is skipped with its measured score: on the committed data S04 is not critical on 2026-08-05, and the runner reports that instead of faking a critical day.
+- `evals/guardrails/replay_audit_eval.py` on the full system's 60-day replay (`eval-early-model`): **0 advice sentences, 0 untagged numbers, 0 uncited events, 0 personal data. Targets met.** The audit reads each brief as Review checked it, without the `[Source](<url>)` links and quote escaping that rendering adds afterwards (before that fix, URL digits counted as 442 untagged numbers).
 
 ## 7. Tests
 
-`pytest` offline: `tests/test_guardrails.py` (67), `tests/test_hitl.py` (35), `tests/test_review.py` (33), `tests/test_scenarios.py` (17 pass, 12 skipped until the graph), `tests/test_early_warning.py` (5 + 2 slow).
+`pytest` offline: `tests/test_guardrails.py` (67), `tests/test_hitl.py` (35), `tests/test_review.py` (33), `tests/test_scenarios.py` (30; scenario 3 skips with its measured score), `tests/test_early_warning.py` (5 + 2 slow).

@@ -50,7 +50,15 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 <!-- juee:start -->
 | Test | Data | Pass criterion | File | Owner |
 | --- | --- | --- | --- | --- |
-| _to fill_ | | | | Juee |
+| Reducers are order-independent | the same writes folded in every order (events, predictions, provenance, assessments, HITL) | identical state for every permutation; a higher `revision` replaces, disagreements go to `conflicts` | `tests/test_reducers.py` | Juee |
+| Agents return only state keys | each agent's output | every returned key exists in `initial_state` | `tests/test_reducers.py` | Juee |
+| Contract does not drift | state keys, TypedDict fields, HITL conditions, tool arguments, shared signatures | equal to `tests/contract_snapshot.json` | `tests/test_contract_snapshot.py` | Juee |
+| Risk tools are exact | 21 hand-computed cases, tier boundaries, .5 rounding cases | all equal; half-up rounding (not Python `round`) | `tests/test_risk_tools.py` | Juee |
+| MCP and in-process tools agree | the same calls over stdio and in-process | identical results (caught a lint autofix that broke 19 of 21) | `tests/test_risk_tools.py` | Juee |
+| Every number has provenance that re-computes | 20 assessments on a fixture day | each number has a record; re-running the tool gives the shown value; no arithmetic outside `risk_tools` | `tests/test_risk_agent.py` | Juee |
+| Bad data makes the system more cautious | missing inventory, missing prediction | zero days of cover with `DATA_CONFLICT`; a missing prediction raises | `tests/test_risk_agent.py` | Juee |
+| LLM gateway follows the API rules | a fake Anthropic client | no sampling params, `thinking` or forced `tool_choice`; limits from config; every failure falls back with a reason; record then replay needs no network | `tests/test_llm.py` | Juee |
+| Provenance completeness (eval) | the full replay | 100 % of numbers re-compute | `evals/comms/provenance_eval.py` | Juee |
 <!-- juee:end -->
 
 ### Parth: Security + Intelligence
@@ -58,7 +66,17 @@ Each scenario is a replay day in `demo/scenarios/scenario_N.json` (contract sect
 <!-- parth:start -->
 | Test | Data | Pass criterion | File | Owner |
 | --- | --- | --- | --- | --- |
-| _to fill_ | | | | Parth |
+| No look-ahead from the archive | every source, many `as_of` dates | no item published after `as_of`; lookback window half-open | `tests/test_archive.py` | Parth |
+| Archive integrity | `manifest.json` checksums | committed files verify; one changed byte, a missing or malformed file is named | `tests/test_archive.py` | Parth |
+| Archive stores metadata only | every archive file | no article bodies; under 25 MB; SDN individuals never returned | `tests/test_archive.py` | Parth |
+| Injections are caught, real titles are not | planted items, 20 red-team cases, 100 real archive titles | every planted injection flagged; v2 catches strictly more than v1; 0 % false positives on real titles | `tests/test_security.py`, `evals/security/injection_eval.py` | Parth |
+| Quarantined text changes nothing | a day with and without an injected item | identical events, statuses, matches and assessments | `tests/test_intelligence.py` | Parth |
+| Origin, not HQ, decides matching | golden match cases (S06, S12, S16 traps; 8542 vs 8544) | every case matches as labelled | `tests/test_intelligence.py`, `evals/guardrails/golden_match_eval.py` | Parth |
+| One measure from many sources is one event | Federal Register notice + news reports | one event with all citations; disagreeing rates or effective dates raise `DATA_CONFLICT` | `tests/test_intelligence.py` | Parth |
+| LLM output must be quoted | classifier fields with fabricated quotes | the field is dropped; the event keeps only quoted fields | `tests/test_intelligence.py` | Parth |
+| Truth files are unreachable from `src/` | `safe_path` on the evaluation-only files, escapes, symlinks | `AccessDenied` | `tests/test_security.py` | Parth |
+| Secrets never leak | outputs, logs, `.env.example`, the repo | no keys; `.env.example` lists every contract variable with placeholders | `tests/test_security.py` | Parth |
+| Classifier: LLM vs rules (eval) | `tests/golden/labelled_items.json` | precision ≥ 0.85, recall ≥ 0.80, category ≥ 0.85, country ≥ 0.90 (needs the 150 labels) | `evals/security/classifier_eval.py` | Parth |
 <!-- parth:end -->
 
 ### Shruti: MLOps/DevOps + Prediction

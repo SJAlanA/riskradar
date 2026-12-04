@@ -98,7 +98,7 @@ join ─> orchestrator ─> Risk & Impact ─> Briefing (or Q&A) ─> Review ─
 | Briefing / Q&A | The daily brief and answers to questions, with claim markers | LLM prose with a template fallback | Iris |
 | Review / Audit | Checks provenance, advice language, citations and escalations; sends work back | Deterministic checks | Alan |
 
-Each replay day is its own checkpoint thread (`<run_id>:<as_of>`) in SQLite, so a paused day survives restarts and can be resumed from the CLI or the dashboard. Memory keeps decisions and events across days. Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DESIGN.md`](docs/DESIGN.md).
+Each replay day is its own checkpoint thread (`<run_id>:<as_of>`) in SQLite, so a paused day survives restarts and can be resumed from the CLI or the dashboard. Memory keeps decisions and events across days. Diagram: [`docs/graph.png`](docs/graph.png). Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Data
 
@@ -166,10 +166,14 @@ run.py         command line
 | --- | --- |
 | [`docs/PRD.md`](docs/PRD.md) | Problem, users and requirements |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Graph, components and routing rules |
+| [`docs/IMPLEMENTATION_NOTES.md`](docs/IMPLEMENTATION_NOTES.md) | Design decisions and known failure cases |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | State, messages and reducers |
 | [`docs/ETHICS.md`](docs/ETHICS.md) | Risks, safeguards and the tests behind them |
 | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Test methodology and results |
 | [`docs/metrics.md`](docs/metrics.md) | Compiled evaluation results |
+| [`docs/CLAIMS.md`](docs/CLAIMS.md) | Every claim, its measured value and the file that proves it |
+| [`docs/ITERATION_LOG.md`](docs/ITERATION_LOG.md) | Every test-driven change, before → after |
+| [`docs/REPORT.md`](docs/REPORT.md) | Report outline with an owner per section |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Branches, commits, ownership and PR rules |
 | [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) | How AI was used to build the project |
 
